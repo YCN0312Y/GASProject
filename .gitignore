@@ -1,0 +1,44 @@
+# Keep this repository limited to the project files selected for version control.
+/*
+!/.gitignore
+!/.gitattributes
+!/Config/
+!/Content/
+!/Plugins/
+!/Source/
+!/GASProject.sln
+!/GASProject.uproject
+!/README.md
+
+# Unreal Engine generated files, including those inside nested plugins.
+**/Binaries/
+**/Intermediate/
+**/DerivedDataCache/
+**/Saved/
+**/Build/Receipts/
+
+# IDE and .NET build caches.
+**/.vs/
+**/.idea/
+**/.vscode/
+**/obj/
+**/bin/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.opensdf
+*.sdf
+*.ipch
+
+# Local scratch and operating system files.
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
