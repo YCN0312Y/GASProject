@@ -33,4 +33,8 @@ protected:
 	//速度
 	UPROPERTY(BlueprintReadOnly, Category = "YCN|Animation")
 	float Speed;
+
+	//是否在移动
+	UPROPERTY(BlueprintReadOnly, Category = "YCN|Animation")
+	bool bShouldMove;
 };

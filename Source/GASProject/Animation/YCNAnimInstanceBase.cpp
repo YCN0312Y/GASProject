@@ -8,7 +8,7 @@ void UYCNAnimInstanceBase::NativeInitializeAnimation()
 {
 	Super::NativeInitializeAnimation();
 
-	if (TryGetPawnOwner())return;
+	if (!TryGetPawnOwner())return;
 
 	YCNCharacter = Cast<AYCNCharacterBase>(TryGetPawnOwner());
 	if (!YCNCharacter || !IsValid(YCNCharacter->GetCharacterMovement()))return;
@@ -23,4 +23,5 @@ void UYCNAnimInstanceBase::NativeUpdateAnimation(float DeltaSeconds)
 
 	if (!YCNCharacter || !IsValid(CharacterMovement))return;
 	Speed = CharacterMovement->Velocity.Size2D();
+	bShouldMove = Speed > 3.f;
 }

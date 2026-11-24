@@ -1,3 +1,67 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
 #include "GASProject/Character/YCNCharacter.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GASProject/Gameplay/YCNPlayerState.h"
+#include "GASProject/Components/YCNAbilitySystemComponent.h"
+#include "GASProject/AbilitySystem/YCNAttributeSet.h"
+#include "GASProject/Gameplay/YCNHUD.h"
+#include "GASProject/Gameplay/YCNPlayerController.h"
+
+AYCNCharacter::AYCNCharacter()
+{
+	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArm"));
+	SpringArm->SetupAttachment(GetCapsuleComponent());
+	SpringArm->bEnableCameraLag = true;
+	SpringArm->bInheritYaw = false;
+	SpringArm->bInheritPitch = false;
+	SpringArm->bInheritRoll = false;
+	SpringArm->TargetArmLength = 750.f;
+
+	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
+	Camera->SetupAttachment(SpringArm);
+
+	GetCharacterMovement()->bOrientRotationToMovement = true;
+	GetCharacterMovement()->bConstrainToPlane = true;
+	GetCharacterMovement()->bSnapToPlaneAtStart = true;
+	GetCharacterMovement()->RotationRate = FRotator(0.f, 400.f, 0.f);
+
+	bUseControllerRotationPitch = false;
+	bUseControllerRotationRoll = false;
+	bUseControllerRotationYaw = false;
+}
+
+void AYCNCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+
+	InitAbilityActorInfo();
+}
+
+void AYCNCharacter::OnRep_PlayerState()
+{
+	Super::OnRep_PlayerState();
+
+	InitAbilityActorInfo();
+}
+
+void AYCNCharacter::InitAbilityActorInfo()
+{
+	AYCNPlayerState* YCNPS = GetPlayerState<AYCNPlayerState>();
+	if (!YCNPS)return;
+
+	AbilitySystemComponent = YCNPS->GetAbilitySystemComponent();
+	AttributeSet = YCNPS->GetAttributeSet();
+	YCNPS->GetAbilitySystemComponent()->InitAbilityActorInfo(YCNPS, this);
+	
+	if (AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(GetController()))
+	{
+		if (AYCNHUD* YCNHUD = Cast<AYCNHUD>(YCNPC->GetHUD()))
+		{
+			YCNHUD->InitPlayerUI(YCNPC, YCNPS,AbilitySystemComponent,AttributeSet);
+		}
+	}
+}

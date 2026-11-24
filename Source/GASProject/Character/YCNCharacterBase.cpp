@@ -12,6 +12,11 @@ AYCNCharacterBase::AYCNCharacterBase()
 	Weapon->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
+UAbilitySystemComponent* AYCNCharacterBase::GetAbilitySystemComponent() const
+{
+	return AbilitySystemComponent;
+}
+
 void AYCNCharacterBase::BeginPlay()
 {
 	Super::BeginPlay();
