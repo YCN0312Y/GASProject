@@ -29,6 +29,59 @@ void AYCNEffectActor::ApplyEffectToTarget(AActor* TargetActor, TSubclassOf<UGame
 
 	FGameplayEffectContextHandle GEContextHandle = TargetASC->MakeEffectContext();
 	GEContextHandle.AddSourceObject(this);
-	FGameplayEffectSpecHandle GESpecHandle =  TargetASC->MakeOutgoingSpec(InGameplayEffectClass,1.f,GEContextHandle);
-	TargetASC->ApplyGameplayEffectSpecToSelf(*GESpecHandle.Data.Get());
+	FGameplayEffectSpecHandle GESpecHandle = TargetASC->MakeOutgoingSpec(InGameplayEffectClass, ActorLevel, GEContextHandle);
+	if (GESpecHandle.IsValid())
+	{
+		FActiveGameplayEffectHandle ActiveEffectHandle =TargetASC->ApplyGameplayEffectSpecToSelf(*GESpecHandle.Data.Get());
+
+		const bool bIsInfinite = GESpecHandle.Data.Get()->Def.Get()->DurationPolicy == EGameplayEffectDurationType::Infinite;
+		if (bIsInfinite && EffectRemovalPolicy == EEffectRemovalPolicy::RemoveOnEndOverlap)
+		{
+			ActiveEffectHandles.Add(ActiveEffectHandle, TargetASC);
+		}
+	}
+
+}
+
+void AYCNEffectActor::RemoveEffectsFromTarget(AActor* TargetActor, int32 InLevel)
+{
+	UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(TargetActor);
+	if (!IsValid(TargetASC))return;
+
+	TArray<FActiveGameplayEffectHandle>HandlesToRemove;
+	for (TTuple<FActiveGameplayEffectHandle, UAbilitySystemComponent*>HandlePair : ActiveEffectHandles)
+	{
+		if (HandlePair.Value == TargetASC)
+		{
+			TargetASC->RemoveActiveGameplayEffect(HandlePair.Key, InLevel);
+			HandlesToRemove.Add(HandlePair.Key);
+		}
+	}
+	for (FActiveGameplayEffectHandle& Handle : HandlesToRemove)
+	{
+		if (ActiveEffectHandles.FindAndRemoveChecked(Handle))
+		{
+			ActiveEffectHandles.Remove(Handle);
+		}
+	}
+}
+
+void AYCNEffectActor::OnOverlap(AActor* TargetActor)
+{
+	if (EffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnOverlap)
+	{
+		ApplyEffectToTarget(TargetActor, GameplayEffectClass);
+	}
+}
+
+void AYCNEffectActor::OnEndOverlap(AActor* TargetActor, int32 InLevel)
+{
+	if (EffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnEndOverlap)
+	{
+		ApplyEffectToTarget(TargetActor, GameplayEffectClass);
+	}
+	if (EffectRemovalPolicy == EEffectRemovalPolicy::RemoveOnEndOverlap)
+	{
+		RemoveEffectsFromTarget(TargetActor, InLevel);
+	}
 }
