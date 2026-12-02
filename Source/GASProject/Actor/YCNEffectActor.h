@@ -52,11 +52,7 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Effects")
 	EEffectRemovalPolicy EffectRemovalPolicy = EEffectRemovalPolicy::DoNotRemove;
 
-	//移除效果时是否销毁
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Effects")
-	bool bDestroyOnEffectRemoval = false;
-
-	UPROPERTY()
+	UPROPERTY(Transient)
 	TMap<FActiveGameplayEffectHandle, UAbilitySystemComponent*>ActiveEffectHandles;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "YCN|Effects")

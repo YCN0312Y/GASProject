@@ -1,4 +1,4 @@
-// Copyright © 2026 YuChangNian. All Rights Reserved.
+﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
 #pragma once
 
@@ -10,11 +10,11 @@
 class UYCNWidget_ActivatableWidgetBase;
 class UYCNWidget_MainStack;
 class UCommonActivatableWidgetStack;
+class UYCNWidget_Message;
 
 struct FGameplayTag;
-/**
- * 
- */
+struct FUIWidgetRow;
+
 UCLASS()
 class GASPROJECT_API UYCNWidgetManagerSubsystem : public UGameInstanceSubsystem
 {
@@ -37,5 +37,11 @@ public:
 
 	//推送控件
 	UFUNCTION(BlueprintCallable, Category = "YCN|Widget Manager Subsystem")
-	void PushSoftWidget(FGameplayTag InStackTag, TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, UObject* InWidgetController = nullptr);
+	void PushSoftWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, 
+		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, UObject* InWidgetController = nullptr);
+
+	UFUNCTION(BlueprintCallable, Category = "YCN|Widget Manager Subsystem")
+	void PushMessageWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, 
+		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, TSoftObjectPtr<UTexture2D>InImage, const FText& InMessage, UObject* InWidgetController = nullptr);
+
 };

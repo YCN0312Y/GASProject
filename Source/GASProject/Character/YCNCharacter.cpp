@@ -53,15 +53,17 @@ void AYCNCharacter::InitAbilityActorInfo()
 	AYCNPlayerState* YCNPS = GetPlayerState<AYCNPlayerState>();
 	if (!YCNPS)return;
 
+	YCNPS->GetAbilitySystemComponent()->InitAbilityActorInfo(YCNPS, this);
 	AbilitySystemComponent = YCNPS->GetAbilitySystemComponent();
 	AttributeSet = YCNPS->GetAttributeSet();
-	YCNPS->GetAbilitySystemComponent()->InitAbilityActorInfo(YCNPS, this);
-	
+	Cast<UYCNAbilitySystemComponent>(AbilitySystemComponent)->AbilityActorInfoSet();
+
 	if (AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(GetController()))
 	{
 		if (AYCNHUD* YCNHUD = Cast<AYCNHUD>(YCNPC->GetHUD()))
 		{
-			YCNHUD->InitPlayerUI(YCNPC, YCNPS,AbilitySystemComponent,AttributeSet);
+			YCNHUD->InitPlayerUI(YCNPC, YCNPS, AbilitySystemComponent, AttributeSet);
 		}
 	}
+
 }

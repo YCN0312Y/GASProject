@@ -20,6 +20,10 @@ public:
 	virtual void PossessedBy(AController* NewController) override;
 
 	virtual void OnRep_PlayerState() override;
+
+private:
+	virtual void InitAbilityActorInfo()override;
+
 private:
 	//弹簧臂
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Camera", meta = (AllowPrivateAccess = "true"))
@@ -29,6 +33,5 @@ private:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Camera", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UCameraComponent>Camera;
 
-private:
-	void InitAbilityActorInfo();
+
 };

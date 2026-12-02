@@ -17,7 +17,9 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
-	
+
+	virtual void InitAbilityActorInfo()override;
+
 public:
 	//高亮Actor
 	virtual void HighLightActor()override;

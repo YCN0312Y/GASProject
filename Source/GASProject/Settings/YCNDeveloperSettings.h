@@ -15,7 +15,15 @@ class GASPROJECT_API UYCNDeveloperSettings : public UDeveloperSettings
 {
 	GENERATED_BODY()
 public:
-	//控件软引用
+	//HUD控件软引用
 	UPROPERTY(Config, EditAnywhere, Category = "Widget", meta = (ForceInlineRow, Categories = "YCN.Widget"))
-	TMap<FGameplayTag, TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>>WidgetSoftReference;
+	TMap<FGameplayTag, TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>>HUDWidgetSoftReference;
+
+	//Menu控件软引用
+	UPROPERTY(Config, EditAnywhere, Category = "Widget", meta = (ForceInlineRow, Categories = "YCN.Widget"))
+	TMap<FGameplayTag, TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>>MenuWidgetSoftReference;
+
+	//Modal控件软引用
+	UPROPERTY(Config, EditAnywhere, Category = "Widget", meta = (ForceInlineRow, Categories = "YCN.Widget"))
+	TMap<FGameplayTag, TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>>ModalWidgetSoftReference;
 };

@@ -37,6 +37,10 @@ protected:
 	UPROPERTY()
 	TObjectPtr<UAttributeSet>AttributeSet;
 
+protected:
+	//初始化角色能力信息
+	virtual void InitAbilityActorInfo() {};
+
 public:
 	UAttributeSet* GetAttributeSet()const { return AttributeSet; }
 };

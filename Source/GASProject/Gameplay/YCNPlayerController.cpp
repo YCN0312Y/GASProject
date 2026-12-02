@@ -91,16 +91,6 @@ void AYCNPlayerController::CursorTrack()
     }
 }
 
-FGameplayTag AYCNPlayerController::GetStackTagByID(const FName& InStackID)const
-{
-    return StackTagList.FindRef(InStackID);
-}
-
-FGameplayTag AYCNPlayerController::GetWidgetTagByID(const FName& InStackID)const
-{
-    return WidgetTagList.FindRef(InStackID);
-}
-
 void AYCNPlayerController::Move(const FInputActionValue& InValue)
 {
     const FVector2D Value = InValue.Get<FVector2D>();

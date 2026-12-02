@@ -37,14 +37,6 @@ private:
 	//移动
 	UPROPERTY(EditDefaultsOnly, Category = "YCN")
 	TObjectPtr<UInputAction>MoveAction;
-
-	//堆栈标签列表
-	UPROPERTY(EditDefaultsOnly, Category = "YCN|Tag")
-	TMap<FName, FGameplayTag>StackTagList;
-
-	//控件标签列表
-	UPROPERTY(EditDefaultsOnly, Category = "YCN|Tag")
-	TMap<FName, FGameplayTag>WidgetTagList;
 	
 	//上一个目标
 	TScriptInterface<IYCNEnemyInterface> LastActor;
@@ -55,11 +47,4 @@ private:
 
 	//光标追踪
 	void CursorTrack();
-
-public:
-	//根据ID获取堆栈标签
-	FGameplayTag GetStackTagByID(const FName& InStackID)const;
-
-	//根据ID获取控件标签
-	FGameplayTag GetWidgetTagByID(const FName& InStackID)const;
 };

@@ -8,5 +8,6 @@ namespace YCNGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(YCN_WidgetStack_Modal, "YCN.WidgetStack.Modal");
 	
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Widget_HUD, "YCN.Widget.HUD");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Widget_Message, "YCN.Widget.Message");
 	
 }

@@ -2,6 +2,9 @@
 
 #include "GASProject/UI/WidgetController/YCNWidgetController_Overlay.h"
 #include "GASProject/AbilitySystem/YCNAttributeSet.h"
+#include "GASProject/Components/YCNAbilitySystemComponent.h"
+
+#include "GASProject/DebugHelpper/YCNDebugHelpper.h"
 
 void UYCNWidgetController_Overlay::BroadcastInitialValues()
 {
@@ -18,32 +21,34 @@ void UYCNWidgetController_Overlay::BindCallbacksToDependencies()
 {
 	const UYCNAttributeSet* YCNAS = CastChecked<UYCNAttributeSet>(AttributeSet);
 
-	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
-		YCNAS->GetHealthAttribute()).AddUObject(this, &UYCNWidgetController_Overlay::HealthChanged);
-	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
-		YCNAS->GetMaxHealthAttribute()).AddUObject(this, &UYCNWidgetController_Overlay::MaxHealthChanged);
-	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
-		YCNAS->GetManaAttribute()).AddUObject(this, &UYCNWidgetController_Overlay::ManaChanged);
-	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(
-		YCNAS->GetMaxManaAttribute()).AddUObject(this, &UYCNWidgetController_Overlay::MaxManaChanged);
+	//生命值
+	AttributesChangedCallback(YCNAS->GetHealthAttribute(), OnHealthChanged);
+	AttributesChangedCallback(YCNAS->GetMaxHealthAttribute(), OnMaxHealthChanged);
+	//法力值
+	AttributesChangedCallback(YCNAS->GetManaAttribute(), OnManaChanged);
+	AttributesChangedCallback(YCNAS->GetMaxManaAttribute(), OnMaxManaChanged);
+
+	Cast<UYCNAbilitySystemComponent>(AbilitySystemComponent)->OnEffectAssetTags.AddLambda(
+		[this](const FGameplayTagContainer& InAssetTags)
+		{
+			if (!IsValid(MessageWidgetDataTable))return;
+
+			for (const FGameplayTag& Tag : InAssetTags)
+			{
+				if (Tag.MatchesTag(FGameplayTag::RequestGameplayTag(FName("YCN.Message"))))
+				{
+					FUIWidgetRow* Row = GetDataTableRowByTag<FUIWidgetRow>(MessageWidgetDataTable, Tag);
+					OnMessageWidgetRowDelegate.Broadcast(*Row);
+				}
+			}
+		});
 }
 
-void UYCNWidgetController_Overlay::HealthChanged(const FOnAttributeChangeData& InData)const
+void UYCNWidgetController_Overlay::AttributesChangedCallback(const FGameplayAttribute& InAttribute, FOnAttributeChangedDelegate& InOnAttributeChanged)
 {
-	OnHealthChanged.Broadcast(InData.NewValue);
-}
-
-void UYCNWidgetController_Overlay::MaxHealthChanged(const FOnAttributeChangeData& InData)const
-{
-	OnMaxHealthChanged.Broadcast(InData.NewValue);
-}
-
-void UYCNWidgetController_Overlay::ManaChanged(const FOnAttributeChangeData& InData) const
-{
-	OnManaChanged.Broadcast(InData.NewValue);
-}
-
-void UYCNWidgetController_Overlay::MaxManaChanged(const FOnAttributeChangeData& InData) const
-{
-	OnMaxManaChanged.Broadcast(InData.NewValue);
+	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(InAttribute).AddWeakLambda(this, 
+			[&InOnAttributeChanged](const FOnAttributeChangeData& InData)
+			{
+				InOnAttributeChanged.Broadcast(InData.NewValue);
+			});
 }

@@ -5,8 +5,10 @@
 #include "Engine/AssetManager.h"
 #include "GASProject/UI/Widget/YCNWidget_MainStack.h"
 #include "GASProject/UI/Widget/YCNWidget_ActivatableWidgetBase.h"
+#include "GASProject/UI/Widget/Message/YCNWidget_Message.h"
 #include "Widgets/CommonActivatableWidgetContainer.h"
 #include "GASProject/UI/WidgetController/YCNWidget_Controller.h"
+#include "GASProject/UI/WidgetController/YCNWidgetController_Overlay.h"
 
 UYCNWidgetManagerSubsystem* UYCNWidgetManagerSubsystem::Get(const UObject* WorldContextObject)
 {
@@ -36,35 +38,71 @@ void UYCNWidgetManagerSubsystem::ClearOwningMainStack(const UYCNWidget_MainStack
 	}
 }
 
-void UYCNWidgetManagerSubsystem::PushSoftWidget(FGameplayTag InStackTag, TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> InPushWidget,UObject* InWidgetController)
+void UYCNWidgetManagerSubsystem::PushSoftWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> InPushWidget, UObject* InWidgetController)
 {
 	if (!IsValid(OwningMainStack) || InPushWidget.IsNull()) return;
 
-	const TWeakObjectPtr<UYCNWidget_MainStack> RequestedMainStack(OwningMainStack.Get());
-	const TWeakObjectPtr<UObject> WeakWidgetController(InWidgetController);
-
 	UAssetManager::GetStreamableManager().RequestAsyncLoad(
 		InPushWidget.ToSoftObjectPath(),
-		FStreamableDelegate::CreateWeakLambda(this, [this, RequestedMainStack, InStackTag, InPushWidget,WeakWidgetController]()
+		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, InWidgetController]()
 		{
-			UYCNWidget_MainStack* MainStack = RequestedMainStack.Get();
 			UClass* LoadedWidgetClass = InPushWidget.Get();
-			if (!MainStack || MainStack != OwningMainStack.Get() || !LoadedWidgetClass) return;
+			if (!LoadedWidgetClass) return;
 			
-			if (UCommonActivatableWidgetStack* Stack = MainStack->GetStackByTag(InStackTag); IsValid(Stack))
+			if (UCommonActivatableWidgetStack* Stack = OwningMainStack->GetStackByTag(InStackTag); IsValid(Stack))
 			{
 				Stack->AddWidget<UYCNWidget_ActivatableWidgetBase>(
 					LoadedWidgetClass,
-					[&WeakWidgetController](UYCNWidget_ActivatableWidgetBase& Widget)
+					[&InWidgetController](UYCNWidget_ActivatableWidgetBase& Widget)
 					{
-						UObject* Controller = WeakWidgetController.Get();
-						Widget.SetWidgetController(Controller);
+						Widget.SetWidgetController(InWidgetController);
 
-						if (UYCNWidget_Controller* WidgetController = Cast<UYCNWidget_Controller>(Controller))
+						if (UYCNWidget_Controller* WidgetController = Cast<UYCNWidget_Controller>(InWidgetController))
 						{
 							WidgetController->BroadcastInitialValues();
 						}
 					});
 			}
 		}));
+}
+
+void UYCNWidgetManagerSubsystem::PushMessageWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, 
+	TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, TSoftObjectPtr<UTexture2D>InImage, const FText& InMessage, UObject* InWidgetController)
+{
+	if (!IsValid(OwningMainStack) || InPushWidget.IsNull()) return;
+
+	UAssetManager::GetStreamableManager().RequestAsyncLoad(
+		InPushWidget.ToSoftObjectPath(),
+		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, InWidgetController, InImage, InMessage]()
+			{
+				UClass* LoadedWidgetClass = InPushWidget.Get();
+				if (!LoadedWidgetClass) return;
+
+				if (UCommonActivatableWidgetStack* Stack = OwningMainStack->GetStackByTag(InStackTag); IsValid(Stack))
+				{
+					UYCNWidget_Message* NewMessage = Stack->AddWidget<UYCNWidget_Message>(
+						LoadedWidgetClass,
+						[&InWidgetController, InImage, InMessage](UYCNWidget_Message& Widget)
+						{
+							Widget.SetWidgetController(InWidgetController);
+							Widget.InitMessageData(InImage, InMessage);
+
+							if (UYCNWidget_Controller* Controller = Cast<UYCNWidget_Controller>(InWidgetController))
+							{
+								Controller->BroadcastInitialValues();
+							}
+						});
+
+					if (!NewMessage) return;
+
+					const TArray<UCommonActivatableWidget*> Widgets = Stack->GetWidgetList();
+					for (UCommonActivatableWidget* Widget : Widgets)
+					{
+						if (Widget != NewMessage && IsValid(Widget) && Widget->IsA<UYCNWidget_Message>())
+						{
+							Stack->RemoveWidget(*Widget);
+						}
+					}
+				}
+			}));
 }

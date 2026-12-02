@@ -20,7 +20,12 @@ void AYCNEnemy::BeginPlay()
 {
 	Super::BeginPlay();
 
+}
+
+void AYCNEnemy::InitAbilityActorInfo()
+{
 	AbilitySystemComponent->InitAbilityActorInfo(this, this);
+	Cast<UYCNAbilitySystemComponent>(AbilitySystemComponent)->AbilityActorInfoSet();
 }
 
 void AYCNEnemy::HighLightActor()

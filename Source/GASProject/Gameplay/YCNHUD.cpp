@@ -1,12 +1,12 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
 #include "GASProject/Gameplay/YCNHUD.h"
-
 #include "YCNPlayerController.h"
 #include "GASProject/FunctionLibrary/YCNFunctionLibrary.h"
 #include "GASProject/Subsystem/YCNWidgetManagerSubsystem.h"
 #include "GASProject/UI/Widget/YCNWidget_MainStack.h"
 #include "GASProject/UI/WidgetController/YCNWidgetController_Overlay.h"
+#include "GASProject/GameplayTag/YCNGameplayTags.h"
 
 #include "GASProject/DebugHelpper/YCNDebugHelpper.h"
 
@@ -55,9 +55,9 @@ void AYCNHUD::InitPlayerUI(AYCNPlayerController* InPC, AYCNPlayerState* InPS, UA
 	if (UYCNWidgetManagerSubsystem* WidgetManager = UYCNWidgetManagerSubsystem::Get(this))
 	{
 		WidgetManager->SetOwningMainStack(MainStackWidget);
-
-		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> FoundWidget = UYCNFunctionLibrary::GetWidgetByTag(YCNOwningPlayer->GetWidgetTagByID("HUD"));
-		WidgetManager->PushSoftWidget(YCNOwningPlayer->GetStackTagByID("HUD"), FoundWidget, ValidedOverlay);
+		
+		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> FoundWidget = UYCNFunctionLibrary::GetWidgetByTag(FGameplayTag(YCNGameplayTags::YCN_Widget_HUD));
+		WidgetManager->PushSoftWidget(FGameplayTag(YCNGameplayTags::YCN_WidgetStack_HUD), FoundWidget, ValidedOverlay);
 	}
 }
 
