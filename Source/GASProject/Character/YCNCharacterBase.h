@@ -10,6 +10,7 @@
 class USkeletalMeshComponent;
 class UAbilitySystemComponent;
 class UAttributeSet;
+class UGameplayEffect;
 
 UCLASS(Abstract)
 class GASPROJECT_API AYCNCharacterBase : public ACharacter, public IAbilitySystemInterface
@@ -26,7 +27,7 @@ protected:
 
 protected:
 	//武器
-	UPROPERTY(EditDefaultsOnly, Category = "YCN|Weapon")
+	UPROPERTY(VisibleAnywhere, Category = "YCN|Weapon")
 	TObjectPtr<USkeletalMeshComponent>Weapon;
 
 	//能力系统组件
@@ -37,10 +38,15 @@ protected:
 	UPROPERTY()
 	TObjectPtr<UAttributeSet>AttributeSet;
 
+	//默认主属性集
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|AttributeSet")
+	TSubclassOf<UGameplayEffect>DefaultPrimaryAttributes;
 protected:
 	//初始化角色能力信息
 	virtual void InitAbilityActorInfo() {};
 
+	void InitPrimaryAttributes() const;
+
 public:
-	UAttributeSet* GetAttributeSet()const { return AttributeSet; }
+	UAttributeSet* GetAttributeSet() const { return AttributeSet; }
 };

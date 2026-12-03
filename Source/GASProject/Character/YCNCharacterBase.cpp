@@ -2,6 +2,7 @@
 
 #include "GASProject/Character/YCNCharacterBase.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "AbilitySystemComponent.h"
 
 AYCNCharacterBase::AYCNCharacterBase()
 {
@@ -21,4 +22,13 @@ void AYCNCharacterBase::BeginPlay()
 {
 	Super::BeginPlay();
 	
+}
+
+void AYCNCharacterBase::InitPrimaryAttributes() const
+{
+	if (!IsValid(GetAbilitySystemComponent()) || !DefaultPrimaryAttributes)return;
+
+	FGameplayEffectContextHandle GEContextHandle = GetAbilitySystemComponent()->MakeEffectContext();
+	FGameplayEffectSpecHandle GESpecHandle = GetAbilitySystemComponent()->MakeOutgoingSpec(DefaultPrimaryAttributes, 1.f, GEContextHandle);
+	GetAbilitySystemComponent()->ApplyGameplayEffectSpecToTarget(*GESpecHandle.Data.Get(), GetAbilitySystemComponent());
 }

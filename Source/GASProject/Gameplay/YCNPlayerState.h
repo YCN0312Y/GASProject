@@ -23,7 +23,7 @@ public:
 
 protected:
 	//能力系统组件
-	UPROPERTY()
+	UPROPERTY(VisibleAnywhere, Category = "YCN|GAS")
 	TObjectPtr<UAbilitySystemComponent>AbilitySystemComponent;
 
 	//属性集

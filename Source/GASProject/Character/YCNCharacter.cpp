@@ -56,6 +56,7 @@ void AYCNCharacter::InitAbilityActorInfo()
 	YCNPS->GetAbilitySystemComponent()->InitAbilityActorInfo(YCNPS, this);
 	AbilitySystemComponent = YCNPS->GetAbilitySystemComponent();
 	AttributeSet = YCNPS->GetAttributeSet();
+	//绑定施加效果代理
 	Cast<UYCNAbilitySystemComponent>(AbilitySystemComponent)->AbilityActorInfoSet();
 
 	if (AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(GetController()))
@@ -65,5 +66,6 @@ void AYCNCharacter::InitAbilityActorInfo()
 			YCNHUD->InitPlayerUI(YCNPC, YCNPS, AbilitySystemComponent, AttributeSet);
 		}
 	}
-
+	//初始化主属性集
+	InitPrimaryAttributes();
 }
