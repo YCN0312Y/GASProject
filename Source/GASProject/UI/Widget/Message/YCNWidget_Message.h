@@ -9,7 +9,7 @@
 class UCommonLazyImage;
 class UCommonTextBlock;
 
-UCLASS()
+UCLASS(Abstract, BlueprintType, meta = (DisableNativeTick))
 class GASPROJECT_API UYCNWidget_Message : public UYCNWidget_ActivatableWidgetBase
 {
 	GENERATED_BODY()

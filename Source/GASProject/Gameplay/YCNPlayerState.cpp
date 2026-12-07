@@ -3,6 +3,7 @@
 #include "GASProject/Gameplay/YCNPlayerState.h"
 #include "GASProject/Components/YCNAbilitySystemComponent.h"
 #include "GASProject/AbilitySystem/YCNAttributeSet.h"
+#include "Net/UnrealNetwork.h"
 
 AYCNPlayerState::AYCNPlayerState()
 {
@@ -18,4 +19,16 @@ AYCNPlayerState::AYCNPlayerState()
 UAbilitySystemComponent* AYCNPlayerState::GetAbilitySystemComponent() const
 {
 	return AbilitySystemComponent;
+}
+
+void AYCNPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	DOREPLIFETIME(AYCNPlayerState, Level);
+}
+
+void AYCNPlayerState::OnRep_Level(int32 OldLevel)
+{
+
 }

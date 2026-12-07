@@ -38,10 +38,11 @@ public:
 	//推送控件
 	UFUNCTION(BlueprintCallable, Category = "YCN|Widget Manager Subsystem")
 	void PushSoftWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, 
-		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, UObject* InWidgetController = nullptr);
+		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, UObject* InWidgetData = nullptr);
 
 	UFUNCTION(BlueprintCallable, Category = "YCN|Widget Manager Subsystem")
 	void PushMessageWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, 
-		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, TSoftObjectPtr<UTexture2D>InImage, const FText& InMessage, UObject* InWidgetController = nullptr);
+		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, TSoftObjectPtr<UTexture2D>InImage, 
+		const FText& InMessage, UObject* InWidgetData = nullptr);
 
 };

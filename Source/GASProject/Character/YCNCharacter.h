@@ -33,5 +33,11 @@ private:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Camera", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UCameraComponent>Camera;
 
+public:
+	/* Begin IYCNCombat Interface */
 
+	//获取等级
+	virtual int32 GetActorLevel()override;
+
+	/* End IYCNCombat Interface */
 };

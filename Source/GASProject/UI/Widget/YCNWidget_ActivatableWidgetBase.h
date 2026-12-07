@@ -6,7 +6,7 @@
 #include "CommonActivatableWidget.h"
 #include "YCNWidget_ActivatableWidgetBase.generated.h"
 
-UCLASS(Abstract)
+UCLASS(Abstract, BlueprintType, meta = (DisableNativeTick))
 class GASPROJECT_API UYCNWidget_ActivatableWidgetBase : public UCommonActivatableWidget
 {
 	GENERATED_BODY()
@@ -16,15 +16,15 @@ protected:
 
 protected:
 	UPROPERTY(BlueprintReadOnly, Category = "YCN|Widget")
-	TObjectPtr<UObject>WidgetController;
+	TObjectPtr<UObject>WidgetData;
 
 protected:
 	//控件控制器设置
 	UFUNCTION(BlueprintImplementableEvent, Category = "YCN|Widget")
-	void WidgetControllerSet();
+	void WidgetDataSet();
 
 public:
 	UFUNCTION(BlueprintCallable, Category = "YCN|Widget")
-	void SetWidgetController(UObject* InWidgetController);
+	void SetWidgetData(UObject* InWidgetData);
 
 };

@@ -8,12 +8,13 @@ UnLua.PackagePath = "Content/Script/?.lua;Plugins/UnLua/Content/Script/?.lua"
 UnLua.FTextEnabled = false
 
 ---Define a lua class for binding.
----@param SuperClass string @[opt]
+---@param SuperClass? string @[opt]
+---@return any
 function UnLua.Class(SuperClass)
 end
 
 ---Hot reload lua modules
----@param ModuleNames table @[opt]Specify a list of module names that need hot reloading. If this parameter is not passed, it will be obtained by default according to the file modification timestamp
+---@param ModuleNames? table @[opt]Specify a list of module names that need hot reloading. If this parameter is not passed, it will be obtained by default according to the file modification timestamp
 function UnLua.HotReload(ModuleNames)
 end
 
@@ -84,7 +85,7 @@ end
 
 ---Reserve space for N elements
 ---@param Size integer @Size
----@return bool @whether the operation succeed
+---@return boolean @whether the operation succeed
 function TArray:Reserve(Size)
 end
 
@@ -95,7 +96,7 @@ end
 
 ---Get address of the i'th element
 ---@param Index integer @the index
----return lightuserdata @the address of the i'th element
+---@return lightuserdata @the address of the i'th element
 function TArray:GetData(Index)
 end
 
@@ -292,13 +293,13 @@ local MulticastDelegate = {}
 
 ---Add a callback to the delegate
 ---@param Object UObject @receiver object
----@param Callback function @callback
+---@param Function function @callback
 function MulticastDelegate:Add(Object, Function)
 end
 
 ---Remove a callback from the delegate
 ---@param Object UObject @receiver object
----@param Callback function @callback
+---@param Function function @callback
 function MulticastDelegate:Remove(Object, Function)
 end
 
@@ -307,7 +308,8 @@ function MulticastDelegate:Clear()
 end
 
 ---Call all callbacks bound to the delegate
-function MulticastDelegate:Broadcast()
+---@param ... any
+function MulticastDelegate:Broadcast(...)
 end
 
 ---Detect if any callback bound to this delegate

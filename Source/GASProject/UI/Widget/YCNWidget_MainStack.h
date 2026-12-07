@@ -11,7 +11,7 @@ class AYCNPlayerController;
 class UCommonActivatableWidgetStack;
 struct FGameplayTag;
 
-UCLASS()
+UCLASS(Abstract, BlueprintType, meta = (DisableNativeTick))
 class GASPROJECT_API UYCNWidget_MainStack : public UCommonUserWidget
 {
 	GENERATED_BODY()

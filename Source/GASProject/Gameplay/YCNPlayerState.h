@@ -21,6 +21,7 @@ public:
 public:
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 protected:
 	//能力系统组件
 	UPROPERTY(VisibleAnywhere, Category = "YCN|GAS")
@@ -30,6 +31,16 @@ protected:
 	UPROPERTY()
 	TObjectPtr<UAttributeSet>AttributeSet;
 
+private:
+	//等级
+	UPROPERTY(VisibleAnywhere, ReplicatedUsing = OnRep_Level, Category = "YCN|Player")
+	int32 Level = 1;
+
+private:
+	UFUNCTION()
+	void OnRep_Level(int32 OldLevel);
+
 public:
 	UAttributeSet* GetAttributeSet()const { return AttributeSet; }
+	FORCEINLINE int32 GetPlayerLevel()const { return Level; }
 };

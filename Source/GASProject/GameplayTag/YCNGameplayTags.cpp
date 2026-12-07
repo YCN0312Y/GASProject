@@ -9,5 +9,23 @@ namespace YCNGameplayTags
 	
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Widget_HUD, "YCN.Widget.HUD");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Widget_Message, "YCN.Widget.Message");
-	
+
+	//主要属性
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Primary_Strength, "YCN.Attributes.Primary.Strength");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Primary_Intelligence, "YCN.Attributes.Primary.Intelligence");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Primary_Resilience, "YCN.Attributes.Primary.Resilience");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Primary_Vigor, "YCN.Attributes.Primary.Vigor");
+
+	//次要属性
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_Armor, "YCN.Attributes.Secondary.Armor");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_ArmorPenetration, "YCN.Attributes.Secondary.ArmorPenetration");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_BlockChance, "YCN.Attributes.Secondary.BlockChance");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_CriticalHitChance, "YCN.Attributes.Secondary.CriticalHitChance");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_CriticalHitDamage, "YCN.Attributes.Secondary.CriticalHitDamage");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_CriticalHitResistance, "YCN.Attributes.Secondary.CriticalHitResistance");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_HealthRegeneration, "YCN.Attributes.Secondary.HealthRegeneration");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_ManaRegeneration, "YCN.Attributes.Secondary.ManaRegeneration");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_MaxHealth, "YCN.Attributes.Secondary.MaxHealth");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_MaxMana, "YCN.Attributes.Secondary.MaxMana");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_TestAttribute, "YCN.Attributes.Secondary.TestAttribute");
 }

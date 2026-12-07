@@ -24,11 +24,19 @@ void AYCNCharacterBase::BeginPlay()
 	
 }
 
-void AYCNCharacterBase::InitPrimaryAttributes() const
+void AYCNCharacterBase::InitAttributes(TSubclassOf<UGameplayEffect> InAttributes, float InLevel)const
 {
-	if (!IsValid(GetAbilitySystemComponent()) || !DefaultPrimaryAttributes)return;
+	if (!IsValid(GetAbilitySystemComponent()) || !InAttributes)return;
 
 	FGameplayEffectContextHandle GEContextHandle = GetAbilitySystemComponent()->MakeEffectContext();
-	FGameplayEffectSpecHandle GESpecHandle = GetAbilitySystemComponent()->MakeOutgoingSpec(DefaultPrimaryAttributes, 1.f, GEContextHandle);
+	GEContextHandle.AddSourceObject(this);
+	FGameplayEffectSpecHandle GESpecHandle = GetAbilitySystemComponent()->MakeOutgoingSpec(InAttributes, InLevel, GEContextHandle);
 	GetAbilitySystemComponent()->ApplyGameplayEffectSpecToTarget(*GESpecHandle.Data.Get(), GetAbilitySystemComponent());
+}
+
+void AYCNCharacterBase::InitializeDefaultAttributes()const
+{
+	InitAttributes(DefaultPrimaryAttributes, 1.f);
+	InitAttributes(DefaultSecondaryAttributes, 1.f);
+	InitAttributes(DefaultCoreAttributes, 1.f);
 }

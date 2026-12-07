@@ -5,7 +5,7 @@
 #include "GASProject/FunctionLibrary/YCNFunctionLibrary.h"
 #include "GASProject/Subsystem/YCNWidgetManagerSubsystem.h"
 #include "GASProject/UI/Widget/YCNWidget_MainStack.h"
-#include "GASProject/UI/WidgetController/YCNWidgetController_Overlay.h"
+#include "GASProject/UI/WidgetData/YCNWidgetData_HUD.h"
 #include "GASProject/GameplayTag/YCNGameplayTags.h"
 
 #include "GASProject/DebugHelpper/YCNDebugHelpper.h"
@@ -33,7 +33,7 @@ void AYCNHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 void AYCNHUD::InitPlayerUI(AYCNPlayerController* InPC, AYCNPlayerState* InPS, UAbilitySystemComponent* InASC, UAttributeSet* InAS)
 {
-	if (!MainStackClass || !ControllerOverlayClass)
+	if (!MainStackClass || !WidgetData_HUDClass)
 	{
 		Debug::PrintLog(TEXT("MainStackClass或ControllerOverlayClass无效"));
 		return;
@@ -50,7 +50,7 @@ void AYCNHUD::InitPlayerUI(AYCNPlayerController* InPC, AYCNPlayerState* InPS, UA
 		MainStackWidget->AddToViewport();
 	}
 	const FWidgetControllerParams Params(InPC, InPS, InASC, InAS);
-	UYCNWidgetController_Overlay* ValidedOverlay = GetControllerOverlay(Params);
+	UYCNWidgetData_HUD* ValidedOverlay = GetControllerOverlay(Params);
 
 	if (UYCNWidgetManagerSubsystem* WidgetManager = UYCNWidgetManagerSubsystem::Get(this))
 	{
@@ -61,13 +61,13 @@ void AYCNHUD::InitPlayerUI(AYCNPlayerController* InPC, AYCNPlayerState* InPS, UA
 	}
 }
 
-UYCNWidgetController_Overlay* AYCNHUD::GetControllerOverlay(const FWidgetControllerParams& WCParams)
+UYCNWidgetData_HUD* AYCNHUD::GetControllerOverlay(const FWidgetControllerParams& WCParams)
 {
-	if (!IsValid(ControllerOverlay))
+	if (!IsValid(WidgetData_HUD))
 	{
-		ControllerOverlay = NewObject<UYCNWidgetController_Overlay>(this, ControllerOverlayClass);
-		ControllerOverlay->SetWidgetControllerParams(WCParams);
-		ControllerOverlay->BindCallbacksToDependencies();
+		WidgetData_HUD = NewObject<UYCNWidgetData_HUD>(this, WidgetData_HUDClass);
+		WidgetData_HUD->SetWidgetControllerParams(WCParams);
+		WidgetData_HUD->BindCallbacksToDependencies();
 	}
-	return ControllerOverlay.Get();
+	return WidgetData_HUD.Get();
 }

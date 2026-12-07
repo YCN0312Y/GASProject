@@ -7,7 +7,10 @@
 #include "YCNFunctionLibrary.generated.h"
 
 struct FGameplayTag;
+
 class UYCNWidget_ActivatableWidgetBase;
+class UYCNWidget_Attributes;
+class UYCNListData_Base;
 
 UCLASS()
 class GASPROJECT_API UYCNFunctionLibrary : public UBlueprintFunctionLibrary
@@ -16,5 +19,8 @@ class GASPROJECT_API UYCNFunctionLibrary : public UBlueprintFunctionLibrary
 
 public:
 	UFUNCTION(BlueprintPure, Category = "YCN|Function Library")
-	static TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>GetWidgetByTag(FGameplayTag InWidgetTag);
+	static TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>GetWidgetByTag(UPARAM(meta = (Categories = "YCN.Widget")) FGameplayTag InWidgetTag);
+
+	UFUNCTION(BlueprintCallable, Category = "YCN|Function Library")
+	static TSubclassOf<UYCNWidget_EntryBase>FindWidgetByData(const UYCNListData_Base* InData);
 };

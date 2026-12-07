@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "AbilitySystemInterface.h"
+#include "GASProject/Interface/YCNCombatInterface.h"
 #include "YCNCharacterBase.generated.h"
 
 class USkeletalMeshComponent;
@@ -13,7 +14,7 @@ class UAttributeSet;
 class UGameplayEffect;
 
 UCLASS(Abstract)
-class GASPROJECT_API AYCNCharacterBase : public ACharacter, public IAbilitySystemInterface
+class GASPROJECT_API AYCNCharacterBase : public ACharacter, public IAbilitySystemInterface, public IYCNCombatInterface
 {
 	GENERATED_BODY()
 
@@ -27,7 +28,7 @@ protected:
 
 protected:
 	//武器
-	UPROPERTY(VisibleAnywhere, Category = "YCN|Weapon")
+	UPROPERTY(VisibleDefaultsOnly, Category = "YCN|Weapon")
 	TObjectPtr<USkeletalMeshComponent>Weapon;
 
 	//能力系统组件
@@ -38,15 +39,26 @@ protected:
 	UPROPERTY()
 	TObjectPtr<UAttributeSet>AttributeSet;
 
-	//默认主属性集
+	//默认主要属性集
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|AttributeSet")
 	TSubclassOf<UGameplayEffect>DefaultPrimaryAttributes;
+
+	//默认次要属性集
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|AttributeSet")
+	TSubclassOf<UGameplayEffect>DefaultSecondaryAttributes;
+
+	//默认核心属性集
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|AttributeSet")
+	TSubclassOf<UGameplayEffect>DefaultCoreAttributes;
 protected:
 	//初始化角色能力信息
 	virtual void InitAbilityActorInfo() {};
 
-	void InitPrimaryAttributes() const;
+	//初始化属性集
+	void InitAttributes(TSubclassOf<UGameplayEffect> InAttributes, float InLevel)const;
 
+	//初始化默认属性集
+	void InitializeDefaultAttributes()const;
 public:
 	UAttributeSet* GetAttributeSet() const { return AttributeSet; }
 };

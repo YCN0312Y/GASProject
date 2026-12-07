@@ -66,6 +66,14 @@ void AYCNCharacter::InitAbilityActorInfo()
 			YCNHUD->InitPlayerUI(YCNPC, YCNPS, AbilitySystemComponent, AttributeSet);
 		}
 	}
-	//初始化主属性集
-	InitPrimaryAttributes();
+	//初始化默认属性集
+	InitializeDefaultAttributes();
+}
+
+int32 AYCNCharacter::GetActorLevel()
+{
+	const AYCNPlayerState* YCNPS = GetPlayerState<AYCNPlayerState>();
+	if (!YCNPS)return 0;
+
+	return YCNPS->GetPlayerLevel();
 }

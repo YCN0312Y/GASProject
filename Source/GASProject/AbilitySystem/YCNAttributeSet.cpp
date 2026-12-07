@@ -10,24 +10,36 @@
 UYCNAttributeSet::UYCNAttributeSet()
 {
 	InitHealth(50.f);
-	InitMaxHealth(100.f);
 	InitMana(10.f);
-	InitMaxMana(50.f);
 }
 
 void UYCNAttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
+	/* 主要属性 */
 	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Strength, COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Intelligence, COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Resilience, COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Vigor, COND_None, REPNOTIFY_Always);
 
-	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Health, COND_None, REPNOTIFY_Always);
+	/* 次要属性 */
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Armor, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, ArmorPenetration, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, BlockChance, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, CriticalHitChance, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, CriticalHitDamage, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, CriticalHitResistance, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, HealthRegeneration, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, ManaRegeneration, COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, MaxHealth, COND_None, REPNOTIFY_Always);
-	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Mana, COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, MaxMana, COND_None, REPNOTIFY_Always);
+
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, TestAttribute, COND_None, REPNOTIFY_Always);
+
+	/* 核心属性 */
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Health, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Mana, COND_None, REPNOTIFY_Always);
 }
 
 void UYCNAttributeSet::PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue)
@@ -94,26 +106,6 @@ void UYCNAttributeSet::SetEffectProperties(const FGameplayEffectModCallbackData&
 	}
 }
 
-void UYCNAttributeSet::OnRep_Health(const FGameplayAttributeData& OldValue)
-{
-	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, Health, OldValue);
-}
-
-void UYCNAttributeSet::OnRep_MaxHealth(const FGameplayAttributeData& OldValue)
-{
-	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, MaxHealth, OldValue);
-}
-
-void UYCNAttributeSet::OnRep_Mana(const FGameplayAttributeData& OldValue)
-{
-	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, Mana, OldValue);
-}
-
-void UYCNAttributeSet::OnRep_MaxMana(const FGameplayAttributeData& OldValue)
-{
-	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, MaxMana, OldValue);
-}
-
 void UYCNAttributeSet::OnRep_Strength(const FGameplayAttributeData& OldValue)
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, Strength, OldValue);
@@ -132,4 +124,69 @@ void UYCNAttributeSet::OnRep_Resilience(const FGameplayAttributeData& OldValue)
 void UYCNAttributeSet::OnRep_Vigor(const FGameplayAttributeData& OldValue)
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, Vigor, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_Armor(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, Armor, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_ArmorPenetration(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, ArmorPenetration, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_BlockChance(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, BlockChance, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_CriticalHitChance(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, CriticalHitChance, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_CriticalHitDamage(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, CriticalHitDamage, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_CriticalHitResistance(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, CriticalHitResistance, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_HealthRegeneration(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, HealthRegeneration, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_ManaRegeneration(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, ManaRegeneration, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_MaxHealth(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, MaxHealth, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_MaxMana(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, MaxMana, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_TestAttribute(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, TestAttribute, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_Health(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, Health, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_Mana(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, Mana, OldValue);
 }

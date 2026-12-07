@@ -7,8 +7,8 @@ TOptional<FUIInputConfig> UYCNWidget_ActivatableWidgetBase::GetDesiredInputConfi
 	return FUIInputConfig(ECommonInputMode::All, EMouseCaptureMode::NoCapture, true);
 }
 
-void UYCNWidget_ActivatableWidgetBase::SetWidgetController(UObject* InWidgetController)
+void UYCNWidget_ActivatableWidgetBase::SetWidgetData(UObject* InWidgetData)
 {
-	WidgetController = InWidgetController;
-	WidgetControllerSet();
+	WidgetData = InWidgetData;
+	WidgetDataSet();
 }

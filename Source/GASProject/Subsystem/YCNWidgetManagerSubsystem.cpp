@@ -7,8 +7,8 @@
 #include "GASProject/UI/Widget/YCNWidget_ActivatableWidgetBase.h"
 #include "GASProject/UI/Widget/Message/YCNWidget_Message.h"
 #include "Widgets/CommonActivatableWidgetContainer.h"
-#include "GASProject/UI/WidgetController/YCNWidget_Controller.h"
-#include "GASProject/UI/WidgetController/YCNWidgetController_Overlay.h"
+#include "GASProject/UI/WidgetData/YCNWidgetData_Base.h"
+#include "GASProject/UI/WidgetData/YCNWidgetData_HUD.h"
 
 UYCNWidgetManagerSubsystem* UYCNWidgetManagerSubsystem::Get(const UObject* WorldContextObject)
 {
@@ -38,13 +38,14 @@ void UYCNWidgetManagerSubsystem::ClearOwningMainStack(const UYCNWidget_MainStack
 	}
 }
 
-void UYCNWidgetManagerSubsystem::PushSoftWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> InPushWidget, UObject* InWidgetController)
+void UYCNWidgetManagerSubsystem::PushSoftWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, 
+	TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> InPushWidget, UObject* InWidgetData)
 {
 	if (!IsValid(OwningMainStack) || InPushWidget.IsNull()) return;
 
 	UAssetManager::GetStreamableManager().RequestAsyncLoad(
 		InPushWidget.ToSoftObjectPath(),
-		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, InWidgetController]()
+		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, InWidgetData]()
 		{
 			UClass* LoadedWidgetClass = InPushWidget.Get();
 			if (!LoadedWidgetClass) return;
@@ -53,13 +54,13 @@ void UYCNWidgetManagerSubsystem::PushSoftWidget(UPARAM(meta = (Categories = "YCN
 			{
 				Stack->AddWidget<UYCNWidget_ActivatableWidgetBase>(
 					LoadedWidgetClass,
-					[&InWidgetController](UYCNWidget_ActivatableWidgetBase& Widget)
+					[&InWidgetData](UYCNWidget_ActivatableWidgetBase& Widget)
 					{
-						Widget.SetWidgetController(InWidgetController);
+						Widget.SetWidgetData(InWidgetData);
 
-						if (UYCNWidget_Controller* WidgetController = Cast<UYCNWidget_Controller>(InWidgetController))
+						if (UYCNWidgetData_Base* WidgetData = Cast<UYCNWidgetData_Base>(InWidgetData))
 						{
-							WidgetController->BroadcastInitialValues();
+							WidgetData->BroadcastInitialValues();
 						}
 					});
 			}
@@ -67,13 +68,13 @@ void UYCNWidgetManagerSubsystem::PushSoftWidget(UPARAM(meta = (Categories = "YCN
 }
 
 void UYCNWidgetManagerSubsystem::PushMessageWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, 
-	TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, TSoftObjectPtr<UTexture2D>InImage, const FText& InMessage, UObject* InWidgetController)
+	TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, TSoftObjectPtr<UTexture2D>InImage, const FText& InMessage, UObject* InWidgetData)
 {
 	if (!IsValid(OwningMainStack) || InPushWidget.IsNull()) return;
 
 	UAssetManager::GetStreamableManager().RequestAsyncLoad(
 		InPushWidget.ToSoftObjectPath(),
-		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, InWidgetController, InImage, InMessage]()
+		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, InWidgetData, InImage, InMessage]()
 			{
 				UClass* LoadedWidgetClass = InPushWidget.Get();
 				if (!LoadedWidgetClass) return;
@@ -82,14 +83,14 @@ void UYCNWidgetManagerSubsystem::PushMessageWidget(UPARAM(meta = (Categories = "
 				{
 					UYCNWidget_Message* NewMessage = Stack->AddWidget<UYCNWidget_Message>(
 						LoadedWidgetClass,
-						[&InWidgetController, InImage, InMessage](UYCNWidget_Message& Widget)
+						[&InWidgetData, InImage, InMessage](UYCNWidget_Message& Widget)
 						{
-							Widget.SetWidgetController(InWidgetController);
+							Widget.SetWidgetData(InWidgetData);
 							Widget.InitMessageData(InImage, InMessage);
 
-							if (UYCNWidget_Controller* Controller = Cast<UYCNWidget_Controller>(InWidgetController))
+							if (UYCNWidgetData_Base* WidgetData = Cast<UYCNWidgetData_Base>(InWidgetData))
 							{
-								Controller->BroadcastInitialValues();
+								WidgetData->BroadcastInitialValues();
 							}
 						});
 

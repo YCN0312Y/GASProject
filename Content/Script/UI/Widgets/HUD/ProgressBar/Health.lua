@@ -24,14 +24,14 @@ local M = UnLua.Class()
 --end
 
 function M:Destruct()
-    if self.WidgetController then
-        self.WidgetController.OnHealthChanged:Remove(self, self.OnHealthChanged)
-        self.WidgetController.OnMaxHealthChanged:Remove(self, self.OnMaxHealthChanged)
+    if self.WidgetData then
+        self.WidgetData.OnHealthChanged:Remove(self, self.OnHealthChanged)
+        self.WidgetData.OnMaxHealthChanged:Remove(self, self.OnMaxHealthChanged)
     end
 end
 
-function M:WidgetControllerSet()
-    local Controller = self.WidgetController
+function M:WidgetDataSet()
+    local Controller = self.WidgetData
     if not Controller then
         return
     end

@@ -13,8 +13,16 @@ namespace Debug
 			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::MakeRandomColor(), InMessage);
 		}
 	}
-	inline void PrintLog(const FString& InMessage)
+	inline void PrintLog(const FString& InMessage, ELogVerbosity::Type Verbosity = ELogVerbosity::Warning)
 	{
-		UE_LOG(LogYCNGAS, Warning, TEXT("%s"), *InMessage);
+		switch (Verbosity)
+		{
+		case ELogVerbosity::Warning:
+			UE_LOG(LogYCNGAS, Warning, TEXT("%s"), *InMessage);
+			break;
+		case ELogVerbosity::Error:
+			UE_LOG(LogYCNGAS, Error, TEXT("%s"), *InMessage);
+			break;
+		}
 	}
 }

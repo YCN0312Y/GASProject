@@ -2,6 +2,7 @@
 
 #include "GASProject/FunctionLibrary/YCNFunctionLibrary.h"
 #include "GASProject/Settings/YCNDeveloperSettings.h"
+#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Base.h"
 
 TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> UYCNFunctionLibrary::GetWidgetByTag(FGameplayTag InWidgetTag)
 {
@@ -21,4 +22,12 @@ TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> UYCNFunctionLibrary::GetWidgetBy
 		return Settings->ModalWidgetSoftReference.FindRef(InWidgetTag);
 	}
 	return nullptr;
+}
+
+TSubclassOf<UYCNWidget_EntryBase> UYCNFunctionLibrary::FindWidgetByData(const UYCNListData_Base* InData)
+{
+	if (!IsValid(InData)) return nullptr;
+	
+	const UYCNDeveloperSettings* Settings = GetDefault<UYCNDeveloperSettings>();
+	return Settings->ListDataWidgetList.FindRef(InData->GetClass());
 }

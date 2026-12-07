@@ -60,60 +60,84 @@ public:
 	//属性变更后更改
 	virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)override;
 public:
-	/*
-	* 主要属性
-	*/
+	/* 主要属性 */
 	//力量
-	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Strength, Category = "YCN|Main Attributes")
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Strength, Category = "YCN|Primary Attributes")
 	FGameplayAttributeData Strength;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Strength);
 	//智力
-	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Intelligence, Category = "YCN|Main Attributes")
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Intelligence, Category = "YCN|Primary Attributes")
 	FGameplayAttributeData Intelligence;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Intelligence);
 	//耐力
-	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Resilience, Category = "YCN|Main Attributes")
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Resilience, Category = "YCN|Primary Attributes")
 	FGameplayAttributeData Resilience;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Resilience);
 	//活力
-	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Vigor, Category = "YCN|Main Attributes")
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Vigor, Category = "YCN|Primary Attributes")
 	FGameplayAttributeData Vigor;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Vigor);
 
-	/*
-	* 核心属性
-	*/
+	/* 次要属性 */
+	//防御力
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Armor, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData Armor;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Armor);
+	//物理穿透
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_ArmorPenetration, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData ArmorPenetration;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, ArmorPenetration);
+	//格挡率
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_BlockChance, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData BlockChance;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, BlockChance);
+	//暴击率
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_CriticalHitChance, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData CriticalHitChance;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, CriticalHitChance);
+	//暴击伤害
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_CriticalHitDamage, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData CriticalHitDamage;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, CriticalHitDamage);
+	//暴击抗性
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_CriticalHitResistance, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData CriticalHitResistance;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, CriticalHitResistance);
+	//生命回复
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_HealthRegeneration, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData HealthRegeneration;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, HealthRegeneration);
+	//法力回复
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_ManaRegeneration, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData ManaRegeneration;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, ManaRegeneration);
+	//最大生命值
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxHealth, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData MaxHealth;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, MaxHealth);
+	//最大魔法值
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxMana, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData MaxMana;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, MaxMana);
+	//测试属性
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_TestAttribute, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData TestAttribute;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, TestAttribute);
+
+	/* 核心属性 */
 	//生命值
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Health, Category = "YCN|Core Attributes")
 	FGameplayAttributeData Health;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Health);
-	//最大生命值
-	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxHealth, Category = "YCN|Core Attributes")
-	FGameplayAttributeData MaxHealth;
-	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, MaxHealth);
 	//魔法值
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Mana, Category = "YCN|Core Attributes")
 	FGameplayAttributeData Mana;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Mana);
-	//最大魔法值
-	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxMana, Category = "YCN|Core Attributes")
-	FGameplayAttributeData MaxMana;
-	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, MaxMana);
+
 
 	FEffectProperties EffectProperties;
 private:
-	//生命值
-	UFUNCTION()
-	void OnRep_Health(const FGameplayAttributeData& OldValue);
-	UFUNCTION()
-	void OnRep_MaxHealth(const FGameplayAttributeData& OldValue);
-
-	//魔法值
-	UFUNCTION()
-	void OnRep_Mana(const FGameplayAttributeData& OldValue);
-	UFUNCTION()
-	void OnRep_MaxMana(const FGameplayAttributeData& OldValue);
-
+	/* 主要属性 */
 	//力量
 	UFUNCTION()
 	void OnRep_Strength(const FGameplayAttributeData& OldValue);
@@ -126,6 +150,49 @@ private:
 	//活力
 	UFUNCTION()
 	void OnRep_Vigor(const FGameplayAttributeData& OldValue);
+
+	/* 次要属性 */
+	//防御力
+	UFUNCTION()
+	void OnRep_Armor(const FGameplayAttributeData& OldValue);
+	//物理穿透
+	UFUNCTION()
+	void OnRep_ArmorPenetration(const FGameplayAttributeData& OldValue);
+	//格挡率
+	UFUNCTION()
+	void OnRep_BlockChance(const FGameplayAttributeData& OldValue);
+	//暴击率
+	UFUNCTION()
+	void OnRep_CriticalHitChance(const FGameplayAttributeData& OldValue);
+	//暴击伤害
+	UFUNCTION()
+	void OnRep_CriticalHitDamage(const FGameplayAttributeData& OldValue);
+	//暴击抗性
+	UFUNCTION()
+	void OnRep_CriticalHitResistance(const FGameplayAttributeData& OldValue);
+	//生命回复
+	UFUNCTION()
+	void OnRep_HealthRegeneration(const FGameplayAttributeData& OldValue);
+	//法力回复
+	UFUNCTION()
+	void OnRep_ManaRegeneration(const FGameplayAttributeData& OldValue);
+	//最大生命值
+	UFUNCTION()
+	void OnRep_MaxHealth(const FGameplayAttributeData& OldValue);
+	//最大法力值
+	UFUNCTION()
+	void OnRep_MaxMana(const FGameplayAttributeData& OldValue);
+	//测试属性
+	UFUNCTION()
+	void OnRep_TestAttribute(const FGameplayAttributeData& OldValue);
+
+	/* 核心属性 */
+	//生命值
+	UFUNCTION()
+	void OnRep_Health(const FGameplayAttributeData& OldValue);
+	//魔法值
+	UFUNCTION()
+	void OnRep_Mana(const FGameplayAttributeData& OldValue);
 
 	//设置效果属性
 	void SetEffectProperties(const FGameplayEffectModCallbackData& InData, FEffectProperties& InProps)const;

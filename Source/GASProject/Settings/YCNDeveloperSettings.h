@@ -9,6 +9,8 @@
 
 class UYCNWidget_ActivatableWidgetBase;
 class UYCNWidget_MainStack;
+class UYCNListData_Base;
+class UYCNWidget_EntryBase;
 
 UCLASS(Config = Game, defaultconfig, meta = (DisplayName = "YCN GAS Settings"))
 class GASPROJECT_API UYCNDeveloperSettings : public UDeveloperSettings
@@ -26,4 +28,8 @@ public:
 	//Modal控件软引用
 	UPROPERTY(Config, EditAnywhere, Category = "Widget", meta = (ForceInlineRow, Categories = "YCN.Widget"))
 	TMap<FGameplayTag, TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>>ModalWidgetSoftReference;
+
+	//数据条目控件
+	UPROPERTY(Config, EditAnywhere, Category = "Widget", meta = (ForceInlineRow))
+	TMap<TSubclassOf<UYCNListData_Base>, TSubclassOf<UYCNWidget_EntryBase>> ListDataWidgetList;
 };

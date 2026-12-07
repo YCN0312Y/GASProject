@@ -45,3 +45,8 @@ void AYCNEnemy::UnHighLightActor()
 	GetMesh()->SetRenderCustomDepth(false);
 	Weapon->SetRenderCustomDepth(false);
 }
+
+int32 AYCNEnemy::GetActorLevel()
+{
+	return Level;
+}

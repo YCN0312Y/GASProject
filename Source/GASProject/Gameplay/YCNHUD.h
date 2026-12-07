@@ -1,4 +1,4 @@
-// Copyright © 2026 YuChangNian. All Rights Reserved.
+﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
 #pragma once
 
@@ -11,7 +11,7 @@ class UAbilitySystemComponent;
 class AYCNPlayerState;
 class AYCNPlayerController;
 class UYCNWidget_UserWidgetBase;
-class UYCNWidgetController_Overlay;
+class UYCNWidgetData_HUD;
 class UYCNWidget_MainStack;
 class UYCNWidgetManagerSubsystem;
 
@@ -36,14 +36,14 @@ private:
 	TSubclassOf<UYCNWidget_MainStack>MainStackClass;
 	
 	UPROPERTY(Transient)
-	TObjectPtr<UYCNWidgetController_Overlay> ControllerOverlay;
+	TObjectPtr<UYCNWidgetData_HUD> WidgetData_HUD;
 	
 	UPROPERTY(EditDefaultsOnly, Category = "YCN|Widget")
-	TSubclassOf<UYCNWidgetController_Overlay>ControllerOverlayClass;
+	TSubclassOf<UYCNWidgetData_HUD>WidgetData_HUDClass;
 
 public:
 	//初始化玩家UI
 	void InitPlayerUI(AYCNPlayerController* InPC, AYCNPlayerState* InPS, UAbilitySystemComponent* InASC, UAttributeSet* InAS);
 	
-	UYCNWidgetController_Overlay* GetControllerOverlay(const FWidgetControllerParams& WCParams);
+	UYCNWidgetData_HUD* GetControllerOverlay(const FWidgetControllerParams& WCParams);
 };
