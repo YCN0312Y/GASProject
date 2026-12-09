@@ -19,9 +19,10 @@ protected:
 	TObjectPtr<UObject>WidgetData;
 
 protected:
-	//控件控制器设置
+	//控件数据设置
 	UFUNCTION(BlueprintImplementableEvent, Category = "YCN|Widget")
 	void WidgetDataSet();
+	virtual void NativeOnWidgetDataSet() {};
 
 public:
 	UFUNCTION(BlueprintCallable, Category = "YCN|Widget")

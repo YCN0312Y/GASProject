@@ -26,11 +26,11 @@ private:
 
 private:
 	//弹簧臂
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Camera", meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<USpringArmComponent>SpringArm;
 
 	//摄像机
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Camera", meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UCameraComponent>Camera;
 
 public:

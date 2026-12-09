@@ -3,6 +3,7 @@
 #include "GASProject/Character/YCNCharacterBase.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "AbilitySystemComponent.h"
+#include "GASProject/Components/YCNAbilitySystemComponent.h"
 
 AYCNCharacterBase::AYCNCharacterBase()
 {
@@ -39,4 +40,12 @@ void AYCNCharacterBase::InitializeDefaultAttributes()const
 	InitAttributes(DefaultPrimaryAttributes, 1.f);
 	InitAttributes(DefaultSecondaryAttributes, 1.f);
 	InitAttributes(DefaultCoreAttributes, 1.f);
+}
+
+void AYCNCharacterBase::AddCharacterAbilities()
+{
+	if (!HasAuthority() || !IsValid(AbilitySystemComponent))return;
+
+	UYCNAbilitySystemComponent* YCNASC = CastChecked<UYCNAbilitySystemComponent>(AbilitySystemComponent);
+	YCNASC->AddCharacterAbilities(StartupAbilities);
 }

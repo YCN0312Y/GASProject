@@ -3,121 +3,75 @@
 #include "GASProject/UI/Widget/Entry/ListData/YCNListData_Register.h"
 #include "GASProject/UI/Widget/Entry/ListData/YCNListData_Value.h"
 #include "GASProject/UI/Widget/Entry/ListData/YCNListData_Text.h"
+#include "GASProject/GameplayTag/YCNGameplayTags.h"
 
 void UYCNListData_Register::InitRegisterData()
 {
 	InitAttributesList();
 }
 
+UYCNListData_Base* UYCNListData_Register::FindDataByTag(const FGameplayTag& InTag) const
+{
+	if (const TObjectPtr<UYCNListData_Base>* Found = TagToDataMap.Find(InTag))
+	{
+		return Found->Get();
+	}
+	return nullptr;
+}
+
 void UYCNListData_Register::InitAttributesList()
 {
 	//属性点
-	UYCNListData_Value* AttritbutePoints = NewObject<UYCNListData_Value>(this);
-	CreateValueData(AttritbutePoints, FName("AttritbutePoints"), FText::FromString(TEXT("属性点")), 2);
-	RegisterDataList.Add(AttritbutePoints);
+	CreateValueData(FName("AttributePoints"), FGameplayTag(), FText::FromString(TEXT("属性点")));
 
 	//主要属性
-	UYCNListData_Text* PrimaryAttributes = NewObject<UYCNListData_Text>(this);
-	CreateTextData(PrimaryAttributes, FName("PrimaryAttributes"), FText::FromString(TEXT("主要属性")));
-	RegisterDataList.Add(PrimaryAttributes);
-
-	//力量
-	UYCNListData_ModValue* Strength = NewObject<UYCNListData_ModValue>(this);
-	CreateModValueData(Strength, FName("Strength"), FText::FromString(TEXT("力量")), 2);
-	RegisterDataList.Add(Strength);
-
-	//智力
-	UYCNListData_ModValue* Intelligence = NewObject<UYCNListData_ModValue>(this);
-	CreateModValueData(Intelligence, FName("Intelligence"), FText::FromString(TEXT("智力")), 2);
-	RegisterDataList.Add(Intelligence);
-
-	//耐力
-	UYCNListData_ModValue* Resilience = NewObject<UYCNListData_ModValue>(this);
-	CreateModValueData(Resilience, FName("Resilience"), FText::FromString(TEXT("耐力")), 2);
-	RegisterDataList.Add(Resilience);
-
-	//活力
-	UYCNListData_ModValue* Vigor = NewObject<UYCNListData_ModValue>(this);
-	CreateModValueData(Vigor, FName("Vigor"), FText::FromString(TEXT("活力")), 2);
-	RegisterDataList.Add(Vigor);
+	CreateTextData(FName("PrimaryAttributes"), FText::FromString(TEXT("主要属性")));
+	CreateModValueData(FName("Strength"), YCNGameplayTags::YCN_Attributes_Primary_Strength, FText::FromString(TEXT("力量")));
+	CreateModValueData(FName("Intelligence"), YCNGameplayTags::YCN_Attributes_Primary_Intelligence, FText::FromString(TEXT("智力")));
+	CreateModValueData(FName("Resilience"), YCNGameplayTags::YCN_Attributes_Primary_Resilience, FText::FromString(TEXT("耐力")));
+	CreateModValueData(FName("Vigor"), YCNGameplayTags::YCN_Attributes_Primary_Vigor, FText::FromString(TEXT("活力")));
 
 	//次要属性
-	UYCNListData_Text* SecondaryAttributes = NewObject<UYCNListData_Text>(this);
-	CreateTextData(SecondaryAttributes, FName("SecondaryAttributes"), FText::FromString(TEXT("次要属性")));
-	RegisterDataList.Add(SecondaryAttributes);
-
-	//物理防御
-	UYCNListData_Value* Armor = NewObject<UYCNListData_Value>(this);
-	CreateValueData(Armor, FName("Armor"), FText::FromString(TEXT("物理防御")), 2);
-	RegisterDataList.Add(Armor);
-
-	//物理穿透
-	UYCNListData_Value* ArmorPenetration = NewObject<UYCNListData_Value>(this);
-	CreateValueData(ArmorPenetration, FName("ArmorPenetration"), FText::FromString(TEXT("物理穿透")), 2);
-	RegisterDataList.Add(ArmorPenetration);
-
-	//格挡率
-	UYCNListData_Value* BlockChance = NewObject<UYCNListData_Value>(this);
-	CreateValueData(BlockChance, FName("BlockChance"), FText::FromString(TEXT("格挡率")), 2);
-	RegisterDataList.Add(BlockChance);
-
-	//暴击率
-	UYCNListData_Value* CriticalHitChance = NewObject<UYCNListData_Value>(this);
-	CreateValueData(CriticalHitChance, FName("CriticalHitChance"), FText::FromString(TEXT("暴击率")), 2);
-	RegisterDataList.Add(CriticalHitChance);
-
-	//暴击伤害
-	UYCNListData_Value* CriticalHitDamage = NewObject<UYCNListData_Value>(this);
-	CreateValueData(CriticalHitDamage, FName("CriticalHitDamage"), FText::FromString(TEXT("暴击伤害")), 2);
-	RegisterDataList.Add(CriticalHitDamage);
-
-	//暴击抗性
-	UYCNListData_Value* CriticalHitResistance = NewObject<UYCNListData_Value>(this);
-	CreateValueData(CriticalHitResistance, FName("CriticalHitResistance"), FText::FromString(TEXT("暴击抗性")), 2);
-	RegisterDataList.Add(CriticalHitResistance);
-
-	//生命回复
-	UYCNListData_Value* HealthRegeneration = NewObject<UYCNListData_Value>(this);
-	CreateValueData(HealthRegeneration, FName("HealthRegeneration"), FText::FromString(TEXT("生命回复")), 2);
-	RegisterDataList.Add(HealthRegeneration);
-
-	//魔法回复
-	UYCNListData_Value* ManaRegeneration = NewObject<UYCNListData_Value>(this);
-	CreateValueData(ManaRegeneration, FName("ManaRegeneration"), FText::FromString(TEXT("魔法回复")), 2);
-	RegisterDataList.Add(ManaRegeneration);
-
-	//最大生命值
-	UYCNListData_Value* MaxHealth = NewObject<UYCNListData_Value>(this);
-	CreateValueData(MaxHealth, FName("MaxHealth"), FText::FromString(TEXT("最大生命值")), 2);
-	RegisterDataList.Add(MaxHealth);
-
-	//最大魔法值
-	UYCNListData_Value* MaxMana = NewObject<UYCNListData_Value>(this);
-	CreateValueData(MaxMana, FName("MaxMana"), FText::FromString(TEXT("最大魔法值")), 2);
-	RegisterDataList.Add(MaxMana);
-
-	//测试属性
-	UYCNListData_Value* TestAttribute = NewObject<UYCNListData_Value>(this);
-	CreateValueData(TestAttribute, FName("TestAttribute"), FText::FromString(TEXT("测试属性")), 2);
-	RegisterDataList.Add(TestAttribute);
+	CreateTextData(FName("SecondaryAttributes"), FText::FromString(TEXT("次要属性")));
+	CreateValueData(FName("Armor"), YCNGameplayTags::YCN_Attributes_Secondary_Armor, FText::FromString(TEXT("防御力")));
+	CreateValueData(FName("ArmorPenetration"), YCNGameplayTags::YCN_Attributes_Secondary_ArmorPenetration, FText::FromString(TEXT("物理穿透")));
+	CreateValueData(FName("BlockChance"), YCNGameplayTags::YCN_Attributes_Secondary_BlockChance, FText::FromString(TEXT("格挡率")));
+	CreateValueData(FName("CriticalHitChance"), YCNGameplayTags::YCN_Attributes_Secondary_CriticalHitChance, FText::FromString(TEXT("暴击率")));
+	CreateValueData(FName("CriticalHitDamage"), YCNGameplayTags::YCN_Attributes_Secondary_CriticalHitDamage, FText::FromString(TEXT("暴击伤害")));
+	CreateValueData(FName("CriticalHitResistance"), YCNGameplayTags::YCN_Attributes_Secondary_CriticalHitResistance, FText::FromString(TEXT("暴击抗性")));
+	CreateValueData(FName("HealthRegeneration"), YCNGameplayTags::YCN_Attributes_Secondary_HealthRegeneration, FText::FromString(TEXT("生命回复")));
+	CreateValueData(FName("ManaRegeneration"), YCNGameplayTags::YCN_Attributes_Secondary_ManaRegeneration, FText::FromString(TEXT("法力回复")));
+	CreateValueData(FName("MaxHealth"), YCNGameplayTags::YCN_Attributes_Secondary_MaxHealth, FText::FromString(TEXT("最大生命值")));
+	CreateValueData(FName("MaxMana"), YCNGameplayTags::YCN_Attributes_Secondary_MaxMana, FText::FromString(TEXT("最大魔法值")));
 }
 
-void UYCNListData_Register::CreateTextData(UYCNListData_Text* InData, const FName& InDataID, const FText& InDisplayText)
+void UYCNListData_Register::Create(UYCNListData_Base* InData, const FName& InDataID, const FText& InDisplayText, const FGameplayTag& InAttributeTag)
 {
 	InData->SetDataID(InDataID);
 	InData->SetDataDisplayText(InDisplayText);
+
+	RegisterDataList.Add(InData);
+	if (InAttributeTag.IsValid())
+	{
+		InData->SetDataTag(InAttributeTag);
+		TagToDataMap.Add(InAttributeTag, InData);
+	}
 }
 
-void UYCNListData_Register::CreateValueData(UYCNListData_Value* InData, const FName& InDataID, const FText& InDisplayText, int32 InDataDefaultValue)
+void UYCNListData_Register::CreateTextData(const FName& InDataID, const FText& InDisplayText)
 {
-	InData->SetDataID(InDataID);
-	InData->SetDataDisplayText(InDisplayText);
-	InData->SetDataDefaultValue(InDataDefaultValue);
+	UYCNListData_Text* NewData = NewObject<UYCNListData_Text>(this);
+	Create(NewData, InDataID, InDisplayText);
 }
 
-void UYCNListData_Register::CreateModValueData(UYCNListData_ModValue* InData, const FName& InDataID, const FText& InDisplayText, int32 InDataDefaultValue)
+void UYCNListData_Register::CreateValueData(const FName& InDataID, const FGameplayTag& InAttributeTag, const FText& InDisplayText)
 {
-	InData->SetDataID(InDataID);
-	InData->SetDataDisplayText(InDisplayText);
-	InData->SetDataDefaultValue(InDataDefaultValue);
+	UYCNListData_Value* NewData = NewObject<UYCNListData_Value>(this);
+	Create(NewData, InDataID, InDisplayText, InAttributeTag);
+}
+
+void UYCNListData_Register::CreateModValueData(const FName& InDataID, const FGameplayTag& InAttributeTag, const FText& InDisplayText)
+{
+	UYCNListData_ModValue* NewData = NewObject<UYCNListData_ModValue>(this);
+	Create(NewData, InDataID, InDisplayText, InAttributeTag);
 }

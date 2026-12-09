@@ -134,8 +134,10 @@ public:
 	FGameplayAttributeData Mana;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Mana);
 
-
+	//效果属性
 	FEffectProperties EffectProperties;
+
+	TMap<FGameplayTag, FGameplayAttribute>TagsToAttributes;
 private:
 	/* 主要属性 */
 	//力量

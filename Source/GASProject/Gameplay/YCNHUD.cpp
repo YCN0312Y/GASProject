@@ -2,10 +2,11 @@
 
 #include "GASProject/Gameplay/YCNHUD.h"
 #include "YCNPlayerController.h"
-#include "GASProject/FunctionLibrary/YCNFunctionLibrary.h"
+#include "GASProject/FunctionLibrary/YCNWidgetSystemLibrary.h"
 #include "GASProject/Subsystem/YCNWidgetManagerSubsystem.h"
 #include "GASProject/UI/Widget/YCNWidget_MainStack.h"
 #include "GASProject/UI/WidgetData/YCNWidgetData_HUD.h"
+#include "GASProject/UI/WidgetData/YCNWidgetData_AttributeMenu.h"
 #include "GASProject/GameplayTag/YCNGameplayTags.h"
 
 #include "GASProject/DebugHelpper/YCNDebugHelpper.h"
@@ -49,25 +50,36 @@ void AYCNHUD::InitPlayerUI(AYCNPlayerController* InPC, AYCNPlayerState* InPS, UA
 	{
 		MainStackWidget->AddToViewport();
 	}
-	const FWidgetControllerParams Params(InPC, InPS, InASC, InAS);
-	UYCNWidgetData_HUD* ValidedOverlay = GetControllerOverlay(Params);
+	const FWidgetDataParams Params(InPC, InPS, InASC, InAS);
+	UYCNWidgetData_HUD* ValidedOverlay = GetWidgetDataHUD(Params);
 
 	if (UYCNWidgetManagerSubsystem* WidgetManager = UYCNWidgetManagerSubsystem::Get(this))
 	{
 		WidgetManager->SetOwningMainStack(MainStackWidget);
 		
-		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> FoundWidget = UYCNFunctionLibrary::GetWidgetByTag(FGameplayTag(YCNGameplayTags::YCN_Widget_HUD));
+		TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> FoundWidget = UYCNWidgetSystemLibrary::GetWidgetByTag(FGameplayTag(YCNGameplayTags::YCN_Widget_HUD));
 		WidgetManager->PushSoftWidget(FGameplayTag(YCNGameplayTags::YCN_WidgetStack_HUD), FoundWidget, ValidedOverlay);
 	}
 }
 
-UYCNWidgetData_HUD* AYCNHUD::GetControllerOverlay(const FWidgetControllerParams& WCParams)
+UYCNWidgetData_HUD* AYCNHUD::GetWidgetDataHUD(const FWidgetDataParams& WDParams)
 {
 	if (!IsValid(WidgetData_HUD))
 	{
 		WidgetData_HUD = NewObject<UYCNWidgetData_HUD>(this, WidgetData_HUDClass);
-		WidgetData_HUD->SetWidgetControllerParams(WCParams);
+		WidgetData_HUD->SetWidgetDataParams(WDParams);
 		WidgetData_HUD->BindCallbacksToDependencies();
 	}
 	return WidgetData_HUD.Get();
+}
+
+UYCNWidgetData_AttributeMenu* AYCNHUD::GetWidgetDataAttributeMenu(const FWidgetDataParams& WDParams)
+{
+	if (!IsValid(WidgetData_AttributeMenu))
+	{
+		WidgetData_AttributeMenu = NewObject<UYCNWidgetData_AttributeMenu>(this, WidgetData_AttributeMenuClass);
+		WidgetData_AttributeMenu->SetWidgetDataParams(WDParams);
+		WidgetData_AttributeMenu->BindCallbacksToDependencies();
+	}
+	return WidgetData_AttributeMenu.Get();
 }

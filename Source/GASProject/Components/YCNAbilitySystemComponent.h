@@ -22,4 +22,6 @@ protected:
 
 public:
 	void AbilityActorInfoSet();
+
+	void AddCharacterAbilities(const TArray<TSubclassOf<UGameplayAbility>>& InStartupAbilities);
 };

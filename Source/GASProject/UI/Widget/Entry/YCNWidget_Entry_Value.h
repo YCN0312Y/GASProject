@@ -7,6 +7,7 @@
 #include "YCNWidget_Entry_Value.generated.h"
 
 class UCommonNumericTextBlock;
+class UYCNListData_Base;
 
 UCLASS(Abstract, BlueprintType, meta = (DisableNativeTick))
 class GASPROJECT_API UYCNWidget_Entry_Value : public UYCNWidget_EntryBase
@@ -14,9 +15,9 @@ class GASPROJECT_API UYCNWidget_Entry_Value : public UYCNWidget_EntryBase
 	GENERATED_BODY()
 	
 protected:
-	virtual void NativeOnListItemObjectSet(UObject* ListItemObject)override;
+	virtual void HandleOnListDataUpdated(UYCNListData_Base* InData) override;
 
-private:
+protected:
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UCommonNumericTextBlock>CommonNumeric_Value;
+	TObjectPtr<UCommonNumericTextBlock> CommonNumeric_Value;
 };

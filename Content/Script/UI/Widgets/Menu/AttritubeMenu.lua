@@ -21,12 +21,6 @@ function M:Destruct()
     end
 end
 
---function M:PreConstruct(IsDesignTime)
---end
-
---function M:Tick(MyGeometry, InDeltaTime)
---end
-
 function M:OnClicked_Close()
     self:DeactivateWidget()
 end

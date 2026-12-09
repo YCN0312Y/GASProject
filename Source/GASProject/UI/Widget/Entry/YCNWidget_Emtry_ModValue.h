@@ -7,6 +7,7 @@
 #include "YCNWidget_Emtry_ModValue.generated.h"
 
 class UYCNWidget_ButtonBase;
+class UCommonNumericTextBlock;
 
 UCLASS(Abstract, BlueprintType, meta = (DisableNativeTick))
 class GASPROJECT_API UYCNWidget_Emtry_ModValue : public UYCNWidget_EntryBase
@@ -14,10 +15,13 @@ class GASPROJECT_API UYCNWidget_Emtry_ModValue : public UYCNWidget_EntryBase
 	GENERATED_BODY()
 
 protected:
-	virtual void NativeOnListItemObjectSet(UObject* ListItemObject)override;
-	
-private:
-	//加
+	virtual void HandleOnListDataUpdated(UYCNListData_Base* InData) override;
+
+protected:
+	//加属性值按钮
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UYCNWidget_ButtonBase>CommonButton_Add;
+	//属性值
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UCommonNumericTextBlock> CommonNumeric_Value;
 };

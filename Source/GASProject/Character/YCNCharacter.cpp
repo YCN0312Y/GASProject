@@ -39,6 +39,8 @@ void AYCNCharacter::PossessedBy(AController* NewController)
 	Super::PossessedBy(NewController);
 
 	InitAbilityActorInfo();
+
+	AddCharacterAbilities();
 }
 
 void AYCNCharacter::OnRep_PlayerState()

@@ -14,8 +14,9 @@ class UYCNWidget_UserWidgetBase;
 class UYCNWidgetData_HUD;
 class UYCNWidget_MainStack;
 class UYCNWidgetManagerSubsystem;
+class UYCNWidgetData_AttributeMenu;
 
-struct FWidgetControllerParams;
+struct FWidgetDataParams;
 
 UCLASS()
 class GASPROJECT_API AYCNHUD : public AHUD
@@ -35,15 +36,24 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "YCN|Widget")
 	TSubclassOf<UYCNWidget_MainStack>MainStackClass;
 	
+	/* 控件数据 */
+	//HUD
 	UPROPERTY(Transient)
 	TObjectPtr<UYCNWidgetData_HUD> WidgetData_HUD;
-	
 	UPROPERTY(EditDefaultsOnly, Category = "YCN|Widget")
 	TSubclassOf<UYCNWidgetData_HUD>WidgetData_HUDClass;
+
+	//属性菜单
+	UPROPERTY(Transient)
+	TObjectPtr<UYCNWidgetData_AttributeMenu>WidgetData_AttributeMenu;
+	UPROPERTY(EditDefaultsOnly, Category = "YCN|Widget")
+	TSubclassOf<UYCNWidgetData_AttributeMenu>WidgetData_AttributeMenuClass;
 
 public:
 	//初始化玩家UI
 	void InitPlayerUI(AYCNPlayerController* InPC, AYCNPlayerState* InPS, UAbilitySystemComponent* InASC, UAttributeSet* InAS);
 	
-	UYCNWidgetData_HUD* GetControllerOverlay(const FWidgetControllerParams& WCParams);
+	UYCNWidgetData_HUD* GetWidgetDataHUD(const FWidgetDataParams& WDParams);
+
+	UYCNWidgetData_AttributeMenu* GetWidgetDataAttributeMenu(const FWidgetDataParams& WDParams);
 };

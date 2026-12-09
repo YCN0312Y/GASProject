@@ -2,7 +2,7 @@
 
 #include "GASProject/UI/WidgetData/YCNWidgetData_Base.h"
 
-void UYCNWidgetData_Base::SetWidgetControllerParams(const FWidgetControllerParams& InParams)
+void UYCNWidgetData_Base::SetWidgetDataParams(const FWidgetDataParams& InParams)
 {
 	YCNPlayerController = InParams.YCNPlayerController;
 	YCNPlayerState = InParams.YCNPlayerState;

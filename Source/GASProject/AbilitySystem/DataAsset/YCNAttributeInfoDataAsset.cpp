@@ -1,10 +1,10 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/AbilitySystem/DataAsset/YCNAttributeInfo.h"
+#include "GASProject/AbilitySystem/DataAsset/YCNAttributeInfoDataAsset.h"
 
 #include "GASProject/DebugHelpper/YCNDebugHelpper.h"
 
-FYCNAttributeInfoEntry UYCNAttributeInfo::FindAttributeInfoForTag(const FGameplayTag& InAttributeTag, bool bLogNotFound)
+FYCNAttributeInfoEntry UYCNAttributeInfoDataAsset::FindAttributeInfoForTag(const FGameplayTag& InAttributeTag, bool bLogNotFound)
 {
 	const FYCNAttributeInfoEntry* FoundInfo = AttributeInfo.FindByPredicate(
 		[&InAttributeTag](const FYCNAttributeInfoEntry& Info)

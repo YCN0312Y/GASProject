@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
 #include "GameplayTagContainer.h"
-#include "YCNAttributeInfo.generated.h"
+#include "YCNAttributeInfoDataAsset.generated.h"
 
 //属性信息
 USTRUCT(BlueprintType)
@@ -31,7 +31,7 @@ struct FYCNAttributeInfoEntry
 };
 
 UCLASS()
-class GASPROJECT_API UYCNAttributeInfo : public UDataAsset
+class GASPROJECT_API UYCNAttributeInfoDataAsset : public UDataAsset
 {
 	GENERATED_BODY()
 	

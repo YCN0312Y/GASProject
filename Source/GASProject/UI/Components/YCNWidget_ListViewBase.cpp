@@ -2,7 +2,7 @@
 
 #include "GASProject/UI/Components/YCNWidget_ListViewBase.h"
 #include "GASProject/UI/Widget/Entry/ListData/YCNListData_Base.h"
-#include "GASProject/FunctionLibrary/YCNFunctionLibrary.h"
+#include "GASProject/FunctionLibrary/YCNWidgetSystemLibrary.h"
 #include "GASProject/UI/Widget/Entry/YCNWidget_EntryBase.h"
 
 UUserWidget& UYCNWidget_ListViewBase::OnGenerateEntryWidgetInternal(UObject* Item, TSubclassOf<UUserWidget> DesiredEntryClass, const TSharedRef<STableViewBase>& OwnerTable)
@@ -16,7 +16,7 @@ UUserWidget& UYCNWidget_ListViewBase::OnGenerateEntryWidgetInternal(UObject* Ite
 	UYCNListData_Base* DataObjectItem = Cast<UYCNListData_Base>(Item);
 	if (DataObjectItem)
 	{
-		TSubclassOf<UYCNWidget_EntryBase>FoundWidgetClass = UYCNFunctionLibrary::FindWidgetByData(DataObjectItem);
+		TSubclassOf<UYCNWidget_EntryBase>FoundWidgetClass = UYCNWidgetSystemLibrary::FindWidgetByData(DataObjectItem);
 		return GenerateTypedEntry<UYCNWidget_EntryBase>(FoundWidgetClass, OwnerTable);
 	}
 

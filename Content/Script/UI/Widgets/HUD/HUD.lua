@@ -81,7 +81,13 @@ function M:OnClicked_AttributesMenu()
     local WidgetTag = UE.FGameplayTag()
     WidgetTag.TagName = "YCN.Widget.AttributesMenu"
 
-    local PushWidget = UE.UYCNFunctionLibrary.GetWidgetByTag(WidgetTag)
-    WidgetManager:PushSoftWidget(StackTag, PushWidget, self.WidgetData)
+    local PushWidget = UE.UYCNWidgetSystemLibrary.GetWidgetByTag(WidgetTag)
+    local MenuData = UE.UYCNWidgetSystemLibrary.GetAttributeMenuWidgetData(self)
+    if not MenuData then
+        print("属性菜单数据获取失败")
+        return
+    end
+
+    WidgetManager:PushSoftWidget(StackTag, PushWidget, MenuData)
 end
 return M

@@ -12,13 +12,13 @@ class AYCNPlayerState;
 class AYCNPlayerController;
 
 USTRUCT(BlueprintType)
-struct FWidgetControllerParams
+struct FWidgetDataParams
 {
 	GENERATED_BODY()
 
-	FWidgetControllerParams() {}
+	FWidgetDataParams() {}
 	
-	FWidgetControllerParams(AYCNPlayerController* InPC,AYCNPlayerState* InPS,UAbilitySystemComponent* InASC, UAttributeSet* InAS)
+	FWidgetDataParams(AYCNPlayerController* InPC,AYCNPlayerState* InPS,UAbilitySystemComponent* InASC, UAttributeSet* InAS)
 	:YCNPlayerController(InPC),
 	YCNPlayerState(InPS),
 	AbilitySystemComponent(InASC),
@@ -65,7 +65,7 @@ protected:
 
 public:
 	UFUNCTION(BlueprintCallable, Category = "YCN|Widget Controller")
-	void SetWidgetControllerParams(const FWidgetControllerParams& InParams);
+	void SetWidgetDataParams(const FWidgetDataParams& InParams);
 
 	//发送初始值
 	virtual void BroadcastInitialValues();

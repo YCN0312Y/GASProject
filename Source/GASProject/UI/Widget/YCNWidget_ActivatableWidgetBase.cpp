@@ -10,5 +10,6 @@ TOptional<FUIInputConfig> UYCNWidget_ActivatableWidgetBase::GetDesiredInputConfi
 void UYCNWidget_ActivatableWidgetBase::SetWidgetData(UObject* InWidgetData)
 {
 	WidgetData = InWidgetData;
+	NativeOnWidgetDataSet();
 	WidgetDataSet();
 }
