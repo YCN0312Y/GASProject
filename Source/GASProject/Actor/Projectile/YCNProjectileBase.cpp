@@ -1,0 +1,81 @@
+﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
+
+#include "GASProject/Actor/Projectile/YCNProjectileBase.h"
+#include "Components/SphereComponent.h"
+#include "GameFramework/ProjectileMovementComponent.h"
+#include "GASProject/Character/YCNCharacterBase.h"
+#include "Kismet/GameplayStatics.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
+#include "Components/AudioComponent.h"
+#include "GASProject/GASProject.h"
+
+// Sets default values
+AYCNProjectileBase::AYCNProjectileBase()
+{
+ 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = false;
+
+	bReplicates = true;
+
+	Sphere = CreateDefaultSubobject<USphereComponent>(TEXT("Sphere"));
+	SetRootComponent(Sphere);
+	Sphere->SetCollisionObjectType(ECC_Projectile);
+	Sphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	Sphere->SetCollisionResponseToAllChannels(ECR_Ignore);
+	Sphere->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Overlap);
+	Sphere->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Overlap);
+	Sphere->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+
+	ProjectileMovement = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileMovement"));
+	ProjectileMovement->InitialSpeed = 500.f;
+	ProjectileMovement->MaxSpeed = 500.f;
+	ProjectileMovement->ProjectileGravityScale = 0.f;
+}
+
+// Called when the game starts or when spawned
+void AYCNProjectileBase::BeginPlay()
+{
+	Super::BeginPlay();
+
+	SetLifeSpan(LifeSpan);
+
+	if (IsValid(Sphere))
+	{
+		Sphere->OnComponentBeginOverlap.AddDynamic(this, &AYCNProjectileBase::OnSphereOverlap);
+	}
+	
+	if (IsValid(ProjectileSound))
+	{
+		ProjectileSoundComponent = UGameplayStatics::SpawnSoundAttached(ProjectileSound, GetRootComponent());
+	}
+	
+}
+
+void AYCNProjectileBase::Destroyed()
+{
+	if (!bHit && !HasAuthority())
+	{
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, ImpactEffect, GetActorLocation());
+		UGameplayStatics::PlaySoundAtLocation(this, ImpactSound, GetActorLocation(), FRotator::ZeroRotator);
+	}
+	Super::Destroyed();
+}
+
+void AYCNProjectileBase::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if (!IsValid(ImpactSound) || !IsValid(ImpactEffect))return;
+
+	UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, ImpactEffect, GetActorLocation());
+	UGameplayStatics::PlaySoundAtLocation(this, ImpactSound, GetActorLocation(), FRotator::ZeroRotator);
+	ProjectileSoundComponent->Stop();
+
+	if (HasAuthority())
+	{
+		Destroy();
+	}
+	else
+	{
+		bHit = true;
+	}
+}

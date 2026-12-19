@@ -2,7 +2,7 @@
 
 #include "GASProject/UI/WidgetData/YCNWidgetData_HUD.h"
 #include "GASProject/AbilitySystem/YCNAttributeSet.h"
-#include "GASProject/Components/YCNAbilitySystemComponent.h"
+#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
 
 #include "GASProject/DebugHelpper/YCNDebugHelpper.h"
 
@@ -46,9 +46,15 @@ void UYCNWidgetData_HUD::BindCallbacksToDependencies()
 
 void UYCNWidgetData_HUD::AttributesChangedCallback(const FGameplayAttribute& InAttribute, FOnAttributeChangedDelegate& InOnAttributeChanged)
 {
-	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(InAttribute).AddWeakLambda(this, 
-			[&InOnAttributeChanged](const FOnAttributeChangeData& InData)
+	if (!IsValid(AbilitySystemComponent)) return;
+
+	AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(InAttribute).AddWeakLambda(this,
+			[this, &InOnAttributeChanged](const FOnAttributeChangeData& InData)
 			{
-				InOnAttributeChanged.Broadcast(InData.NewValue);
+				if (!IsValid(AbilitySystemComponent)) return;
+				//获取属性实际的当前值
+				const float CurrentValue = AbilitySystemComponent->GetNumericAttribute(InData.Attribute);
+				//广播给UI
+				InOnAttributeChanged.Broadcast(CurrentValue);
 			});
 }

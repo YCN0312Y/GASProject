@@ -43,22 +43,28 @@ void UYCNWidgetManagerSubsystem::PushSoftWidget(UPARAM(meta = (Categories = "YCN
 {
 	if (!IsValid(OwningMainStack) || InPushWidget.IsNull()) return;
 
+	TWeakObjectPtr<UObject>WeakWidgetData = InWidgetData;
+
 	UAssetManager::GetStreamableManager().RequestAsyncLoad(
 		InPushWidget.ToSoftObjectPath(),
-		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, InWidgetData]()
+		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, WeakWidgetData]()
 		{
+			if (!IsValid(OwningMainStack))return;
+
 			UClass* LoadedWidgetClass = InPushWidget.Get();
 			if (!LoadedWidgetClass) return;
 			
 			if (UCommonActivatableWidgetStack* Stack = OwningMainStack->GetStackByTag(InStackTag); IsValid(Stack))
 			{
+				UObject* ValidWidgetData = WeakWidgetData.Get();
+
 				Stack->AddWidget<UYCNWidget_ActivatableWidgetBase>(
 					LoadedWidgetClass,
-					[&InWidgetData](UYCNWidget_ActivatableWidgetBase& Widget)
+					[&ValidWidgetData](UYCNWidget_ActivatableWidgetBase& Widget)
 					{
-						Widget.SetWidgetData(InWidgetData);
+						Widget.SetWidgetData(ValidWidgetData);
 
-						if (UYCNWidgetData_Base* WidgetData = Cast<UYCNWidgetData_Base>(InWidgetData))
+						if (UYCNWidgetData_Base* WidgetData = Cast<UYCNWidgetData_Base>(ValidWidgetData))
 						{
 							WidgetData->BroadcastInitialValues();
 						}
@@ -70,25 +76,39 @@ void UYCNWidgetManagerSubsystem::PushSoftWidget(UPARAM(meta = (Categories = "YCN
 void UYCNWidgetManagerSubsystem::PushMessageWidget(UPARAM(meta = (Categories = "YCN.WidgetStack")) FGameplayTag InStackTag, 
 	TSoftClassPtr<UYCNWidget_ActivatableWidgetBase>InPushWidget, TSoftObjectPtr<UTexture2D>InImage, const FText& InMessage, UObject* InWidgetData)
 {
-	if (!IsValid(OwningMainStack) || InPushWidget.IsNull()) return;
+	if (!IsValid(OwningMainStack) || InPushWidget.IsNull() || InImage.IsNull()) return;
+
+	TArray<FSoftObjectPath> AssetsToLoad;
+	AssetsToLoad.Add(InPushWidget.ToSoftObjectPath());
+	AssetsToLoad.Add(InImage.ToSoftObjectPath());
+
+	TWeakObjectPtr<UObject> WeakWidgetData = InWidgetData;
 
 	UAssetManager::GetStreamableManager().RequestAsyncLoad(
-		InPushWidget.ToSoftObjectPath(),
-		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, InWidgetData, InImage, InMessage]()
+		AssetsToLoad,
+		FStreamableDelegate::CreateWeakLambda(this, [this, InStackTag, InPushWidget, WeakWidgetData, InImage, InMessage]()
 			{
+				if (!IsValid(OwningMainStack)) return;
+
 				UClass* LoadedWidgetClass = InPushWidget.Get();
-				if (!LoadedWidgetClass) return;
+				if (!LoadedWidgetClass || !LoadedWidgetClass->IsChildOf<UYCNWidget_Message>()) return;
 
 				if (UCommonActivatableWidgetStack* Stack = OwningMainStack->GetStackByTag(InStackTag); IsValid(Stack))
 				{
+					UObject* ValidWidgetData = WeakWidgetData.Get();
+
 					UYCNWidget_Message* NewMessage = Stack->AddWidget<UYCNWidget_Message>(
 						LoadedWidgetClass,
-						[&InWidgetData, InImage, InMessage](UYCNWidget_Message& Widget)
+						[ValidWidgetData, &InImage, &InMessage](UYCNWidget_Message& Widget)
 						{
-							Widget.SetWidgetData(InWidgetData);
+							if (ValidWidgetData)
+							{
+								Widget.SetWidgetData(ValidWidgetData);
+							}
+
 							Widget.InitMessageData(InImage, InMessage);
 
-							if (UYCNWidgetData_Base* WidgetData = Cast<UYCNWidgetData_Base>(InWidgetData))
+							if (UYCNWidgetData_Base* WidgetData = Cast<UYCNWidgetData_Base>(ValidWidgetData))
 							{
 								WidgetData->BroadcastInitialValues();
 							}
@@ -105,5 +125,7 @@ void UYCNWidgetManagerSubsystem::PushMessageWidget(UPARAM(meta = (Categories = "
 						}
 					}
 				}
-			}));
+			}),
+		FStreamableManager::AsyncLoadHighPriority
+	);
 }

@@ -3,7 +3,7 @@
 #include "GASProject/Actor/YCNEffectActor.h"
 #include "AbilitySystemInterface.h"
 #include "AbilitySystemBlueprintLibrary.h"
-#include "GASProject/Components/YCNAbilitySystemComponent.h"
+#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
 
 // Sets default values
 AYCNEffectActor::AYCNEffectActor()

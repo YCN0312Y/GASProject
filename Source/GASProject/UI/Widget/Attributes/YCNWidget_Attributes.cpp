@@ -7,6 +7,11 @@
 #include "GASProject/UI/WidgetData/YCNWidgetData_AttributeMenu.h"
 #include "GASProject/AbilitySystem/DataAsset/YCNAttributeInfoDataAsset.h"
 
+TOptional<FUIInputConfig> UYCNWidget_Attributes::GetDesiredInputConfig() const
+{
+	return FUIInputConfig(ECommonInputMode::Menu, EMouseCaptureMode::NoCapture, true);
+}
+
 void UYCNWidget_Attributes::NativeOnWidgetDataSet()
 {
 	Super::NativeOnWidgetDataSet();

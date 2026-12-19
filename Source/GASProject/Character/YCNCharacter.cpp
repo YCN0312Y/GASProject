@@ -6,7 +6,7 @@
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GASProject/Gameplay/YCNPlayerState.h"
-#include "GASProject/Components/YCNAbilitySystemComponent.h"
+#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
 #include "GASProject/AbilitySystem/YCNAttributeSet.h"
 #include "GASProject/Gameplay/YCNHUD.h"
 #include "GASProject/Gameplay/YCNPlayerController.h"
@@ -19,10 +19,14 @@ AYCNCharacter::AYCNCharacter()
 	SpringArm->bInheritYaw = false;
 	SpringArm->bInheritPitch = false;
 	SpringArm->bInheritRoll = false;
-	SpringArm->TargetArmLength = 750.f;
+	SpringArm->TargetArmLength = 800.f;
 
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(SpringArm);
+
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+
+	GetMesh()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 
 	GetCharacterMovement()->bOrientRotationToMovement = true;
 	GetCharacterMovement()->bConstrainToPlane = true;
@@ -68,8 +72,21 @@ void AYCNCharacter::InitAbilityActorInfo()
 			YCNHUD->InitPlayerUI(YCNPC, YCNPS, AbilitySystemComponent, AttributeSet);
 		}
 	}
-	//初始化默认属性集
-	InitializeDefaultAttributes();
+	//服务器负责初始化默认属性
+	if (HasAuthority())
+	{
+		InitializeDefaultAttributes();
+	}
+	//本地控制的玩家负责初始化UI
+	if (AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(GetController()))
+	{
+		if (!YCNPC->IsLocalController()) return;
+
+		if (AYCNHUD* YCNHUD = Cast<AYCNHUD>(YCNPC->GetHUD()))
+		{
+			YCNHUD->InitPlayerUI(YCNPC, YCNPS, AbilitySystemComponent, AttributeSet);
+		}
+	}
 }
 
 int32 AYCNCharacter::GetActorLevel()

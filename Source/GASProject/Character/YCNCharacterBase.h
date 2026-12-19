@@ -24,6 +24,9 @@ public:
 
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 
+	//获取战斗插槽位置
+	virtual FVector GetCombatSocketLocation()override;
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -31,6 +34,10 @@ protected:
 	//武器
 	UPROPERTY(VisibleDefaultsOnly)
 	TObjectPtr<USkeletalMeshComponent>Weapon;
+
+	//发射法力插槽名称
+	UPROPERTY(EditDefaultsOnly, Category = "YCN|Weapon")
+	FName WeaponTipSocketName;
 
 	//能力系统组件
 	UPROPERTY()

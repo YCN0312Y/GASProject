@@ -28,4 +28,12 @@ namespace YCNGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_MaxHealth, "YCN.Attributes.Secondary.MaxHealth");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_MaxMana, "YCN.Attributes.Secondary.MaxMana");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Secondary_TestAttribute, "YCN.Attributes.Secondary.TestAttribute");
+
+	//输入
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_RightMouseButton, "YCN.Input.RightMouseButton");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_LeftMouseButton, "YCN.Input.LeftMouseButton");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_1, "YCN.Input.1");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_2, "YCN.Input.2");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_3, "YCN.Input.3");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_4, "YCN.Input.4");
 }

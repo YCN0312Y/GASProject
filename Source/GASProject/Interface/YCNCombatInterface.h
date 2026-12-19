@@ -6,7 +6,7 @@
 #include "UObject/Interface.h"
 #include "YCNCombatInterface.generated.h"
 
-UINTERFACE(MinimalAPI)
+UINTERFACE(MinimalAPI, BlueprintType)
 class UYCNCombatInterface : public UInterface
 {
 	GENERATED_BODY()
@@ -18,4 +18,9 @@ class GASPROJECT_API IYCNCombatInterface
 
 public:
 	virtual int32 GetActorLevel() { return 0; }
+
+	virtual FVector GetCombatSocketLocation() { return FVector(); }
+
+	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, Category = "YCNC|CombatInterface")
+	void UpdateFacingTarget(const FVector& Target);
 };

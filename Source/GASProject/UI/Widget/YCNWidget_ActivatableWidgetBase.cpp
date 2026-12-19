@@ -4,7 +4,13 @@
 
 TOptional<FUIInputConfig> UYCNWidget_ActivatableWidgetBase::GetDesiredInputConfig() const
 {
-	return FUIInputConfig(ECommonInputMode::All, EMouseCaptureMode::NoCapture, true);
+	TOptional<FUIInputConfig> BPConfig = Super::GetDesiredInputConfig();
+	if (BPConfig.IsSet())
+	{
+		return BPConfig;
+	}
+
+	return FUIInputConfig(ECommonInputMode::All, EMouseCaptureMode::CaptureDuringMouseDown, false);
 }
 
 void UYCNWidget_ActivatableWidgetBase::SetWidgetData(UObject* InWidgetData)

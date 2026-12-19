@@ -16,7 +16,9 @@ public class GASProject : ModuleRules
             "EnhancedInput",
             "GameplayAbilities",
 			"CommonUI",
-			"UMG"
+			"UMG",
+            "NavigationSystem",
+            "Niagara",
         });
 
 		PrivateDependencyModuleNames.AddRange(new string[] {

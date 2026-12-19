@@ -34,6 +34,16 @@ function M:Destruct()
 
 end
 
+function M:BP_GetDesiredInputConfig()
+    local Config = UE.FUIInputConfig()
+    Config.InputMode = UE.ECommonInputMode.All
+    Config.MouseCaptureMode = UE.EMouseCaptureMode.CaptureDuringMouseDown
+    Config.bHideCursorDuringViewportCapture = false
+    -- Config.bIgnoreMoveInput = false
+    -- Config.bIgnoreLookInput = false
+    return Config
+end
+
 function M:WidgetDataSet()
     if self.Health then
         self.Health:SetWidgetData(self.WidgetData)

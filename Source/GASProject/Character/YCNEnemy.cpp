@@ -2,7 +2,7 @@
 
 #include "GASProject/Character/YCNEnemy.h"
 #include "GASProject/GASProject.h"
-#include "GASProject/Components/YCNAbilitySystemComponent.h"
+#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
 #include "GASProject/AbilitySystem/YCNAttributeSet.h"
 
 AYCNEnemy::AYCNEnemy()

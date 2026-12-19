@@ -17,6 +17,8 @@ class GASPROJECT_API UYCNWidget_Attributes : public UYCNWidget_ActivatableWidget
 	GENERATED_BODY()
 
 protected:
+	virtual TOptional<FUIInputConfig> GetDesiredInputConfig() const override;
+
 	virtual void NativeOnWidgetDataSet() override;
 	virtual void NativeConstruct() override;
 	virtual void NativeDestruct() override;

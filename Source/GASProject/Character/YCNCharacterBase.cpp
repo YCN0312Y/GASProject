@@ -3,11 +3,17 @@
 #include "GASProject/Character/YCNCharacterBase.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "AbilitySystemComponent.h"
-#include "GASProject/Components/YCNAbilitySystemComponent.h"
+#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "GASProject/GASProject.h"
+#include "Components/CapsuleComponent.h"
 
 AYCNCharacterBase::AYCNCharacterBase()
 {
 	PrimaryActorTick.bCanEverTick = false;
+
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Projectile, ECR_Ignore);
+	GetMesh()->SetCollisionResponseToChannel(ECC_Projectile, ECR_Overlap);
+	GetMesh()->SetGenerateOverlapEvents(true);
 
 	Weapon = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Weapon"));
 	Weapon->SetupAttachment(GetMesh(), FName("WeaponSocket"));
@@ -17,6 +23,12 @@ AYCNCharacterBase::AYCNCharacterBase()
 UAbilitySystemComponent* AYCNCharacterBase::GetAbilitySystemComponent() const
 {
 	return AbilitySystemComponent;
+}
+
+FVector AYCNCharacterBase::GetCombatSocketLocation()
+{
+	if (!IsValid(Weapon))return FVector();
+	return Weapon->GetSocketLocation(WeaponTipSocketName);
 }
 
 void AYCNCharacterBase::BeginPlay()

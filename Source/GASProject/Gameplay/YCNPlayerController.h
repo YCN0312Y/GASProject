@@ -4,11 +4,14 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
+#include "GameplayTagContainer.h"
 #include "YCNPlayerController.generated.h"
 
 class UInputMappingContext;
-class UInputAction;
 class IYCNEnemyInterface;
+class UYCNInputConfigDataAsset;
+class UYCNAbilitySystemComponent;
+class USplineComponent;
 
 struct FGameplayTag;
 struct FInputActionValue;
@@ -34,17 +37,49 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "YCN")
 	TObjectPtr<UInputMappingContext>YCNContext;
 
-	//移动
-	UPROPERTY(EditDefaultsOnly, Category = "YCN")
-	TObjectPtr<UInputAction>MoveAction;
-	
+	//光标命中
+	FHitResult CursorHit;
 	//上一个目标
 	TScriptInterface<IYCNEnemyInterface> LastActor;
 	TScriptInterface<IYCNEnemyInterface> ThisActor;
+
+	//输入配置
+	UPROPERTY(EditDefaultsOnly, Category = "YCN")
+	TObjectPtr<UYCNInputConfigDataAsset>InputConfig;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UYCNAbilitySystemComponent>YCNAbilitySystemComponent;
+
+	//样条线
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<USplineComponent>Spline;
+	//缓存目标位置
+	FVector CachedDestination = FVector::ZeroVector;
+	//鼠标跟随时间
+	float FollowTime = 0.f;
+	//短按值
+	float ShortPressThreshpld = 0.5f;
+	//自动跑
+	bool bAutoRunning = false;
+	//是否选中了目标
+	bool bTargeting = false;
+
+	UPROPERTY(EditDefaultsOnly, Category = "YCN")
+	float AutoRunAcceptanceRedius = 50.f;
 private:
+	/* 绑定回调 */
 	//移动
-	void Move(const FInputActionValue& InValue);
+	void Move();
+	//按下
+	void AbilityInputTagPressed(FGameplayTag InInputTag);
+	//释放
+	void AbilityInputTagReleased(FGameplayTag InInputTag);
+	//持续按住
+	void AbilityInputTagHeld(FGameplayTag InInputTag);
 
 	//光标追踪
 	void CursorTrack();
+
+public:
+	UYCNAbilitySystemComponent* GetYCNASC();
 };
