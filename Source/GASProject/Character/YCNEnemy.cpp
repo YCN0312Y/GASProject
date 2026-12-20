@@ -1,9 +1,13 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Character/YCNEnemy.h"
-#include "GASProject/GASProject.h"
-#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
-#include "GASProject/AbilitySystem/YCNAttributeSet.h"
+#include "Character/YCNEnemy.h"
+#include "GASProject.h"
+#include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "AbilitySystem/YCNAttributeSet.h"
+#include "Components/WidgetComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "UI/Widget/YCNWidget_ActivatableWidgetBase.h"
+#include "FunctionLibrary/YCNAbilitySystemLibrary.h"
 
 AYCNEnemy::AYCNEnemy()
 {
@@ -14,18 +18,52 @@ AYCNEnemy::AYCNEnemy()
 	AbilitySystemComponent->SetIsReplicated(true);
 
 	AttributeSet = CreateDefaultSubobject<UYCNAttributeSet>(TEXT("AttributeSet"));
+
+	HealthBar = CreateDefaultSubobject<UWidgetComponent>(TEXT("HealthBar"));
+	HealthBar->SetupAttachment(GetRootComponent());
 }
 
 void AYCNEnemy::BeginPlay()
 {
 	Super::BeginPlay();
 
+	InitAbilityActorInfo();
+
+	if (UYCNWidget_ActivatableWidgetBase* HealthWidget = Cast<UYCNWidget_ActivatableWidgetBase>(HealthBar->GetUserWidgetObject()))
+	{
+		HealthWidget->SetWidgetData(this);
+	}
+
+	if (UYCNAttributeSet* YCNAS = Cast<UYCNAttributeSet>(AttributeSet))
+	{
+		//值更新时就执行更新代理
+		AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(YCNAS->GetHealthAttribute()).AddLambda(
+			[this](const FOnAttributeChangeData& InData)
+			{
+				OnHealthChanged.Broadcast(InData.NewValue);
+			});
+		AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(YCNAS->GetMaxHealthAttribute()).AddLambda(
+			[this](const FOnAttributeChangeData& InData)
+			{
+				OnMaxHealthChanged.Broadcast(InData.NewValue);
+			});
+		OnHealthChanged.Broadcast(YCNAS->GetHealth());
+		OnMaxHealthChanged.Broadcast(YCNAS->GetMaxHealth());
+	}
 }
 
 void AYCNEnemy::InitAbilityActorInfo()
 {
 	AbilitySystemComponent->InitAbilityActorInfo(this, this);
 	Cast<UYCNAbilitySystemComponent>(AbilitySystemComponent)->AbilityActorInfoSet();
+	InitializeDefaultAttributes();
+}
+
+void AYCNEnemy::InitializeDefaultAttributes() const
+{
+	if (!IsValid(GetAbilitySystemComponent()))return;
+
+	UYCNAbilitySystemLibrary::InitEnemyDefaultAttributes(this, GetAbilitySystemComponent(), CharacterClass, Level);
 }
 
 void AYCNEnemy::HighLightActor()

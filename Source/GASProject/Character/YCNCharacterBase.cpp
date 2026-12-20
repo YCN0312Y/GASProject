@@ -1,10 +1,10 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Character/YCNCharacterBase.h"
+#include "Character/YCNCharacterBase.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "AbilitySystemComponent.h"
-#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
-#include "GASProject/GASProject.h"
+#include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "GASProject.h"
 #include "Components/CapsuleComponent.h"
 
 AYCNCharacterBase::AYCNCharacterBase()

@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GASProject/UI/WidgetData/YCNWidgetData_Base.h"
+#include "UI/WidgetData/YCNWidgetData_Base.h"
 #include "Engine/DataTable.h"
 #include "YCNWidgetData_HUD.generated.h"
 
@@ -34,6 +34,9 @@ struct FUIWidgetRow : public FTableRowBase
 	TSoftObjectPtr<UTexture2D>Image = nullptr;
 };
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnMessageWidgetRowDelegate, FUIWidgetRow, InRow);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAttributeChangedDelegate, float, NewValue);
+
 UCLASS(BlueprintType, Blueprintable)
 class GASPROJECT_API UYCNWidgetData_HUD : public UYCNWidgetData_Base
 {
@@ -47,13 +50,10 @@ public:
 	virtual void BindCallbacksToDependencies()override;
 	
 public:
-	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnMessageWidgetRowDelegate, FUIWidgetRow, InRow);
 	UPROPERTY(BlueprintAssignable, Category = "YCN|Attributes")
 	FOnMessageWidgetRowDelegate OnMessageWidgetRowDelegate;
 
 	//属性值
-	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAttributeChangedDelegate, float, NewValue);
-
 	UPROPERTY(BlueprintAssignable, Category = "YCN|Attributes")
 	FOnAttributeChangedDelegate OnHealthChanged;
 	UPROPERTY(BlueprintAssignable, Category = "YCN|Attributes")

@@ -1,6 +1,6 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/AbilitySystem/Tasks/YCNAT_TargetDataUnDerMouse.h"
+#include "AbilitySystem/Tasks/YCNAT_TargetDataUnDerMouse.h"
 #include "AbilitySystemComponent.h"
 
 void UYCNAT_TargetDataUnDerMouse::Activate()
@@ -78,6 +78,7 @@ void UYCNAT_TargetDataUnDerMouse::HandleAbilityTargetDataSetDelegate(const FGame
 	{
 		ValueData.Broadcast(LocalDataHandle);
 	}
+	
 }
 
 UYCNAT_TargetDataUnDerMouse* UYCNAT_TargetDataUnDerMouse::CreateTargetDataUnderMouse(UGameplayAbility* OwningAbility)

@@ -1,14 +1,17 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Actor/Projectile/YCNProjectileBase.h"
+#include "Actor/Projectile/YCNProjectileBase.h"
 #include "Components/SphereComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
-#include "GASProject/Character/YCNCharacterBase.h"
+#include "Character/YCNCharacterBase.h"
 #include "Kismet/GameplayStatics.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
 #include "Components/AudioComponent.h"
-#include "GASProject/GASProject.h"
+#include "GASProject.h"
+#include "AbilitySystemBlueprintLibrary.h"
+#include "AbilitySystemComponent.h"
+#include "Sound/SoundBase.h"
 
 // Sets default values
 AYCNProjectileBase::AYCNProjectileBase()
@@ -72,6 +75,10 @@ void AYCNProjectileBase::OnSphereOverlap(UPrimitiveComponent* OverlappedComponen
 
 	if (HasAuthority())
 	{
+		if (UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(OtherActor))
+		{
+			TargetASC->ApplyGameplayEffectSpecToSelf(*DamageEffectHandle.Data.Get());
+		}
 		Destroy();
 	}
 	else

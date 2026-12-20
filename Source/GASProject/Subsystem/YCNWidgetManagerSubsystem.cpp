@@ -1,14 +1,14 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Subsystem/YCNWidgetManagerSubsystem.h"
+#include "Subsystem/YCNWidgetManagerSubsystem.h"
 
 #include "Engine/AssetManager.h"
-#include "GASProject/UI/Widget/YCNWidget_MainStack.h"
-#include "GASProject/UI/Widget/YCNWidget_ActivatableWidgetBase.h"
-#include "GASProject/UI/Widget/Message/YCNWidget_Message.h"
+#include "UI/Widget/YCNWidget_MainStack.h"
+#include "UI/Widget/YCNWidget_ActivatableWidgetBase.h"
+#include "UI/Widget/Message/YCNWidget_Message.h"
 #include "Widgets/CommonActivatableWidgetContainer.h"
-#include "GASProject/UI/WidgetData/YCNWidgetData_Base.h"
-#include "GASProject/UI/WidgetData/YCNWidgetData_HUD.h"
+#include "UI/WidgetData/YCNWidgetData_Base.h"
+#include "UI/WidgetData/YCNWidgetData_HUD.h"
 
 UYCNWidgetManagerSubsystem* UYCNWidgetManagerSubsystem::Get(const UObject* WorldContextObject)
 {

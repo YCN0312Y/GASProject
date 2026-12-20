@@ -1,7 +1,7 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Animation/YCNAnimInstanceBase.h"
-#include "GASProject/Character/YCNCharacterBase.h"
+#include "Animation/YCNAnimInstanceBase.h"
+#include "Character/YCNCharacterBase.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 void UYCNAnimInstanceBase::NativeInitializeAnimation()

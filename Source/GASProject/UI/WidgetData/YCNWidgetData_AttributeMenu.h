@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GASProject/UI/WidgetData/YCNWidgetData_Base.h"
+#include "UI/WidgetData/YCNWidgetData_Base.h"
 #include "YCNWidgetData_AttributeMenu.generated.h"
 
 struct FYCNAttributeInfoEntry;

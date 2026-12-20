@@ -1,11 +1,11 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/UI/Widget/Attributes/YCNWidget_Attributes.h"
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Register.h"
-#include "GASProject/UI/Components/YCNWidget_ListViewBase.h"
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Base.h"
-#include "GASProject/UI/WidgetData/YCNWidgetData_AttributeMenu.h"
-#include "GASProject/AbilitySystem/DataAsset/YCNAttributeInfoDataAsset.h"
+#include "UI/Widget/Attributes/YCNWidget_Attributes.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Register.h"
+#include "UI/Components/YCNWidget_ListViewBase.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Base.h"
+#include "UI/WidgetData/YCNWidgetData_AttributeMenu.h"
+#include "AbilitySystem/DataAsset/YCNAttributeInfoDataAsset.h"
 
 TOptional<FUIInputConfig> UYCNWidget_Attributes::GetDesiredInputConfig() const
 {

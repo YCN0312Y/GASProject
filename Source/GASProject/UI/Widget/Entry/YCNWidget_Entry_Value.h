@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GASProject/UI/Widget/Entry/YCNWidget_EntryBase.h"
+#include "UI/Widget/Entry/YCNWidget_EntryBase.h"
 #include "YCNWidget_Entry_Value.generated.h"
 
 class UCommonNumericTextBlock;

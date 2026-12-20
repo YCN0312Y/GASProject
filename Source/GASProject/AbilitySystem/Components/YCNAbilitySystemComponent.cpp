@@ -1,7 +1,7 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
-#include "GASProject/AbilitySystem/Abilities/YCNGameplayAbility.h"
+#include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "AbilitySystem/Abilities/YCNGameplayAbility.h"
 
 void UYCNAbilitySystemComponent::AbilityActorInfoSet()
 {

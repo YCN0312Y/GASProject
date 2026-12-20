@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GASProject/UI/Widget/Entry/YCNWidget_EntryBase.h"
+#include "UI/Widget/Entry/YCNWidget_EntryBase.h"
 #include "YCNWidget_Entry_Text.generated.h"
 
 UCLASS(Abstract, BlueprintType, meta = (DisableNativeTick))

@@ -1,3 +1,3 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Text.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Text.h"

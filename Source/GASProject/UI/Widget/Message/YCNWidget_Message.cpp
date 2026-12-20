@@ -1,6 +1,6 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/UI/Widget/Message/YCNWidget_Message.h"
+#include "UI/Widget/Message/YCNWidget_Message.h"
 #include "CommonLazyImage.h"
 #include "CommonTextBlock.h"
 

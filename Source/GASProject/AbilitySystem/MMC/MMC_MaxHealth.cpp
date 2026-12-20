@@ -1,11 +1,11 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/AbilitySystem/MMC/MMC_MaxHealth.h"
+#include "AbilitySystem/MMC/MMC_MaxHealth.h"
 #include "GameplayEffectAttributeCaptureDefinition.h"
-#include "GASProject/AbilitySystem/YCNAttributeSet.h"
-#include "GASProject/Interface/YCNCombatInterface.h"
+#include "AbilitySystem/YCNAttributeSet.h"
+#include "Interface/YCNCombatInterface.h"
 
-#include "GASProject/DebugHelpper/YCNDebugHelpper.h"
+#include "YCNDebugHelpper.h"
 
 UMMC_MaxHealth::UMMC_MaxHealth()
 {

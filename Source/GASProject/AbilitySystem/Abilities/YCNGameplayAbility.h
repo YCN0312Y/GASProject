@@ -15,4 +15,7 @@ class GASPROJECT_API UYCNGameplayAbility : public UGameplayAbility
 public:
 	UPROPERTY(EditDefaultsOnly, Category = "YCN|GameplayAbility", meta = (Categories = "YCN"))
 	FGameplayTag StartInputTag;
+	//伤害
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|GameplayAbility")
+	FScalableFloat Damage;
 };

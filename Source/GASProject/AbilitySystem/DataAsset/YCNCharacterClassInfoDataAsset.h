@@ -1,0 +1,51 @@
+﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/DataAsset.h"
+#include "YCNCharacterClassInfoDataAsset.generated.h"
+
+class UGameplayEffect;
+
+//角色职业
+UENUM(BlueprintType)
+enum class ECharacterClass : uint8
+{
+	None	UMETA(DisplayName = "None"),
+	Mage	UMETA(DisplayName = "法师"),
+	Warrior	UMETA(DisplayName = "战士"),
+	Ranger	UMETA(DisplayName = "射手")
+};
+
+//角色默认信息
+USTRUCT(BlueprintType)
+struct FCharacterClassDefaultInfo
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditDefaultsOnly, Category = "YCN Class Default")
+	TSubclassOf<UGameplayEffect>PrimaryAttributes;
+};
+
+UCLASS()
+class GASPROJECT_API UYCNCharacterClassInfoDataAsset : public UDataAsset
+{
+	GENERATED_BODY()
+	
+public:
+	//角色职业信息容器
+	UPROPERTY(EditDefaultsOnly, Category = "Character Class Default")
+	TMap<ECharacterClass, FCharacterClassDefaultInfo>CharacterClassInformation;
+
+	//次要属性
+	UPROPERTY(EditDefaultsOnly, Category = "YCN")
+	TSubclassOf<UGameplayEffect>SecondaryAttributes;
+	//核心属性
+	UPROPERTY(EditDefaultsOnly, Category = "YCN")
+	TSubclassOf<UGameplayEffect>CoreAttributes;
+
+public:
+	//根据角色职业获取角色默认信息
+	FCharacterClassDefaultInfo GetCharacterDefaultInfo(ECharacterClass InCharacterClass);
+};

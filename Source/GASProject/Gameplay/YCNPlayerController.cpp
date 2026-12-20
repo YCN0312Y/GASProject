@@ -1,20 +1,20 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Gameplay/YCNPlayerController.h"
+#include "Gameplay/YCNPlayerController.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputMappingContext.h"
 #include "GameplayTagContainer.h"
-#include "GASProject/Interface/YCNEnemyInterface.h"
-#include "GASProject/Input/DataAsset/YCNInputConfigDataAsset.h"
-#include "GASProject/Input/Components/YCNInputComponent.h"
+#include "Interface/YCNEnemyInterface.h"
+#include "Input/DataAsset/YCNInputConfigDataAsset.h"
+#include "Input/Components/YCNInputComponent.h"
 #include "AbilitySystemBlueprintLibrary.h"
-#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
-#include "GASProject/GameplayTag/YCNGameplayTags.h"
+#include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "GameplayTag/YCNGameplayTags.h"
 #include "Components/SplineComponent.h"
 #include "NavigationSystem.h"
 #include "NavigationPath.h"
 
-#include "GASProject/DebugHelpper/YCNDebugHelpper.h"
+#include "YCNDebugHelpper.h"
 
 AYCNPlayerController::AYCNPlayerController()
 {

@@ -1,15 +1,15 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Character/YCNCharacter.h"
+#include "Character/YCNCharacter.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "GASProject/Gameplay/YCNPlayerState.h"
-#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
-#include "GASProject/AbilitySystem/YCNAttributeSet.h"
-#include "GASProject/Gameplay/YCNHUD.h"
-#include "GASProject/Gameplay/YCNPlayerController.h"
+#include "Gameplay/YCNPlayerState.h"
+#include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "AbilitySystem/YCNAttributeSet.h"
+#include "Gameplay/YCNHUD.h"
+#include "Gameplay/YCNPlayerController.h"
 
 AYCNCharacter::AYCNCharacter()
 {

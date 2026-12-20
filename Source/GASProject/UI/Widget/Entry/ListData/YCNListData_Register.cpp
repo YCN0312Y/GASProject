@@ -1,9 +1,9 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Register.h"
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Value.h"
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Text.h"
-#include "GASProject/GameplayTag/YCNGameplayTags.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Register.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Value.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Text.h"
+#include "GameplayTag/YCNGameplayTags.h"
 
 void UYCNListData_Register::InitRegisterData()
 {

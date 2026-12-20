@@ -1,8 +1,8 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Input/DataAsset/YCNInputConfigDataAsset.h"
+#include "Input/DataAsset/YCNInputConfigDataAsset.h"
 
-#include "GASProject/DebugHelpper/YCNDebugHelpper.h"
+#include "YCNDebugHelpper.h"
 
 const UInputAction* UYCNInputConfigDataAsset::FindAbilityInputActionForTag(UPARAM(meta = (Categories = "YCN.Input")) const FGameplayTag& InInputTag) const
 {

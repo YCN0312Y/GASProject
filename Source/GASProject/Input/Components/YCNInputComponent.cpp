@@ -1,3 +1,3 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Input/Components/YCNInputComponent.h"
+#include "Input/Components/YCNInputComponent.h"

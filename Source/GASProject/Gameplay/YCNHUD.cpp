@@ -1,15 +1,15 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Gameplay/YCNHUD.h"
+#include "Gameplay/YCNHUD.h"
 #include "YCNPlayerController.h"
-#include "GASProject/FunctionLibrary/YCNWidgetSystemLibrary.h"
-#include "GASProject/Subsystem/YCNWidgetManagerSubsystem.h"
-#include "GASProject/UI/Widget/YCNWidget_MainStack.h"
-#include "GASProject/UI/WidgetData/YCNWidgetData_HUD.h"
-#include "GASProject/UI/WidgetData/YCNWidgetData_AttributeMenu.h"
-#include "GASProject/GameplayTag/YCNGameplayTags.h"
+#include "FunctionLibrary/YCNWidgetSystemLibrary.h"
+#include "Subsystem/YCNWidgetManagerSubsystem.h"
+#include "UI/Widget/YCNWidget_MainStack.h"
+#include "UI/WidgetData/YCNWidgetData_HUD.h"
+#include "UI/WidgetData/YCNWidgetData_AttributeMenu.h"
+#include "GameplayTag/YCNGameplayTags.h"
 
-#include "GASProject/DebugHelpper/YCNDebugHelpper.h"
+#include "YCNDebugHelpper.h"
 
 void AYCNHUD::BeginPlay()
 {

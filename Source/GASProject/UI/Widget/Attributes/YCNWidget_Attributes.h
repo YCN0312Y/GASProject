@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GASProject/UI/Widget/YCNWidget_ActivatableWidgetBase.h"
+#include "UI/Widget/YCNWidget_ActivatableWidgetBase.h"
 #include "YCNWidget_Attributes.generated.h"
 
 class UYCNWidget_ListViewBase;

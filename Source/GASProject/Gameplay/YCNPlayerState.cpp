@@ -1,8 +1,8 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Gameplay/YCNPlayerState.h"
-#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
-#include "GASProject/AbilitySystem/YCNAttributeSet.h"
+#include "Gameplay/YCNPlayerState.h"
+#include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "AbilitySystem/YCNAttributeSet.h"
 #include "Net/UnrealNetwork.h"
 
 AYCNPlayerState::AYCNPlayerState()

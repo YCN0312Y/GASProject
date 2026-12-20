@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "EnhancedInputComponent.h"
-#include "GASProject/Input/DataAsset/YCNInputConfigDataAsset.h"
+#include "Input/DataAsset/YCNInputConfigDataAsset.h"
 #include "YCNInputComponent.generated.h"
 
 UCLASS()

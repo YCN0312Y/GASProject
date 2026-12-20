@@ -1,6 +1,6 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/UI/Widget/YCNWidget_ActivatableWidgetBase.h"
+#include "UI/Widget/YCNWidget_ActivatableWidgetBase.h"
 
 TOptional<FUIInputConfig> UYCNWidget_ActivatableWidgetBase::GetDesiredInputConfig() const
 {

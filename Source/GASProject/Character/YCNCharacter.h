@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GASProject/Character/YCNCharacterBase.h"
+#include "Character/YCNCharacterBase.h"
 #include "YCNCharacter.generated.h"
 
 class USpringArmComponent;

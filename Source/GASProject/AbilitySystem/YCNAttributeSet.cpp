@@ -1,17 +1,15 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/AbilitySystem/YCNAttributeSet.h"
+#include "AbilitySystem/YCNAttributeSet.h"
 #include "Net/UnrealNetwork.h"
 #include "GameplayEffectExtension.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "GameFramework/Character.h"
-#include "GASProject/DebugHelpper/YCNDebugHelpper.h"
-#include "GASProject/GameplayTag/YCNGameplayTags.h"
+#include "YCNDebugHelpper.h"
+#include "GameplayTag/YCNGameplayTags.h"
 
 UYCNAttributeSet::UYCNAttributeSet()
 {
-	InitHealth(50.f);
-	InitMana(10.f);
 	/* 主要属性 */
 	TagsToAttributes.Add(YCNGameplayTags::YCN_Attributes_Primary_Strength, GetStrengthAttribute());
 	TagsToAttributes.Add(YCNGameplayTags::YCN_Attributes_Primary_Intelligence, GetIntelligenceAttribute());
@@ -91,7 +89,20 @@ void UYCNAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbac
 		SetMana(FMath::Clamp(GetMana(), 0, GetMaxMana()));
 		Debug::Print(FString::Printf(TEXT("Mana：%f"), GetMana()));
 	}
-	
+	if (Data.EvaluatedData.Attribute == GetIncomingDamageAttribute())
+	{
+		const float LocalIncomingDamage = GetIncomingDamage();
+		Debug::Print(FString::Printf(TEXT("LocalIncomingDamage：%f"), LocalIncomingDamage));
+		SetIncomingDamage(0.f);
+		if (LocalIncomingDamage > 0.f)
+		{
+			const float NewHealth = GetHealth() - LocalIncomingDamage;
+			SetHealth(FMath::Clamp(NewHealth, 0, GetMaxHealth()));
+			Debug::Print(FString::Printf(TEXT("Health：%f"), GetHealth()));
+
+			const bool bFatal = NewHealth <= 0.f;
+		}
+	}
 }
 
 void UYCNAttributeSet::SetEffectProperties(const FGameplayEffectModCallbackData& InData, FEffectProperties& InProps)const

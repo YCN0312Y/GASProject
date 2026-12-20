@@ -1,7 +1,7 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/UI/Widget/Entry/YCNWidget_Entry_Value.h"
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Base.h"
+#include "UI/Widget/Entry/YCNWidget_Entry_Value.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Base.h"
 #include "CommonNumericTextBlock.h"
 
 void UYCNWidget_Entry_Value::HandleOnListDataUpdated(UYCNListData_Base* InData)

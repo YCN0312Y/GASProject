@@ -1,5 +1,5 @@
 ﻿
-#include "GASProject/GameplayTag/YCNGameplayTags.h"
+#include "GameplayTag/YCNGameplayTags.h"
 
 namespace YCNGameplayTags
 {
@@ -36,4 +36,7 @@ namespace YCNGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_2, "YCN.Input.2");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_3, "YCN.Input.3");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_4, "YCN.Input.4");
+
+	//伤害
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage, "YCN.Damage");
 }

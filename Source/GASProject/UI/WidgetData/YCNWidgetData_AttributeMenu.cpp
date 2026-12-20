@@ -1,9 +1,9 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/UI/WidgetData/YCNWidgetData_AttributeMenu.h"
-#include "GASProject/AbilitySystem/YCNAttributeSet.h"
-#include "GASProject/AbilitySystem/DataAsset/YCNAttributeInfoDataAsset.h"
-#include "GASProject/GameplayTag/YCNGameplayTags.h"
+#include "UI/WidgetData/YCNWidgetData_AttributeMenu.h"
+#include "AbilitySystem/YCNAttributeSet.h"
+#include "AbilitySystem/DataAsset/YCNAttributeInfoDataAsset.h"
+#include "GameplayTag/YCNGameplayTags.h"
 
 void UYCNWidgetData_AttributeMenu::BroadcastInitialValues()
 {

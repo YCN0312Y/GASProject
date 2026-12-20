@@ -1,13 +1,13 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/FunctionLibrary/YCNWidgetSystemLibrary.h"
-#include "GASProject/Settings/YCNDeveloperSettings.h"
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Base.h"
+#include "FunctionLibrary/YCNWidgetSystemLibrary.h"
+#include "Settings/YCNDeveloperSettings.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Base.h"
 #include "Kismet/GameplayStatics.h"
-#include "GASProject/Gameplay/YCNHUD.h"
-#include "GASProject/Gameplay/YCNPlayerState.h"
-#include "GASProject/Gameplay/YCNPlayerController.h"
-#include "GASProject/UI/WidgetData/YCNWidgetData_HUD.h"
+#include "Gameplay/YCNHUD.h"
+#include "Gameplay/YCNPlayerState.h"
+#include "Gameplay/YCNPlayerController.h"
+#include "UI/WidgetData/YCNWidgetData_HUD.h"
 
 TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> UYCNWidgetSystemLibrary::GetWidgetByTag(UPARAM(meta = (Categories = "YCN.Widget")) FGameplayTag InWidgetTag)
 {

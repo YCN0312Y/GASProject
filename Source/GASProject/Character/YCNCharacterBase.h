@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "AbilitySystemInterface.h"
-#include "GASProject/Interface/YCNCombatInterface.h"
+#include "Interface/YCNCombatInterface.h"
 #include "YCNCharacterBase.generated.h"
 
 class USkeletalMeshComponent;
@@ -67,11 +67,11 @@ protected:
 	//初始化角色能力信息
 	virtual void InitAbilityActorInfo() {};
 
+	//初始化默认属性集
+	virtual void InitializeDefaultAttributes()const;
+
 	//初始化属性集
 	void InitAttributes(TSubclassOf<UGameplayEffect> InAttributes, float InLevel)const;
-
-	//初始化默认属性集
-	void InitializeDefaultAttributes()const;
 
 	//添加能力
 	void AddCharacterAbilities();

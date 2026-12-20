@@ -69,7 +69,7 @@ public:
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Intelligence, Category = "YCN|Primary Attributes")
 	FGameplayAttributeData Intelligence;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Intelligence);
-	//耐力
+	//韧性
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Resilience, Category = "YCN|Primary Attributes")
 	FGameplayAttributeData Resilience;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Resilience);
@@ -134,6 +134,12 @@ public:
 	FGameplayAttributeData Mana;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Mana);
 
+	/* 元属性 */
+	//损伤
+	UPROPERTY(BlueprintReadOnly, Category = "Meta Attributes")
+	FGameplayAttributeData IncomingDamage;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, IncomingDamage);
+
 	//效果属性
 	FEffectProperties EffectProperties;
 
@@ -146,7 +152,7 @@ private:
 	//智力
 	UFUNCTION()
 	void OnRep_Intelligence(const FGameplayAttributeData& OldValue);
-	//耐力
+	//韧性
 	UFUNCTION()
 	void OnRep_Resilience(const FGameplayAttributeData& OldValue);
 	//活力

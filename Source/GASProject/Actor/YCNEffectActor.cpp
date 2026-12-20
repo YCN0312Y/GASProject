@@ -1,9 +1,9 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/Actor/YCNEffectActor.h"
+#include "Actor/YCNEffectActor.h"
 #include "AbilitySystemInterface.h"
 #include "AbilitySystemBlueprintLibrary.h"
-#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
 
 // Sets default values
 AYCNEffectActor::AYCNEffectActor()

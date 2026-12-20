@@ -9,20 +9,11 @@
 ---@type WBP_CAW_HUD_C
 local M = UnLua.Class()
 
---function M:Initialize(Initializer)
---end
-
---function M:PreConstruct(IsDesignTime)
---end
-
 function M:Construct()
     if self.CommonButton_AttributesMenu then
         self.CommonButton_AttributesMenu.OnButtonBaseClicked:Add(self, M.OnClicked_AttributesMenu)
     end
 end
-
---function M:Tick(MyGeometry, InDeltaTime)
---end
 
 function M:Destruct()
     if self.WidgetData and self.WidgetData.OnMessageWidgetRowDelegate then

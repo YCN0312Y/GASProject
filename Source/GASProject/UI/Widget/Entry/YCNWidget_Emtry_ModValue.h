@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GASProject/UI/Widget/Entry/YCNWidget_EntryBase.h"
+#include "UI/Widget/Entry/YCNWidget_EntryBase.h"
 #include "YCNWidget_Emtry_ModValue.generated.h"
 
 class UYCNWidget_ButtonBase;

@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Base.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Base.h"
 #include "YCNListData_Value.generated.h"
 
 UCLASS()

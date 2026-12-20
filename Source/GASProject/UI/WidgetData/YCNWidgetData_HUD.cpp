@@ -1,10 +1,10 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/UI/WidgetData/YCNWidgetData_HUD.h"
-#include "GASProject/AbilitySystem/YCNAttributeSet.h"
-#include "GASProject/AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "UI/WidgetData/YCNWidgetData_HUD.h"
+#include "AbilitySystem/YCNAttributeSet.h"
+#include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
 
-#include "GASProject/DebugHelpper/YCNDebugHelpper.h"
+#include "YCNDebugHelpper.h"
 
 void UYCNWidgetData_HUD::BroadcastInitialValues()
 {

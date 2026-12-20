@@ -1,9 +1,9 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/UI/Components/YCNWidget_ListViewBase.h"
-#include "GASProject/UI/Widget/Entry/ListData/YCNListData_Base.h"
-#include "GASProject/FunctionLibrary/YCNWidgetSystemLibrary.h"
-#include "GASProject/UI/Widget/Entry/YCNWidget_EntryBase.h"
+#include "UI/Components/YCNWidget_ListViewBase.h"
+#include "UI/Widget/Entry/ListData/YCNListData_Base.h"
+#include "FunctionLibrary/YCNWidgetSystemLibrary.h"
+#include "UI/Widget/Entry/YCNWidget_EntryBase.h"
 
 UUserWidget& UYCNWidget_ListViewBase::OnGenerateEntryWidgetInternal(UObject* Item, TSubclassOf<UUserWidget> DesiredEntryClass, const TSharedRef<STableViewBase>& OwnerTable)
 {

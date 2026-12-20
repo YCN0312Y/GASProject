@@ -7,8 +7,14 @@ public class GASProject : ModuleRules
 	public GASProject(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-	
-		PublicDependencyModuleNames.AddRange(new string[] { 
+
+        //指定当前模块的预编译头文件
+        PrivatePCHHeaderFile = "GASProject.h";
+
+        //添加当前模块的头文件搜索路径
+        PrivateIncludePaths.Add(ModuleDirectory);
+
+        PublicDependencyModuleNames.AddRange(new string[] { 
 			"Core", 
 			"CoreUObject", 
 			"Engine", 

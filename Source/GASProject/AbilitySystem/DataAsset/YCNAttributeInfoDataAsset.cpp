@@ -1,8 +1,8 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
-#include "GASProject/AbilitySystem/DataAsset/YCNAttributeInfoDataAsset.h"
+#include "AbilitySystem/DataAsset/YCNAttributeInfoDataAsset.h"
 
-#include "GASProject/DebugHelpper/YCNDebugHelpper.h"
+#include "YCNDebugHelpper.h"
 
 FYCNAttributeInfoEntry UYCNAttributeInfoDataAsset::FindAttributeInfoForTag(const FGameplayTag& InAttributeTag, bool bLogNotFound)
 {
