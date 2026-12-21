@@ -6,6 +6,7 @@
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "GameplayTag/YCNGameplayTags.h"
+#include "GameFramework/Pawn.h"
 
 void UYCNGA_ProjectileSpell::ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, 
 	const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData)
@@ -43,7 +44,7 @@ void UYCNGA_ProjectileSpell::SpawnProjectile(const FVector& ProjectileTargetLoca
 			
 			Projectile->DamageEffectHandle = SourceASC->MakeOutgoingSpec(DamageEffectClass, GetAbilityLevel(), SourceASC->MakeEffectContext());
 
-			const float ScaleDamage = Damage.GetValueAtLevel(GetAbilityLevel());
+			const float ScaleDamage = Damage.GetValueAtLevel(15);
 
 			UAbilitySystemBlueprintLibrary::AssignTagSetByCallerMagnitude(Projectile->DamageEffectHandle, YCNGameplayTags::YCN_Damage, ScaleDamage);
 			Projectile->FinishSpawning(SpawnTransform);

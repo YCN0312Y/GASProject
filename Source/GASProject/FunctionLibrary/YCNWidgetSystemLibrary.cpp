@@ -8,6 +8,7 @@
 #include "Gameplay/YCNPlayerState.h"
 #include "Gameplay/YCNPlayerController.h"
 #include "UI/WidgetData/YCNWidgetData_HUD.h"
+#include "UI/Widget/Entry/YCNWidget_EntryBase.h"
 
 TSoftClassPtr<UYCNWidget_ActivatableWidgetBase> UYCNWidgetSystemLibrary::GetWidgetByTag(UPARAM(meta = (Categories = "YCN.Widget")) FGameplayTag InWidgetTag)
 {
@@ -34,7 +35,15 @@ TSubclassOf<UYCNWidget_EntryBase> UYCNWidgetSystemLibrary::FindWidgetByData(cons
 	if (!IsValid(InData)) return nullptr;
 	
 	const UYCNDeveloperSettings* Settings = GetDefault<UYCNDeveloperSettings>();
-	return Settings->ListDataWidgetList.FindRef(InData->GetClass());
+
+	//根据数据类型查找对应的控件软引用
+	const TSoftClassPtr<UYCNWidget_EntryBase>* FoundWidget = Settings->ListDataWidgetList.Find(InData->GetClass());
+
+	//未找到对应配置，或者没有配置控件类
+	if (!FoundWidget || FoundWidget->IsNull()) return nullptr;
+
+	//同步加载并返回控件类
+	return FoundWidget->LoadSynchronous();
 }
 
 UYCNWidgetData_HUD* UYCNWidgetSystemLibrary::GetHUDWidgetData(const UObject* WorldContextObject)

@@ -13,6 +13,9 @@ class UAbilitySystemComponent;
 class UAttributeSet;
 class UGameplayEffect;
 class UGameplayAbility;
+class UAnimMontage;
+class UMaterialInstance;
+class UMaterialInstanceDynamic;
 
 UCLASS(Abstract)
 class GASPROJECT_API AYCNCharacterBase : public ACharacter, public IAbilitySystemInterface, public IYCNCombatInterface
@@ -22,14 +25,18 @@ class GASPROJECT_API AYCNCharacterBase : public ACharacter, public IAbilitySyste
 public:
 	AYCNCharacterBase();
 
+	virtual void BeginPlay() override;
+
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 
 	//获取战斗插槽位置
 	virtual FVector GetCombatSocketLocation()override;
 
-protected:
-	virtual void BeginPlay() override;
+	//获取受击动画蒙太奇
+	virtual UAnimMontage* GetHitReactAnimMontage_Implementation()override;
 
+	//死亡
+	virtual void Death()override;
 protected:
 	//武器
 	UPROPERTY(VisibleDefaultsOnly)
@@ -63,7 +70,22 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "YCN|GAS")
 	TArray<TSubclassOf<UGameplayAbility>>StartupAbilities;
 
+	//受击动画蒙太奇
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
+	TObjectPtr<UAnimMontage>Montage_HitReact;
+
+	//死亡材质效果
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
+	TObjectPtr<UMaterialInstance>MI_CharacterDissolve;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
+	TObjectPtr<UMaterialInstance>MI_WeaponDissolve;
+
 protected:
+	/* RPC */
+	//死亡多播
+	UFUNCTION(NetMulticast, Reliable)
+	virtual void Multicast_Death();
+
 	//初始化角色能力信息
 	virtual void InitAbilityActorInfo() {};
 
@@ -75,6 +97,14 @@ protected:
 
 	//添加能力
 	void AddCharacterAbilities();
+
+	//溶解网格
+	void Dissolve();
+
+	//开始溶解
+	UFUNCTION(BlueprintImplementableEvent)
+	void StartDissolveTimeline(UMaterialInstanceDynamic* MeshMI, UMaterialInstanceDynamic* WeaponMI);
+
 public:
 	UAttributeSet* GetAttributeSet() const { return AttributeSet; }
 };

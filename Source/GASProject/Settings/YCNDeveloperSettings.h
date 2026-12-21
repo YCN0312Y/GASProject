@@ -31,5 +31,5 @@ public:
 
 	//数据条目控件
 	UPROPERTY(Config, EditAnywhere, Category = "Widget", meta = (ForceInlineRow))
-	TMap<TSubclassOf<UYCNListData_Base>, TSubclassOf<UYCNWidget_EntryBase>> ListDataWidgetList;
+	TMap<TSubclassOf<UYCNListData_Base>, TSoftClassPtr<UYCNWidget_EntryBase>> ListDataWidgetList;
 };

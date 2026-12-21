@@ -20,5 +20,9 @@ private:
 public:
 	//初始化敌人默认属性
 	UFUNCTION(BlueprintCallable, Category = "YCN Ability System Library")
-	static void InitEnemyDefaultAttributes(const UObject* WorldContextObject, UAbilitySystemComponent* InASC, ECharacterClass InCharacterClass, float Level);
+	static void InitDefaultAttributes(const UObject* WorldContextObject, UAbilitySystemComponent* InASC, ECharacterClass InCharacterClass, float Level);
+
+	//游戏给对应Actor的ASC的能力列表添加能力
+	UFUNCTION(BlueprintCallable, Category = "YCN Ability System Library")
+	static void GiveStartupAbilities(const UObject* WorldContextObject, UAbilitySystemComponent* InASC);
 };

@@ -1,6 +1,7 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
 #include "Character/YCNCharacter.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"

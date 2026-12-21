@@ -6,6 +6,9 @@
 #include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
 #include "GASProject.h"
 #include "Components/CapsuleComponent.h"
+#include "Animation/AnimMontage.h"
+#include "Materials/MaterialInstance.h"
+#include "Materials/MaterialInstanceDynamic.h"
 
 AYCNCharacterBase::AYCNCharacterBase()
 {
@@ -20,6 +23,12 @@ AYCNCharacterBase::AYCNCharacterBase()
 	Weapon->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
+void AYCNCharacterBase::BeginPlay()
+{
+	Super::BeginPlay();
+
+}
+
 UAbilitySystemComponent* AYCNCharacterBase::GetAbilitySystemComponent() const
 {
 	return AbilitySystemComponent;
@@ -31,10 +40,26 @@ FVector AYCNCharacterBase::GetCombatSocketLocation()
 	return Weapon->GetSocketLocation(WeaponTipSocketName);
 }
 
-void AYCNCharacterBase::BeginPlay()
+UAnimMontage* AYCNCharacterBase::GetHitReactAnimMontage_Implementation()
 {
-	Super::BeginPlay();
-	
+	return IsValid(Montage_HitReact) ? Montage_HitReact.Get() : nullptr;
+}
+
+void AYCNCharacterBase::Death()
+{
+
+	Multicast_Death();
+}
+
+void AYCNCharacterBase::Multicast_Death_Implementation()
+{
+	GetMesh()->SetSimulatePhysics(true);
+	GetMesh()->SetEnableGravity(true);
+	GetMesh()->SetCollisionEnabled(ECollisionEnabled::PhysicsOnly);
+	GetMesh()->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
+
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Dissolve();
 }
 
 void AYCNCharacterBase::InitAttributes(TSubclassOf<UGameplayEffect> InAttributes, float InLevel)const
@@ -60,4 +85,20 @@ void AYCNCharacterBase::AddCharacterAbilities()
 
 	UYCNAbilitySystemComponent* YCNASC = CastChecked<UYCNAbilitySystemComponent>(AbilitySystemComponent);
 	YCNASC->AddCharacterAbilities(StartupAbilities);
+}
+
+void AYCNCharacterBase::Dissolve()
+{
+	if (IsValid(MI_CharacterDissolve) && IsValid(MI_WeaponDissolve))
+	{
+		UMaterialInstanceDynamic* DynamicCharacter = UMaterialInstanceDynamic::Create(MI_CharacterDissolve, this);
+		if (!IsValid(DynamicCharacter))return;
+		GetMesh()->SetMaterial(0, DynamicCharacter);
+
+		UMaterialInstanceDynamic* DynamicWeapon = UMaterialInstanceDynamic::Create(MI_WeaponDissolve, this);
+		if (!IsValid(DynamicWeapon))return;
+		Weapon->SetMaterial(0, DynamicWeapon);
+
+		StartDissolveTimeline(DynamicCharacter, DynamicWeapon);
+	}
 }

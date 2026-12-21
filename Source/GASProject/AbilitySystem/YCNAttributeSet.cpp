@@ -5,8 +5,9 @@
 #include "GameplayEffectExtension.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "GameFramework/Character.h"
-#include "YCNDebugHelpper.h"
+#include "GameFramework/PlayerController.h"
 #include "GameplayTag/YCNGameplayTags.h"
+#include "Interface/YCNCombatInterface.h"
 
 UYCNAttributeSet::UYCNAttributeSet()
 {
@@ -100,16 +101,32 @@ void UYCNAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbac
 			SetHealth(FMath::Clamp(NewHealth, 0, GetMaxHealth()));
 			Debug::Print(FString::Printf(TEXT("Health：%f"), GetHealth()));
 
-			const bool bFatal = NewHealth <= 0.f;
+			const bool bIsDead = NewHealth <= 0.f;//生命值小于等于0就是死亡
+			if (bIsDead)
+			{
+				IYCNCombatInterface* CombatInterface = Cast<IYCNCombatInterface>(EffectProperties.TargetAvatarActor);
+				if (CombatInterface)
+				{
+					CombatInterface->Death();
+				}
+			}
+			else
+			{
+				FGameplayTagContainer TagContainer;
+				TagContainer.AddTag(YCNGameplayTags::YCN_HitReact);
+				EffectProperties.TargetASC->TryActivateAbilitiesByTag(TagContainer);
+			}
 		}
 	}
 }
 
-void UYCNAttributeSet::SetEffectProperties(const FGameplayEffectModCallbackData& InData, FEffectProperties& InProps)const
+//设置源和目标的效果属性
+void UYCNAttributeSet::SetEffectProperties(const FGameplayEffectModCallbackData& Data, FEffectProperties& InProps)const
 {
-	InProps.EffectContextHandle = InData.EffectSpec.GetContext();
+	InProps.EffectContextHandle = Data.EffectSpec.GetContext();
 	InProps.SourceASC = InProps.EffectContextHandle.GetOriginalInstigatorAbilitySystemComponent();
 
+	//来源的ASC、角色能力信息和实物表现角色有效
 	if (IsValid(InProps.SourceASC) && InProps.SourceASC->AbilityActorInfo.IsValid() && InProps.SourceASC->AbilityActorInfo->AvatarActor.IsValid())
 	{
 		InProps.SourceAvatarActor = InProps.SourceASC->AbilityActorInfo->AvatarActor.Get();
@@ -117,22 +134,19 @@ void UYCNAttributeSet::SetEffectProperties(const FGameplayEffectModCallbackData&
 
 		if (!IsValid(InProps.SourceController) && IsValid(InProps.SourceAvatarActor))
 		{
-			if (const APawn* Pawn = Cast<APawn>(InProps.SourceController))
+			if (const APawn* Pawn = Cast<APawn>(InProps.SourceAvatarActor))
 			{
+				//兼容AIController
 				InProps.SourceController = Pawn->GetController();
 			}
 		}
-		if (IsValid(InProps.SourceController))
-		{
-			ACharacter* SourceCharacter = Cast<ACharacter>(InProps.SourceController->GetPawn());
-		}
 	}
-	if (InData.Target.AbilityActorInfo.IsValid() && InData.Target.AbilityActorInfo->AvatarActor.IsValid())
+	InProps.TargetASC = &Data.Target;
+
+	if (Data.Target.AbilityActorInfo.IsValid() && Data.Target.AbilityActorInfo->AvatarActor.IsValid())
 	{
-		InProps.TargetAvatarActor = InData.Target.AbilityActorInfo->AvatarActor.Get();
-		InProps.TargetController = InData.Target.AbilityActorInfo->PlayerController.Get();
-		InProps.TargetCharacter = Cast<ACharacter>(InProps.TargetAvatarActor);
-		InProps.TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(InProps.TargetAvatarActor);
+		InProps.TargetAvatarActor = Data.Target.AbilityActorInfo->AvatarActor.Get();
+		InProps.TargetController = Data.Target.AbilityActorInfo->PlayerController.Get();
 	}
 }
 

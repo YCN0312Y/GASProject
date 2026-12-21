@@ -13,11 +13,12 @@ UUserWidget& UYCNWidget_ListViewBase::OnGenerateEntryWidgetInternal(UObject* Ite
 		return Super::OnGenerateEntryWidgetInternal(Item, DesiredEntryClass, OwnerTable);
 	}
 
-	UYCNListData_Base* DataObjectItem = Cast<UYCNListData_Base>(Item);
-	if (DataObjectItem)
+	if (UYCNListData_Base* DataObjectItem = Cast<UYCNListData_Base>(Item))
 	{
-		TSubclassOf<UYCNWidget_EntryBase>FoundWidgetClass = UYCNWidgetSystemLibrary::FindWidgetByData(DataObjectItem);
-		return GenerateTypedEntry<UYCNWidget_EntryBase>(FoundWidgetClass, OwnerTable);
+		if (TSubclassOf<UYCNWidget_EntryBase>FoundWidgetClass = UYCNWidgetSystemLibrary::FindWidgetByData(DataObjectItem))
+		{
+			return GenerateTypedEntry<UYCNWidget_EntryBase>(FoundWidgetClass, OwnerTable);
+		}
 	}
 
 	return Super::OnGenerateEntryWidgetInternal(Item, DesiredEntryClass, OwnerTable);

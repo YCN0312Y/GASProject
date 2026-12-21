@@ -14,7 +14,8 @@
 				"CommonUI",
 				"CoreUObject",
 				"DeveloperSettings",
-				"EnhancedInput"
+				"EnhancedInput",
+				"UMG"
 			]
 		}
 	],

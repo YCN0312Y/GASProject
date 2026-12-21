@@ -1,6 +1,7 @@
 ﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
 
 #include "Character/YCNEnemy.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "GASProject.h"
 #include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
 #include "AbilitySystem/YCNAttributeSet.h"
@@ -8,6 +9,8 @@
 #include "Components/CapsuleComponent.h"
 #include "UI/Widget/YCNWidget_ActivatableWidgetBase.h"
 #include "FunctionLibrary/YCNAbilitySystemLibrary.h"
+#include "GameplayTag/YCNGameplayTags.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 AYCNEnemy::AYCNEnemy()
 {
@@ -27,8 +30,10 @@ void AYCNEnemy::BeginPlay()
 {
 	Super::BeginPlay();
 
-	InitAbilityActorInfo();
+	if (!IsValid(AbilitySystemComponent))return;
 
+	InitAbilityActorInfo();
+	UYCNAbilitySystemLibrary::GiveStartupAbilities(this, AbilitySystemComponent);
 	if (UYCNWidget_ActivatableWidgetBase* HealthWidget = Cast<UYCNWidget_ActivatableWidgetBase>(HealthBar->GetUserWidgetObject()))
 	{
 		HealthWidget->SetWidgetData(this);
@@ -47,6 +52,11 @@ void AYCNEnemy::BeginPlay()
 			{
 				OnMaxHealthChanged.Broadcast(InData.NewValue);
 			});
+
+		GetCharacterMovement()->MaxWalkSpeed = bHitReacting ? 0.f : BaseWalkSpeed;
+		AbilitySystemComponent->RegisterGameplayTagEvent(YCNGameplayTags::YCN_HitReact, EGameplayTagEventType::NewOrRemoved).AddUObject(
+			this, &AYCNEnemy::HitReactTagChanged);
+
 		OnHealthChanged.Broadcast(YCNAS->GetHealth());
 		OnMaxHealthChanged.Broadcast(YCNAS->GetMaxHealth());
 	}
@@ -63,7 +73,24 @@ void AYCNEnemy::InitializeDefaultAttributes() const
 {
 	if (!IsValid(GetAbilitySystemComponent()))return;
 
-	UYCNAbilitySystemLibrary::InitEnemyDefaultAttributes(this, GetAbilitySystemComponent(), CharacterClass, Level);
+	UYCNAbilitySystemLibrary::InitDefaultAttributes(this, GetAbilitySystemComponent(), CharacterClass, Level);
+}
+
+void AYCNEnemy::Death()
+{
+	SetLifeSpan(LifeSpan);
+
+	Super::Death();
+}
+
+void AYCNEnemy::Multicast_Death_Implementation()
+{
+	//死亡时隐藏头顶血条
+	if (IsValid(HealthBar))
+	{
+		HealthBar->SetVisibility(false);
+	}
+	Super::Multicast_Death_Implementation();
 }
 
 void AYCNEnemy::HighLightActor()
@@ -87,4 +114,11 @@ void AYCNEnemy::UnHighLightActor()
 int32 AYCNEnemy::GetActorLevel()
 {
 	return Level;
+}
+
+void AYCNEnemy::HitReactTagChanged(const FGameplayTag CallbackTag, int32 NewCount)
+{
+	bHitReacting = NewCount > 0;
+
+	GetCharacterMovement()->MaxWalkSpeed = bHitReacting ? 0.f : BaseWalkSpeed;
 }

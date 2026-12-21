@@ -10,6 +10,7 @@
 #include "YCNEnemy.generated.h"
 
 class UWidgetComponent;
+
 UCLASS()
 class GASPROJECT_API AYCNEnemy : public AYCNCharacterBase, public IYCNEnemyInterface
 {
@@ -25,6 +26,11 @@ protected:
 
 	//初始化默认属性集
 	virtual void InitializeDefaultAttributes()const override;
+
+	//死亡
+	virtual void Death()override;
+
+	virtual void Multicast_Death_Implementation() override;
 
 public:
 	/* Begin IYCNEnemy Interface */
@@ -50,10 +56,23 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
 	ECharacterClass CharacterClass = ECharacterClass::Warrior;
 
+	//是否受击了
+	UPROPERTY(BlueprintReadOnly, Category = "YCN")
+	bool bHitReacting = false;
+	//基础行走速度
+	UPROPERTY(BlueprintReadOnly, Category = "YCN")
+	float BaseWalkSpeed = 200.f;
+	//生命周期
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
+	float LifeSpan = 5.f;
+
 public:
 	//生命值
 	UPROPERTY(BlueprintAssignable)
 	FOnAttributeChangedDelegate OnHealthChanged;
 	UPROPERTY(BlueprintAssignable)
 	FOnAttributeChangedDelegate OnMaxHealthChanged;
+
+public:
+	void HitReactTagChanged(const FGameplayTag CallbackTag, int32 NewCount);
 };

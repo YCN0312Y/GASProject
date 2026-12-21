@@ -7,6 +7,7 @@
 #include "YCNCharacterClassInfoDataAsset.generated.h"
 
 class UGameplayEffect;
+class UGameplayAbility;
 
 //角色职业
 UENUM(BlueprintType)
@@ -44,6 +45,9 @@ public:
 	//核心属性
 	UPROPERTY(EditDefaultsOnly, Category = "YCN")
 	TSubclassOf<UGameplayEffect>CoreAttributes;
+	//能力列表
+	UPROPERTY(EditDefaultsOnly, Category = "YCN")
+	TArray<TSubclassOf<UGameplayAbility>>Abilities;
 
 public:
 	//根据角色职业获取角色默认信息

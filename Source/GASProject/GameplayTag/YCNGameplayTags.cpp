@@ -37,6 +37,6 @@ namespace YCNGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_3, "YCN.Input.3");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_4, "YCN.Input.4");
 
-	//伤害
-	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage, "YCN.Damage");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage, "YCN.Damage");//伤害
+	UE_DEFINE_GAMEPLAY_TAG(YCN_HitReact, "YCN.HitReact");//受击
 }

@@ -2,6 +2,8 @@
 
 #include "AbilitySystem/Tasks/YCNAT_TargetDataUnDerMouse.h"
 #include "AbilitySystemComponent.h"
+#include "Abilities/GameplayAbility.h"
+#include "GameFramework/PlayerController.h"
 
 void UYCNAT_TargetDataUnDerMouse::Activate()
 {

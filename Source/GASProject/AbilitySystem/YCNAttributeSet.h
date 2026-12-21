@@ -7,6 +7,8 @@
 #include "AbilitySystemComponent.h"
 #include "YCNAttributeSet.generated.h"
 
+class ACharacter;
+
 #define ATTRIBUTE_ACCESSORS(ClassName, PropertyName) \
 GAMEPLAYATTRIBUTE_PROPERTY_GETTER(ClassName, PropertyName) \
 GAMEPLAYATTRIBUTE_VALUE_GETTER(PropertyName) \
@@ -30,8 +32,11 @@ struct FEffectProperties
 	TObjectPtr<AActor>SourceAvatarActor = nullptr;
 	UPROPERTY()
 	TObjectPtr<AController>SourceController = nullptr;
-	UPROPERTY()
-	TObjectPtr<ACharacter>SourceCharacter = nullptr;
+
+	ACharacter* GetSourceCharacter()const
+	{
+		return Cast<ACharacter>(SourceAvatarActor);
+	}
 
 	//目标
 	UPROPERTY()
@@ -40,8 +45,11 @@ struct FEffectProperties
 	TObjectPtr<AActor>TargetAvatarActor = nullptr;
 	UPROPERTY()
 	TObjectPtr<AController>TargetController = nullptr;
-	UPROPERTY()
-	TObjectPtr<ACharacter>TargetCharacter = nullptr;
+
+	ACharacter* GetTargetCharacter()const
+	{
+		return Cast<ACharacter>(TargetAvatarActor);
+	}
 };
 
 UCLASS()
@@ -202,6 +210,6 @@ private:
 	UFUNCTION()
 	void OnRep_Mana(const FGameplayAttributeData& OldValue);
 
-	//设置效果属性
-	void SetEffectProperties(const FGameplayEffectModCallbackData& InData, FEffectProperties& InProps)const;
+	//设置源和目标的效果属性
+	void SetEffectProperties(const FGameplayEffectModCallbackData& Data, FEffectProperties& InProps)const;
 };

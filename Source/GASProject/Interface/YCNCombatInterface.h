@@ -6,6 +6,8 @@
 #include "UObject/Interface.h"
 #include "YCNCombatInterface.generated.h"
 
+class UAnimMontage;
+
 UINTERFACE(MinimalAPI, BlueprintType)
 class UYCNCombatInterface : public UInterface
 {
@@ -23,4 +25,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, Category = "YCNC|CombatInterface")
 	void UpdateFacingTarget(const FVector& Target);
+
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "YCNC|CombatInterface")
+	UAnimMontage* GetHitReactAnimMontage();
+
+	virtual void Death() = 0;
 };
