@@ -212,4 +212,7 @@ private:
 
 	//设置源和目标的效果属性
 	void SetEffectProperties(const FGameplayEffectModCallbackData& Data, FEffectProperties& InProps)const;
+
+	//显示浮动文本
+	void ShowFloatingText(const FEffectProperties& InProps, float InDamageValue)const;
 };

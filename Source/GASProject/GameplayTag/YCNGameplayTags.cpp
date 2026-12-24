@@ -9,6 +9,7 @@ namespace YCNGameplayTags
 	
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Widget_HUD, "YCN.Widget.HUD");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Widget_Message, "YCN.Widget.Message");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Widget_Damage, "YCN.Widget.Damage");
 
 	//主要属性
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Attributes_Primary_Strength, "YCN.Attributes.Primary.Strength");

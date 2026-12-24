@@ -11,6 +11,7 @@ namespace YCNGameplayTags
 
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Widget_HUD);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Widget_Message);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Widget_Damage);
 
 	//主要属性
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Attributes_Primary_Strength);

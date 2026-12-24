@@ -6,13 +6,12 @@ public class GASProject : ModuleRules
 {
 	public GASProject(ReadOnlyTargetRules Target) : base(Target)
 	{
-		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+        PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
-        //指定当前模块的预编译头文件
         PrivatePCHHeaderFile = "GASProject.h";
 
-        //添加当前模块的头文件搜索路径
-        PrivateIncludePaths.Add(ModuleDirectory);
+        //允许省略GASProject
+        PublicIncludePaths.Add(ModuleDirectory);
 
         PublicDependencyModuleNames.AddRange(new string[] { 
 			"Core", 

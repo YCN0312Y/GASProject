@@ -4,10 +4,10 @@
 #include "Net/UnrealNetwork.h"
 #include "GameplayEffectExtension.h"
 #include "AbilitySystemBlueprintLibrary.h"
-#include "GameFramework/Character.h"
-#include "GameFramework/PlayerController.h"
 #include "GameplayTag/YCNGameplayTags.h"
 #include "Interface/YCNCombatInterface.h"
+#include "Kismet/GameplayStatics.h"
+#include "Gameplay/YCNPlayerController.h"
 
 UYCNAttributeSet::UYCNAttributeSet()
 {
@@ -116,7 +116,19 @@ void UYCNAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbac
 				TagContainer.AddTag(YCNGameplayTags::YCN_HitReact);
 				EffectProperties.TargetASC->TryActivateAbilitiesByTag(TagContainer);
 			}
+
+			ShowFloatingText(EffectProperties, LocalIncomingDamage);
 		}
+	}
+}
+
+void UYCNAttributeSet::ShowFloatingText(const FEffectProperties& InProps, float InDamageValue)const
+{
+	if (InProps.GetSourceCharacter() != InProps.GetTargetCharacter())
+	{
+		AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(UGameplayStatics::GetPlayerController(InProps.GetSourceCharacter(), 0));
+		if (!IsValid(YCNPC))return;
+		YCNPC->ShowDamageNumber(InDamageValue, InProps.GetTargetCharacter());
 	}
 }
 

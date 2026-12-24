@@ -13,6 +13,8 @@
 #include "Components/SplineComponent.h"
 #include "NavigationSystem.h"
 #include "NavigationPath.h"
+#include "UI/Components/YCNWidget_DamageComponent.h"
+#include "GameFramework/Character.h"
 
 #include "YCNDebugHelpper.h"
 
@@ -89,6 +91,19 @@ void AYCNPlayerController::Move()
             bAutoRunning = false;
         }
     }
+}
+
+void AYCNPlayerController::ShowDamageNumber_Implementation(float InDamageValue, ACharacter* InTargetActor)
+{
+	if (!IsValid(InTargetActor) || !DamageComponentClass) return;
+
+	// 创建伤害飘字组件
+	UYCNWidget_DamageComponent* DamageComponent = NewObject<UYCNWidget_DamageComponent>(InTargetActor, DamageComponentClass);
+	if (!IsValid(DamageComponent)) return;
+	DamageComponent->RegisterComponent();
+	DamageComponent->AttachToComponent(InTargetActor->GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
+	DamageComponent->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
+	DamageComponent->SetDamageText(InDamageValue);
 }
 
 UYCNAbilitySystemComponent* AYCNPlayerController::GetYCNASC()

@@ -12,6 +12,8 @@ class IYCNEnemyInterface;
 class UYCNInputConfigDataAsset;
 class UYCNAbilitySystemComponent;
 class USplineComponent;
+class ACharacter;
+class UYCNWidget_DamageComponent;
 
 struct FGameplayTag;
 struct FInputActionValue;
@@ -66,6 +68,10 @@ private:
 
 	UPROPERTY(EditDefaultsOnly, Category = "YCN")
 	float AutoRunAcceptanceRedius = 50.f;
+
+	// 伤害飘字组件类
+	UPROPERTY(EditDefaultsOnly, Category = "YCN|Damage")
+	TSubclassOf<UYCNWidget_DamageComponent> DamageComponentClass;
 private:
 	/* 绑定回调 */
 	//移动
@@ -81,5 +87,9 @@ private:
 	void CursorTrack();
 
 public:
+	//显示伤害
+	UFUNCTION(Client, Reliable)
+	void ShowDamageNumber(float InDamageValue, ACharacter* InTargetActor);
+
 	UYCNAbilitySystemComponent* GetYCNASC();
 };
