@@ -93,7 +93,7 @@ void AYCNPlayerController::Move()
     }
 }
 
-void AYCNPlayerController::ShowDamageNumber_Implementation(float InDamageValue, ACharacter* InTargetActor)
+void AYCNPlayerController::ShowDamageNumber_Implementation(float InDamageValue, ACharacter* InTargetActor, bool bBlockedHit, bool bCriticalHit)
 {
 	if (!IsValid(InTargetActor) || !DamageComponentClass) return;
 
@@ -103,7 +103,7 @@ void AYCNPlayerController::ShowDamageNumber_Implementation(float InDamageValue, 
 	DamageComponent->RegisterComponent();
 	DamageComponent->AttachToComponent(InTargetActor->GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
 	DamageComponent->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
-	DamageComponent->SetDamageText(InDamageValue);
+	DamageComponent->SetDamageText(InDamageValue, bBlockedHit, bCriticalHit);
 }
 
 UYCNAbilitySystemComponent* AYCNPlayerController::GetYCNASC()

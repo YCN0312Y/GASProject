@@ -8,6 +8,8 @@
 #include "Interface/YCNCombatInterface.h"
 #include "Kismet/GameplayStatics.h"
 #include "Gameplay/YCNPlayerController.h"
+#include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
+#include "FunctionLibrary/YCNAbilitySystemLibrary.h"
 
 UYCNAttributeSet::UYCNAttributeSet()
 {
@@ -117,18 +119,25 @@ void UYCNAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbac
 				EffectProperties.TargetASC->TryActivateAbilitiesByTag(TagContainer);
 			}
 
-			ShowFloatingText(EffectProperties, LocalIncomingDamage);
+			const bool bIsBlockedHit = UYCNAbilitySystemLibrary::IsBlockedHit(EffectProperties.EffectContextHandle);
+			const bool bIsCriticalHit = UYCNAbilitySystemLibrary::IsCriticalHit(EffectProperties.EffectContextHandle);
+
+			
+			Debug::Print(FString::Printf(TEXT("%s"), bIsBlockedHit ? TEXT("bIsBlockedHit = true") : TEXT("bIsBlockedHit = false")));
+			Debug::Print(FString::Printf(TEXT("%s"), bIsCriticalHit ? TEXT("bIsCriticalHit = true") : TEXT("bIsCriticalHit = false")));
+
+			ShowFloatingText(EffectProperties, LocalIncomingDamage, bIsBlockedHit, bIsCriticalHit);
 		}
 	}
 }
 
-void UYCNAttributeSet::ShowFloatingText(const FEffectProperties& InProps, float InDamageValue)const
+void UYCNAttributeSet::ShowFloatingText(const FEffectProperties& InProps, float InDamageValue, bool bBlockedHit, bool bCriticalHit) const
 {
 	if (InProps.GetSourceCharacter() != InProps.GetTargetCharacter())
 	{
 		AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(UGameplayStatics::GetPlayerController(InProps.GetSourceCharacter(), 0));
 		if (!IsValid(YCNPC))return;
-		YCNPC->ShowDamageNumber(InDamageValue, InProps.GetTargetCharacter());
+		YCNPC->ShowDamageNumber(InDamageValue, InProps.GetTargetCharacter(), bBlockedHit, bCriticalHit);
 	}
 }
 

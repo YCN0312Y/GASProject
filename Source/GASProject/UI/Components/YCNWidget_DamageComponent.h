@@ -14,5 +14,5 @@ class GASPROJECT_API UYCNWidget_DamageComponent : public UWidgetComponent
 public:
 	//设置伤害文本
 	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable, Category = "YCN")
-	void SetDamageText(float Value);
+	void SetDamageText(float Value, bool bBlockedHit, bool bCriticalHit);
 };

@@ -8,6 +8,7 @@
 #include "YCNAbilitySystemLibrary.generated.h"
 
 class UAbilitySystemComponent;
+class UYCNCharacterClassInfoDataAsset;
 
 UCLASS()
 class GASPROJECT_API UYCNAbilitySystemLibrary : public UBlueprintFunctionLibrary
@@ -25,4 +26,24 @@ public:
 	//游戏给对应Actor的ASC的能力列表添加能力
 	UFUNCTION(BlueprintCallable, Category = "YCN Ability System Library")
 	static void GiveStartupAbilities(const UObject* WorldContextObject, UAbilitySystemComponent* InASC);
+
+	//获取角色职业信息数据资产
+	UFUNCTION(BlueprintCallable, Category = "YCN Ability System Library")
+	static UYCNCharacterClassInfoDataAsset* GetCharacterClassInfoData(const UObject* WorldContextObject);
+
+	//是否被阻挡了
+	UFUNCTION(BlueprintPure, Category = "YCN Ability System Library")
+	static bool IsBlockedHit(const FGameplayEffectContextHandle& InEffectContextHandle);
+
+	//是否被阻挡了
+	UFUNCTION(BlueprintPure, Category = "YCN Ability System Library")
+	static bool IsCriticalHit(const FGameplayEffectContextHandle& InEffectContextHandle);
+
+	//设置是否被阻挡
+	UFUNCTION(BlueprintCallable, Category = "YCN Ability System Library")
+	static void SetIsBlockedHit(UPARAM(ref) FGameplayEffectContextHandle& InEffectContextHandle, bool bInIsBlockedHit);
+
+	//设置是否暴击
+	UFUNCTION(BlueprintCallable, Category = "YCN Ability System Library")
+	static void SetIsCriticalHit(UPARAM(ref) FGameplayEffectContextHandle& InEffectContextHandle, bool bInIsCriticalHit);
 };

@@ -89,7 +89,7 @@ private:
 public:
 	//显示伤害
 	UFUNCTION(Client, Reliable)
-	void ShowDamageNumber(float InDamageValue, ACharacter* InTargetActor);
+	void ShowDamageNumber(float InDamageValue, ACharacter* InTargetActor, bool bBlockedHit, bool bCriticalHit);
 
 	UYCNAbilitySystemComponent* GetYCNASC();
 };

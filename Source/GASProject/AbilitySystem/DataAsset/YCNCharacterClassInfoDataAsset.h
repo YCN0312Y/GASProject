@@ -8,6 +8,7 @@
 
 class UGameplayEffect;
 class UGameplayAbility;
+class UCurveTable;
 
 //角色职业
 UENUM(BlueprintType)
@@ -40,15 +41,17 @@ public:
 	TMap<ECharacterClass, FCharacterClassDefaultInfo>CharacterClassInformation;
 
 	//次要属性
-	UPROPERTY(EditDefaultsOnly, Category = "YCN")
+	UPROPERTY(EditDefaultsOnly, Category = "Attribute")
 	TSubclassOf<UGameplayEffect>SecondaryAttributes;
 	//核心属性
-	UPROPERTY(EditDefaultsOnly, Category = "YCN")
+	UPROPERTY(EditDefaultsOnly, Category = "Attribute")
 	TSubclassOf<UGameplayEffect>CoreAttributes;
 	//能力列表
-	UPROPERTY(EditDefaultsOnly, Category = "YCN")
+	UPROPERTY(EditDefaultsOnly, Category = "GameplayAbility")
 	TArray<TSubclassOf<UGameplayAbility>>Abilities;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Damage")
+	TObjectPtr<UCurveTable>DamageCalculationCoefficients;
 public:
 	//根据角色职业获取角色默认信息
 	FCharacterClassDefaultInfo GetCharacterDefaultInfo(ECharacterClass InCharacterClass);

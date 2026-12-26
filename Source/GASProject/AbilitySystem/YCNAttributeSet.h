@@ -214,5 +214,5 @@ private:
 	void SetEffectProperties(const FGameplayEffectModCallbackData& Data, FEffectProperties& InProps)const;
 
 	//显示浮动文本
-	void ShowFloatingText(const FEffectProperties& InProps, float InDamageValue)const;
+	void ShowFloatingText(const FEffectProperties& InProps, float InDamageValue, bool bBlockedHit, bool bCriticalHit)const;
 };
