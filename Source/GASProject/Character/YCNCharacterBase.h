@@ -17,7 +17,7 @@ class UAnimMontage;
 class UMaterialInstance;
 class UMaterialInstanceDynamic;
 
-UCLASS(Abstract)
+UCLASS(Abstract, PrioritizeCategories = (YCN))
 class GASPROJECT_API AYCNCharacterBase : public ACharacter, public IAbilitySystemInterface, public IYCNCombatInterface
 {
 	GENERATED_BODY()

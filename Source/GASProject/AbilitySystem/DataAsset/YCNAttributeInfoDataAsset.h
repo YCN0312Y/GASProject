@@ -14,7 +14,7 @@ struct FYCNAttributeInfoEntry
 	GENERATED_BODY()
 
 	//属性标签
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (Categories = "YCN.Attributes"))
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (Categories = "YCN"))
 	FGameplayTag AttributeTag = FGameplayTag();
 
 	//属性名称

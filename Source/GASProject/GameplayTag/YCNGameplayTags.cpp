@@ -38,6 +38,31 @@ namespace YCNGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_3, "YCN.Input.3");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_4, "YCN.Input.4");
 
-	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage, "YCN.Damage");//伤害
+	//伤害
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage, "YCN.Damage");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage_Fire, "YCN.Damage.Fire");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage_Lightning, "YCN.Damage.Lightning");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage_Spell, "YCN.Damage.Spell");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage_Physical, "YCN.Damage.Physical");
+
+	//抗性类型
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Resistance_Fire, "YCN.Resistance.Fire");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Resistance_Lightning, "YCN.Resistance.Lightning");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Resistance_Spell, "YCN.Resistance.Spell");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Resistance_Physical, "YCN.Resistance.Physical");
+
+	const TMap<FGameplayTag, FGameplayTag>& GetDamageAndResistanceTypes()
+	{
+		static const TMap<FGameplayTag, FGameplayTag> DamageAndResistanceTypes =
+		{
+			{ YCN_Damage_Fire,      YCN_Resistance_Fire },
+			{ YCN_Damage_Lightning, YCN_Resistance_Lightning },
+			{ YCN_Damage_Spell,     YCN_Resistance_Spell },
+			{ YCN_Damage_Physical,  YCN_Resistance_Physical }
+		};
+		return DamageAndResistanceTypes;
+	}
+
+	//动画
 	UE_DEFINE_GAMEPLAY_TAG(YCN_HitReact, "YCN.HitReact");//受击
 }

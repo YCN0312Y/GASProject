@@ -74,7 +74,12 @@ void UYCNExecCale_Damage::Execute_Implementation(const FGameplayEffectCustomExec
 	EvaluateParameters.SourceTags = SourceTags;
 	EvaluateParameters.TargetTags = TargetTags;
 
-	float DamageValue = Spec.GetSetByCallerMagnitude(YCNGameplayTags::YCN_Damage);
+	float DamageValue = 0.f;
+	for (const TTuple<FGameplayTag, FGameplayTag>& DRTypeTag : YCNGameplayTags::GetDamageAndResistanceTypes())
+	{
+		const float DamageTypeValue = Spec.GetSetByCallerMagnitude(DRTypeTag.Key);
+		DamageValue += DamageTypeValue;
+	}
 
 	//目标格挡概率
 	float TargetBlockChance = GetPropertyValues(DamageStatics().BlockChanceDef, EvaluateParameters, ExecutionParams);

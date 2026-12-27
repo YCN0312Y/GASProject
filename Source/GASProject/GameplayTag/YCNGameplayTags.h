@@ -40,6 +40,21 @@ namespace YCNGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Input_3);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Input_4);
 
+	//伤害类型
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Damage);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Damage_Fire);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Damage_Lightning);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Damage_Spell);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Damage_Physical);
+
+	//抗性类型
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Resistance_Fire);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Resistance_Lightning);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Resistance_Spell);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Resistance_Physical);
+
+	//所有伤害和抗性类型
+	const TMap<FGameplayTag, FGameplayTag>& GetDamageAndResistanceTypes();
+
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_HitReact);
 }

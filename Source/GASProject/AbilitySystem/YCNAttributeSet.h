@@ -127,10 +127,24 @@ public:
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxMana, Category = "YCN|Secondary Attributes")
 	FGameplayAttributeData MaxMana;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, MaxMana);
-	//测试属性
-	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_TestAttribute, Category = "YCN|Secondary Attributes")
-	FGameplayAttributeData TestAttribute;
-	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, TestAttribute);
+
+	/* 抗性属性 */
+	//火焰抗性
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_FireResistance, Category = "YCN|Resistance Attributes")
+	FGameplayAttributeData FireResistance;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, FireResistance);
+	//雷电抗性
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_LightningResistance, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData LightningResistance;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, LightningResistance);
+	//法术抗性
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_SpellResistance, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData SpellResistance;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, SpellResistance);
+	//物理抗性
+	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_PhysicalResistance, Category = "YCN|Secondary Attributes")
+	FGameplayAttributeData PhysicalResistance;
+	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, PhysicalResistance);
 
 	/* 核心属性 */
 	//生命值
@@ -198,9 +212,20 @@ private:
 	//最大法力值
 	UFUNCTION()
 	void OnRep_MaxMana(const FGameplayAttributeData& OldValue);
-	//测试属性
+
+	/* 抗性属性 */
+	//火焰抗性
 	UFUNCTION()
-	void OnRep_TestAttribute(const FGameplayAttributeData& OldValue);
+	void OnRep_FireResistance(const FGameplayAttributeData& OldValue);
+	//雷电抗性
+	UFUNCTION()
+	void OnRep_LightningResistance(const FGameplayAttributeData& OldValue);
+	//法术抗性
+	UFUNCTION()
+	void OnRep_SpellResistance(const FGameplayAttributeData& OldValue);
+	//物理抗性
+	UFUNCTION()
+	void OnRep_PhysicalResistance(const FGameplayAttributeData& OldValue);
 
 	/* 核心属性 */
 	//生命值

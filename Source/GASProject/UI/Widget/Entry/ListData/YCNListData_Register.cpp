@@ -43,6 +43,11 @@ void UYCNListData_Register::InitAttributesList()
 	CreateValueData(FName("ManaRegeneration"), YCNGameplayTags::YCN_Attributes_Secondary_ManaRegeneration, FText::FromString(TEXT("法力回复")));
 	CreateValueData(FName("MaxHealth"), YCNGameplayTags::YCN_Attributes_Secondary_MaxHealth, FText::FromString(TEXT("最大生命值")));
 	CreateValueData(FName("MaxMana"), YCNGameplayTags::YCN_Attributes_Secondary_MaxMana, FText::FromString(TEXT("最大魔法值")));
+
+	CreateValueData(FName("FireResistance"), YCNGameplayTags::YCN_Resistance_Fire, FText::FromString(TEXT("火属性抗性")));
+	CreateValueData(FName("LightningResistance"), YCNGameplayTags::YCN_Resistance_Lightning, FText::FromString(TEXT("雷属性抗性")));
+	CreateValueData(FName("SpellResistance"), YCNGameplayTags::YCN_Resistance_Spell, FText::FromString(TEXT("法术抗性")));
+	CreateValueData(FName("PhysicalResistance"), YCNGameplayTags::YCN_Resistance_Physical, FText::FromString(TEXT("物理抗性")));
 }
 
 void UYCNListData_Register::Create(UYCNListData_Base* InData, const FName& InDataID, const FText& InDisplayText, const FGameplayTag& InAttributeTag)

@@ -3,14 +3,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "AbilitySystem/Abilities/YCNGameplayAbility.h"
+#include "AbilitySystem/Abilities/YCNGA_Damage.h"
 #include "YCNGA_ProjectileSpell.generated.h"
 
 class AYCNProjectileBase;
 class UGameplayEffect;
 
 UCLASS()
-class GASPROJECT_API UYCNGA_ProjectileSpell : public UYCNGameplayAbility
+class GASPROJECT_API UYCNGA_ProjectileSpell : public UYCNGA_Damage
 {
 	GENERATED_BODY()
 
@@ -22,10 +22,6 @@ protected:
 	//投射物类
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
 	TSubclassOf<AYCNProjectileBase>ProjectileClass;
-
-	//伤害效果类
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
-	TSubclassOf<UGameplayEffect>DamageEffectClass;
 protected:
 	UFUNCTION(BlueprintCallable, Category = "YCN")
 	void SpawnProjectile(const FVector& ProjectileTargetLocation);

@@ -16,7 +16,4 @@ public:
 	//开始输入标签
 	UPROPERTY(EditDefaultsOnly, Category = "YCN|GameplayAbility", meta = (Categories = "YCN"))
 	FGameplayTag StartInputTag;
-	//伤害
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|GameplayAbility")
-	FScalableFloat Damage;
 };

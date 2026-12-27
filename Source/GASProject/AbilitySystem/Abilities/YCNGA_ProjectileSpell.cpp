@@ -43,9 +43,12 @@ void UYCNGA_ProjectileSpell::SpawnProjectile(const FVector& ProjectileTargetLoca
 			
 			Projectile->DamageEffectHandle = SourceASC->MakeOutgoingSpec(DamageEffectClass, GetAbilityLevel(), SourceASC->MakeEffectContext());
 
-			const float ScaleDamage = Damage.GetValueAtLevel(15);
+			for (TTuple<FGameplayTag, FScalableFloat>& Pair : DamageTypes)
+			{
+				const float ScaleDamage = Pair.Value.GetValueAtLevel(GetAbilityLevel());
+				UAbilitySystemBlueprintLibrary::AssignTagSetByCallerMagnitude(Projectile->DamageEffectHandle, Pair.Key, ScaleDamage);
+			}
 
-			UAbilitySystemBlueprintLibrary::AssignTagSetByCallerMagnitude(Projectile->DamageEffectHandle, YCNGameplayTags::YCN_Damage, ScaleDamage);
 			Projectile->FinishSpawning(SpawnTransform);
 		}
 	}

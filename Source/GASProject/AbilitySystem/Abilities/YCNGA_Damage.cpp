@@ -1,0 +1,3 @@
+﻿// Copyright © 2026 YuChangNian. All Rights Reserved.
+
+#include "AbilitySystem/Abilities/YCNGA_Damage.h"

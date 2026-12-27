@@ -30,7 +30,12 @@ UYCNAttributeSet::UYCNAttributeSet()
 	TagsToAttributes.Add(YCNGameplayTags::YCN_Attributes_Secondary_ManaRegeneration, GetManaRegenerationAttribute());
 	TagsToAttributes.Add(YCNGameplayTags::YCN_Attributes_Secondary_MaxHealth, GetMaxHealthAttribute());
 	TagsToAttributes.Add(YCNGameplayTags::YCN_Attributes_Secondary_MaxMana, GetMaxManaAttribute());
-	TagsToAttributes.Add(YCNGameplayTags::YCN_Attributes_Secondary_TestAttribute, GetTestAttributeAttribute());
+
+	/* 抗性属性 */
+	TagsToAttributes.Add(YCNGameplayTags::YCN_Resistance_Fire, GetFireResistanceAttribute());
+	TagsToAttributes.Add(YCNGameplayTags::YCN_Resistance_Lightning, GetLightningResistanceAttribute());
+	TagsToAttributes.Add(YCNGameplayTags::YCN_Resistance_Spell, GetSpellResistanceAttribute());
+	TagsToAttributes.Add(YCNGameplayTags::YCN_Resistance_Physical, GetPhysicalResistanceAttribute());
 }
 
 void UYCNAttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -55,7 +60,11 @@ void UYCNAttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
 	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, MaxHealth, COND_None, REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, MaxMana, COND_None, REPNOTIFY_Always);
 
-	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, TestAttribute, COND_None, REPNOTIFY_Always);
+	/* 抗性属性 */
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, FireResistance, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, LightningResistance, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, SpellResistance, COND_None, REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, PhysicalResistance, COND_None, REPNOTIFY_Always);
 
 	/* 核心属性 */
 	DOREPLIFETIME_CONDITION_NOTIFY(UYCNAttributeSet, Health, COND_None, REPNOTIFY_Always);
@@ -241,9 +250,24 @@ void UYCNAttributeSet::OnRep_MaxMana(const FGameplayAttributeData& OldValue)
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, MaxMana, OldValue);
 }
 
-void UYCNAttributeSet::OnRep_TestAttribute(const FGameplayAttributeData& OldValue)
+void UYCNAttributeSet::OnRep_FireResistance(const FGameplayAttributeData& OldValue)
 {
-	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, TestAttribute, OldValue);
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, FireResistance, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_LightningResistance(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, LightningResistance, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_SpellResistance(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, SpellResistance, OldValue);
+}
+
+void UYCNAttributeSet::OnRep_PhysicalResistance(const FGameplayAttributeData& OldValue)
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UYCNAttributeSet, PhysicalResistance, OldValue);
 }
 
 void UYCNAttributeSet::OnRep_Health(const FGameplayAttributeData& OldValue)
