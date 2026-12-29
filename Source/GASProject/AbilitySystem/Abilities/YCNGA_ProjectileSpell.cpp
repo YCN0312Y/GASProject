@@ -20,10 +20,8 @@ void UYCNGA_ProjectileSpell::SpawnProjectile(const FVector& ProjectileTargetLoca
 
 	if (GetOwningActorFromActorInfo())
 	{
-		IYCNCombatInterface* CombatInterface = Cast<IYCNCombatInterface>(GetAvatarActorFromActorInfo());
-		if (!CombatInterface)return;
-
-		const FVector SocketLocation = CombatInterface->GetCombatSocketLocation();
+		const FVector SocketLocation = IYCNCombatInterface::Execute_GetCombatSocketLocation(
+			GetAvatarActorFromActorInfo(), YCNGameplayTags::YCN_Montage_Attack_Weapon);
 		FRotator Rotation = (ProjectileTargetLocation - SocketLocation).Rotation();
 
 		FTransform SpawnTransform;

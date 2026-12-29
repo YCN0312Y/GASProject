@@ -5,6 +5,7 @@
 #include "Gameplay/YCNGameModeBase.h"
 #include "AbilitySystem/Components/YCNAbilitySystemComponent.h"
 #include "YCNStructType.h"
+#include "Interface/YCNCombatInterface.h"
 
 void UYCNAbilitySystemLibrary::ApplyGESpecToSelf(TSubclassOf<UGameplayEffect> InGE, float Level, UAbilitySystemComponent* InASC)
 {
@@ -33,7 +34,7 @@ void UYCNAbilitySystemLibrary::InitDefaultAttributes(const UObject* WorldContext
 }
 
 //游戏给对应Actor的ASC的能力列表添加能力
-void UYCNAbilitySystemLibrary::GiveStartupAbilities(const UObject* WorldContextObject, UAbilitySystemComponent* InASC)
+void UYCNAbilitySystemLibrary::GiveStartupAbilities(const UObject* WorldContextObject, UAbilitySystemComponent* InASC, ECharacterClass InCharacterClass)
 {
 	if (!IsValid(InASC) || !GetCharacterClassInfoData(WorldContextObject)) return;
 
@@ -42,6 +43,17 @@ void UYCNAbilitySystemLibrary::GiveStartupAbilities(const UObject* WorldContextO
 	{
 		FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(AbilityClass, 1);
 		InASC->GiveAbility(AbilitySpec);
+	}
+
+	FCharacterClassDefaultInfo ClassDefaultInfo = GetCharacterClassInfoData(WorldContextObject)->GetCharacterDefaultInfo(InCharacterClass);
+
+	for (TSubclassOf<UGameplayAbility>AbilityClass : ClassDefaultInfo.StartupAbilities)
+	{
+		if (IYCNCombatInterface* CombatInterface = Cast<IYCNCombatInterface>(InASC->GetAvatarActor()))
+		{
+			FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(AbilityClass, CombatInterface->GetActorLevel());
+			InASC->GiveAbility(AbilitySpec);
+		}
 	}
 }
 
@@ -71,7 +83,7 @@ bool UYCNAbilitySystemLibrary::IsCriticalHit(const FGameplayEffectContextHandle&
 	return false;
 }
 
-void UYCNAbilitySystemLibrary::SetIsBlockedHit(FGameplayEffectContextHandle& InEffectContextHandle, bool bInIsBlockedHit)
+void UYCNAbilitySystemLibrary::SetIsBlockedHit(UPARAM(ref) FGameplayEffectContextHandle& InEffectContextHandle, bool bInIsBlockedHit)
 {
 	if (FYCNGameplayEffectContext* YCNEffectContext = static_cast<FYCNGameplayEffectContext*>(InEffectContextHandle.Get()))
 	{
@@ -79,10 +91,37 @@ void UYCNAbilitySystemLibrary::SetIsBlockedHit(FGameplayEffectContextHandle& InE
 	}
 }
 
-void UYCNAbilitySystemLibrary::SetIsCriticalHit(FGameplayEffectContextHandle& InEffectContextHandle, bool bInIsCriticalHit)
+void UYCNAbilitySystemLibrary::SetIsCriticalHit(UPARAM(ref) FGameplayEffectContextHandle& InEffectContextHandle, bool bInIsCriticalHit)
 {
 	if (FYCNGameplayEffectContext* YCNEffectContext = static_cast<FYCNGameplayEffectContext*>(InEffectContextHandle.Get()))
 	{
 		YCNEffectContext->SetIsCriticalHit(bInIsCriticalHit);
+	}
+}
+
+void UYCNAbilitySystemLibrary::GetLivePlayerWithinRadius(const UObject* WorldContextObject, TArray<AActor*>& OutOverlappingActors, 
+	UPARAM(ref) TArray<AActor*>& ActorToIgnore, float Radius, const FVector& SphereOrigin)
+{
+	FCollisionQueryParams SphereParams;
+	SphereParams.AddIgnoredActors(ActorToIgnore);
+
+	TArray<FOverlapResult>OverlapResults;
+	if (UWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull))
+	{
+		World->OverlapMultiByObjectType(
+			OverlapResults,
+			SphereOrigin,
+			FQuat::Identity,
+			FCollisionObjectQueryParams(FCollisionObjectQueryParams::InitType::AllDynamicObjects),
+			FCollisionShape::MakeSphere(Radius),
+			SphereParams);
+		for (FOverlapResult& Result : OverlapResults)
+		{
+			const bool bHasCombatInterface = Result.GetActor()->Implements<UYCNCombatInterface>();
+			if (bHasCombatInterface && !IYCNCombatInterface::Execute_IsDeath(Result.GetActor()) && Result.GetActor()->ActorHasTag(FName("Player")))
+			{
+				OutOverlappingActors.AddUnique(IYCNCombatInterface::Execute_GetAvatar(Result.GetActor()));
+			}
+		}
 	}
 }

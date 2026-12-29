@@ -40,6 +40,9 @@ namespace YCNGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Input_3);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Input_4);
 
+	//技能
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Ability_Attack);
+
 	//伤害类型
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Damage);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Damage_Fire);
@@ -56,5 +59,10 @@ namespace YCNGameplayTags
 	//所有伤害和抗性类型
 	const TMap<FGameplayTag, FGameplayTag>& GetDamageAndResistanceTypes();
 
+	//动画
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_HitReact);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_Weapon);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_RightHand);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_LeftHand);
+
 }

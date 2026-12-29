@@ -21,4 +21,9 @@ protected:
 	//伤害类型
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|GameplayAbility")
 	TMap<FGameplayTag, FScalableFloat>DamageTypes;
+
+public:
+	//施加伤害
+	UFUNCTION(BlueprintCallable, Category = "YCN | Damage Ability")
+	void CauseDamage(AActor* TargetActor);
 };

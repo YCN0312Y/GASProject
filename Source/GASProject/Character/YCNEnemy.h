@@ -42,10 +42,16 @@ public:
 	virtual void HighLightActor()override;
 	//取消高亮
 	virtual void UnHighLightActor()override;
+	//设置攻击目标
+	virtual void SetAttackTarget_Implementation(AActor* InAttackTarget)override;
+	//获取攻击目标
+	virtual AActor* GetAttackTarget_Implementation()const override;
 
 	/* Begin IYCNCombat Interface */
 	//获取等级
 	virtual int32 GetActorLevel()override;
+
+
 private:
 	//敌人等级
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "YCN", meta = (AllowPrivateAccess = "true"))
@@ -75,7 +81,9 @@ protected:
 	//生命周期
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
 	float LifeSpan = 5.f;
-
+	//攻击目标
+	UPROPERTY(BlueprintReadOnly, Category = "YCN|Combat")
+	TObjectPtr<AActor>AttackTarget;
 public:
 	//生命值
 	UPROPERTY(BlueprintAssignable)

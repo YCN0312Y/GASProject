@@ -20,4 +20,11 @@ class GASPROJECT_API IYCNEnemyInterface
 public:
 	virtual void HighLightActor() = 0;
 	virtual void UnHighLightActor() = 0;
+
+	//设置攻击目标
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "YCNEnemyInterface")
+	void SetAttackTarget(AActor* InAttackTarget);
+
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "YCNEnemyInterface")
+	AActor* GetAttackTarget()const;
 };

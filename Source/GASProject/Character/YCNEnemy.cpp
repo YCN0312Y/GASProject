@@ -44,7 +44,7 @@ void AYCNEnemy::BeginPlay()
 	InitAbilityActorInfo();
 	if (HasAuthority())
 	{
-		UYCNAbilitySystemLibrary::GiveStartupAbilities(this, AbilitySystemComponent);
+		UYCNAbilitySystemLibrary::GiveStartupAbilities(this, AbilitySystemComponent, CharacterClass);
 	}
 
 	if (UYCNWidget_ActivatableWidgetBase* HealthWidget = Cast<UYCNWidget_ActivatableWidgetBase>(HealthBar->GetUserWidgetObject()))
@@ -142,6 +142,16 @@ void AYCNEnemy::UnHighLightActor()
 	Weapon->SetRenderCustomDepth(false);
 }
 
+void AYCNEnemy::SetAttackTarget_Implementation(AActor* InAttackTarget)
+{
+	AttackTarget = InAttackTarget;
+}
+
+AActor* AYCNEnemy::GetAttackTarget_Implementation() const
+{
+	return AttackTarget ? AttackTarget.Get() : nullptr;
+}
+
 int32 AYCNEnemy::GetActorLevel()
 {
 	return Level;
@@ -152,5 +162,8 @@ void AYCNEnemy::HitReactTagChanged(const FGameplayTag CallbackTag, int32 NewCoun
 	bHitReacting = NewCount > 0;
 
 	GetCharacterMovement()->MaxWalkSpeed = bHitReacting ? 0.f : BaseWalkSpeed;
-	YCNAIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"), bHitReacting);
+	if (YCNAIController && YCNAIController->GetBlackboardComponent())
+	{
+		YCNAIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"), bHitReacting);
+	}
 }

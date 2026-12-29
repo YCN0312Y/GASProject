@@ -28,15 +28,18 @@ public:
 	virtual void BeginPlay() override;
 
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
-
 	//获取战斗插槽位置
-	virtual FVector GetCombatSocketLocation()override;
-
+	virtual FVector GetCombatSocketLocation_Implementation(const FGameplayTag& MontageTag)override;
 	//获取受击动画蒙太奇
 	virtual UAnimMontage* GetHitReactAnimMontage_Implementation()override;
-
 	//死亡
 	virtual void Death()override;
+	//是否已死亡
+	virtual bool IsDeath_Implementation()const override;
+	//获取实体
+	virtual AActor* GetAvatar_Implementation() override;
+	//获取攻击蒙太奇
+	TArray<FTaggedMontage>GetAttackMontages_Implementation() override;
 protected:
 	//武器
 	UPROPERTY(VisibleDefaultsOnly)
@@ -45,6 +48,12 @@ protected:
 	//发射法力插槽名称
 	UPROPERTY(EditDefaultsOnly, Category = "YCN|Weapon")
 	FName WeaponTipSocketName;
+	//左手插槽
+	UPROPERTY(EditDefaultsOnly, Category = "YCN|Weapon")
+	FName LeftHandTipSocketName;
+	//右手插槽
+	UPROPERTY(EditDefaultsOnly, Category = "YCN|Weapon")
+	FName RightHandTipSocketName;
 
 	//能力系统组件
 	UPROPERTY()
@@ -71,14 +80,22 @@ protected:
 	TArray<TSubclassOf<UGameplayAbility>>StartupAbilities;
 
 	//受击动画蒙太奇
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Animation")
 	TObjectPtr<UAnimMontage>Montage_HitReact;
+	//攻击蒙太奇列表
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Animation")
+	TArray<FTaggedMontage>AttackMontages;
 
 	//死亡材质效果
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Materila")
 	TObjectPtr<UMaterialInstance>MI_CharacterDissolve;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Materila")
 	TObjectPtr<UMaterialInstance>MI_WeaponDissolve;
+
+	//死亡
+	bool bDeath = false;
+
+
 
 protected:
 	/* RPC */

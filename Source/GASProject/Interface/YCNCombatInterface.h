@@ -4,9 +4,22 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
+#include "GameplayTagContainer.h"
 #include "YCNCombatInterface.generated.h"
 
 class UAnimMontage;
+
+USTRUCT(BlueprintType)
+struct FTaggedMontage
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TObjectPtr<UAnimMontage>Montage = nullptr;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	FGameplayTag MontageTag;
+};
 
 UINTERFACE(MinimalAPI, BlueprintType)
 class UYCNCombatInterface : public UInterface
@@ -21,7 +34,8 @@ class GASPROJECT_API IYCNCombatInterface
 public:
 	virtual int32 GetActorLevel() { return 0; }
 
-	virtual FVector GetCombatSocketLocation() { return FVector(); }
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "YCNC|CombatInterface")
+	FVector GetCombatSocketLocation(const FGameplayTag& MontageTag);
 
 	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, Category = "YCNC|CombatInterface")
 	void UpdateFacingTarget(const FVector& Target);
@@ -30,4 +44,15 @@ public:
 	UAnimMontage* GetHitReactAnimMontage();
 
 	virtual void Death() = 0;
+
+	//是否已死亡
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "YCNC|CombatInterface")
+	bool IsDeath()const;
+	//获取实体
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "YCNC|CombatInterface")
+	AActor* GetAvatar();
+
+	//获取攻击蒙太奇列表
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "YCNC|CombatInterface")
+	TArray<FTaggedMontage>GetAttackMontages();
 };

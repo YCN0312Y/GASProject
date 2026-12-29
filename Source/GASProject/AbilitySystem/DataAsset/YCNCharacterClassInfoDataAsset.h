@@ -26,8 +26,13 @@ struct FCharacterClassDefaultInfo
 {
 	GENERATED_BODY()
 
+	//主要属性
 	UPROPERTY(EditDefaultsOnly, Category = "YCN Class Default")
 	TSubclassOf<UGameplayEffect>PrimaryAttributes;
+
+	//所拥有的能力
+	UPROPERTY(EditDefaultsOnly, Category = "YCN Class Default")
+	TArray<TSubclassOf<UGameplayAbility>>StartupAbilities;
 };
 
 UCLASS()

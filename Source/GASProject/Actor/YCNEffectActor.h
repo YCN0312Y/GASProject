@@ -61,6 +61,9 @@ protected:
 	//是否对目标施加效果
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Effects")
 	bool bApplyEffectToEnemy = false;
+	//应用就销毁
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Effects")
+	bool bApplyEffectDestroy = true;
 protected:
 	//应用效果到目标
 	UFUNCTION(BlueprintCallable, Category = "YCN|Effects")

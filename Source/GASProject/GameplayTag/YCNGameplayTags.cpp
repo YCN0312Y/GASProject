@@ -38,6 +38,9 @@ namespace YCNGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_3, "YCN.Input.3");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Input_4, "YCN.Input.4");
 
+	//能力
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Ability_Attack, "YCN.Ability.Attack");
+
 	//伤害
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage, "YCN.Damage");
 	UE_DEFINE_GAMEPLAY_TAG(YCN_Damage_Fire, "YCN.Damage.Fire");
@@ -65,4 +68,7 @@ namespace YCNGameplayTags
 
 	//动画
 	UE_DEFINE_GAMEPLAY_TAG(YCN_HitReact, "YCN.HitReact");//受击
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_Weapon, "YCN.Montage.Attack.Weapon");//武器
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_RightHand, "YCN.Montage.Attack.RightHand");//右手
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_LeftHand, "YCN.Montage.Attack.LeftHand");//左手
 }

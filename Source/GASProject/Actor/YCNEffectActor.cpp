@@ -41,7 +41,7 @@ void AYCNEffectActor::ApplyEffectToTarget(AActor* TargetActor, TSubclassOf<UGame
 		{
 			ActiveEffectHandles.Add(ActiveEffectHandle, TargetASC);
 		}
-		else if (!bIsInfinite)
+		else if (!bIsInfinite && bApplyEffectDestroy)
 		{
 			//效果应用时销毁
 			Destroy();

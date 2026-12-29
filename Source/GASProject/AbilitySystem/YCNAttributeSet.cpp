@@ -148,10 +148,15 @@ void UYCNAttributeSet::ShowFloatingText(const FEffectProperties& InProps, float 
 {
 	if (InProps.GetSourceCharacter() != InProps.GetTargetCharacter())
 	{
-		AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(InProps.GetSourceCharacter()->Controller);
-		if (!IsValid(YCNPC))return;
-
-		YCNPC->ShowDamageNumber(InDamageValue, InProps.GetTargetCharacter(), bBlockedHit, bCriticalHit);
+		if (AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(InProps.GetSourceCharacter()->Controller))
+		{
+			YCNPC->ShowDamageNumber(InDamageValue, InProps.GetTargetCharacter(), bBlockedHit, bCriticalHit);
+			return;
+		}
+		if (AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(InProps.GetTargetCharacter()->Controller))
+		{
+			YCNPC->ShowDamageNumber(InDamageValue, InProps.GetTargetCharacter(), bBlockedHit, bCriticalHit);
+		}
 	}
 }
 

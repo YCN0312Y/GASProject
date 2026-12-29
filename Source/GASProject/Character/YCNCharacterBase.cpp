@@ -15,7 +15,9 @@ AYCNCharacterBase::AYCNCharacterBase()
 	PrimaryActorTick.bCanEverTick = false;
 
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Projectile, ECR_Ignore);
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 	GetMesh()->SetCollisionResponseToChannel(ECC_Projectile, ECR_Overlap);
+	GetMesh()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 	GetMesh()->SetGenerateOverlapEvents(true);
 
 	Weapon = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Weapon"));
@@ -26,7 +28,6 @@ AYCNCharacterBase::AYCNCharacterBase()
 void AYCNCharacterBase::BeginPlay()
 {
 	Super::BeginPlay();
-
 }
 
 UAbilitySystemComponent* AYCNCharacterBase::GetAbilitySystemComponent() const
@@ -34,10 +35,21 @@ UAbilitySystemComponent* AYCNCharacterBase::GetAbilitySystemComponent() const
 	return AbilitySystemComponent;
 }
 
-FVector AYCNCharacterBase::GetCombatSocketLocation()
+FVector AYCNCharacterBase::GetCombatSocketLocation_Implementation(const FGameplayTag& MontageTag)
 {
-	if (!IsValid(Weapon))return FVector();
-	return Weapon->GetSocketLocation(WeaponTipSocketName);
+	if (MontageTag.MatchesTagExact(YCNGameplayTags::YCN_Montage_Attack_Weapon) && IsValid(Weapon))
+	{
+		return Weapon->GetSocketLocation(WeaponTipSocketName);
+	}
+	if (MontageTag.MatchesTagExact(YCNGameplayTags::YCN_Montage_Attack_LeftHand))
+	{
+		return GetMesh()->GetSocketLocation(LeftHandTipSocketName);
+	}
+	if (MontageTag.MatchesTagExact(YCNGameplayTags::YCN_Montage_Attack_RightHand))
+	{
+		return GetMesh()->GetSocketLocation(RightHandTipSocketName);
+	}
+	return FVector();
 }
 
 UAnimMontage* AYCNCharacterBase::GetHitReactAnimMontage_Implementation()
@@ -47,8 +59,22 @@ UAnimMontage* AYCNCharacterBase::GetHitReactAnimMontage_Implementation()
 
 void AYCNCharacterBase::Death()
 {
-
 	Multicast_Death();
+}
+
+bool AYCNCharacterBase::IsDeath_Implementation() const
+{
+	return bDeath;
+}
+
+AActor* AYCNCharacterBase::GetAvatar_Implementation()
+{
+	return this;
+}
+
+TArray<FTaggedMontage> AYCNCharacterBase::GetAttackMontages_Implementation()
+{
+	return AttackMontages;
 }
 
 void AYCNCharacterBase::Multicast_Death_Implementation()
@@ -60,6 +86,7 @@ void AYCNCharacterBase::Multicast_Death_Implementation()
 
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Dissolve();
+	bDeath = true;
 }
 
 void AYCNCharacterBase::InitAttributes(TSubclassOf<UGameplayEffect> InAttributes, float InLevel)const
