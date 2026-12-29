@@ -31,6 +31,7 @@ public class GASProject : ModuleRules
 			"GameplayTasks",
 			"Slate",
 			"SlateCore",
+			"AIModule"
         });
 
 		// Uncomment if you are using Slate UI

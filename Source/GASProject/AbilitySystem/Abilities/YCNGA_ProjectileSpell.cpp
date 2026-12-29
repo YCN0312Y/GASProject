@@ -18,14 +18,13 @@ void UYCNGA_ProjectileSpell::SpawnProjectile(const FVector& ProjectileTargetLoca
 {
 	if (!GetAvatarActorFromActorInfo() || !GetAvatarActorFromActorInfo()->HasAuthority() || !GetWorld() || !ProjectileClass)return;
 
-	if (GetOwningActorFromActorInfo() && GetAvatarActorFromActorInfo())
+	if (GetOwningActorFromActorInfo())
 	{
 		IYCNCombatInterface* CombatInterface = Cast<IYCNCombatInterface>(GetAvatarActorFromActorInfo());
 		if (!CombatInterface)return;
 
 		const FVector SocketLocation = CombatInterface->GetCombatSocketLocation();
 		FRotator Rotation = (ProjectileTargetLocation - SocketLocation).Rotation();
-		Rotation.Pitch = 0.f;
 
 		FTransform SpawnTransform;
 		SpawnTransform.SetLocation(SocketLocation);

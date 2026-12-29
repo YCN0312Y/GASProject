@@ -67,22 +67,33 @@ void AYCNProjectileBase::Destroyed()
 
 void AYCNProjectileBase::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	if (!IsValid(ImpactSound) || !IsValid(ImpactEffect))return;
+	if (!IsValid(OtherActor) || OtherActor == GetInstigator() || bHit)return;
 
-	UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, ImpactEffect, GetActorLocation());
-	UGameplayStatics::PlaySoundAtLocation(this, ImpactSound, GetActorLocation(), FRotator::ZeroRotator);
-	ProjectileSoundComponent->Stop();
+	bHit = true;
+
+	if (IsValid(ImpactSound))
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, ImpactSound, GetActorLocation(), FRotator::ZeroRotator);
+	}
+	if (IsValid(ImpactEffect))
+	{
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, ImpactEffect, GetActorLocation());
+	}
+	if (IsValid(ProjectileSoundComponent))
+	{
+		ProjectileSoundComponent->Stop();
+	}
 
 	if (HasAuthority())
 	{
-		if (UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(OtherActor))
+		//因为 DamageEffectHandle 是在服务器中赋值的所以在服务器中判断有效性
+		if (DamageEffectHandle.IsValid())
 		{
-			TargetASC->ApplyGameplayEffectSpecToSelf(*DamageEffectHandle.Data.Get());
+			if (UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(OtherActor))
+			{
+				TargetASC->ApplyGameplayEffectSpecToSelf(*DamageEffectHandle.Data.Get());
+			}
+			Destroy();
 		}
-		Destroy();
-	}
-	else
-	{
-		bHit = true;
 	}
 }

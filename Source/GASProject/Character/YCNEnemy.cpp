@@ -11,6 +11,9 @@
 #include "FunctionLibrary/YCNAbilitySystemLibrary.h"
 #include "GameplayTag/YCNGameplayTags.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "AI/YCNAIController.h"
+#include "BehaviorTree/BlackboardComponent.h"
+#include "BehaviorTree/BehaviorTree.h"
 
 AYCNEnemy::AYCNEnemy()
 {
@@ -24,6 +27,12 @@ AYCNEnemy::AYCNEnemy()
 
 	HealthBar = CreateDefaultSubobject<UWidgetComponent>(TEXT("HealthBar"));
 	HealthBar->SetupAttachment(GetRootComponent());
+
+	GetCharacterMovement()->bUseControllerDesiredRotation = true;
+
+	bUseControllerRotationPitch = false;
+	bUseControllerRotationRoll = false;
+	bUseControllerRotationYaw = false;
 }
 
 void AYCNEnemy::BeginPlay()
@@ -33,7 +42,11 @@ void AYCNEnemy::BeginPlay()
 	if (!IsValid(AbilitySystemComponent))return;
 
 	InitAbilityActorInfo();
-	UYCNAbilitySystemLibrary::GiveStartupAbilities(this, AbilitySystemComponent);
+	if (HasAuthority())
+	{
+		UYCNAbilitySystemLibrary::GiveStartupAbilities(this, AbilitySystemComponent);
+	}
+
 	if (UYCNWidget_ActivatableWidgetBase* HealthWidget = Cast<UYCNWidget_ActivatableWidgetBase>(HealthBar->GetUserWidgetObject()))
 	{
 		HealthWidget->SetWidgetData(this);
@@ -62,11 +75,29 @@ void AYCNEnemy::BeginPlay()
 	}
 }
 
+void AYCNEnemy::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+
+	if (!HasAuthority())return;
+	YCNAIController = Cast<AYCNAIController>(NewController);
+
+	YCNAIController->GetBlackboardComponent()->InitializeBlackboard(*BehaviorTree->BlackboardAsset);
+	YCNAIController->RunBehaviorTree(BehaviorTree);
+	//判断角色是否正在受击
+	YCNAIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"), false);
+	//判断敌人是否为远程攻击(Mage法师、Ranger射手、Warrior战士)
+	YCNAIController->GetBlackboardComponent()->SetValueAsBool(FName("RangedAttacked"), CharacterClass != ECharacterClass::Warrior);
+}
+
 void AYCNEnemy::InitAbilityActorInfo()
 {
 	AbilitySystemComponent->InitAbilityActorInfo(this, this);
 	Cast<UYCNAbilitySystemComponent>(AbilitySystemComponent)->AbilityActorInfoSet();
-	InitializeDefaultAttributes();
+	if (HasAuthority())
+	{
+		InitializeDefaultAttributes();
+	}
 }
 
 void AYCNEnemy::InitializeDefaultAttributes() const
@@ -121,4 +152,5 @@ void AYCNEnemy::HitReactTagChanged(const FGameplayTag CallbackTag, int32 NewCoun
 	bHitReacting = NewCount > 0;
 
 	GetCharacterMovement()->MaxWalkSpeed = bHitReacting ? 0.f : BaseWalkSpeed;
+	YCNAIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"), bHitReacting);
 }

@@ -90,27 +90,32 @@ void UYCNAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbac
 	Super::PostGameplayEffectExecute(Data);
 
 	SetEffectProperties(Data, EffectProperties);
+	if (!Data.Target.AbilityActorInfo.IsValid() || !Data.Target.AbilityActorInfo->AvatarActor.IsValid())return;
+
+	FString ActorName = Data.Target.AbilityActorInfo->AvatarActor->GetName();
 
 	if (Data.EvaluatedData.Attribute == GetHealthAttribute())
 	{
 		SetHealth(FMath::Clamp(GetHealth(), 0, GetMaxHealth()));
-		Debug::Print(FString::Printf(TEXT("Health：%f"), GetHealth()));
+		Debug::PrintLog(FString::Printf(TEXT("%s的Health：%f"), *ActorName, GetHealth()));
 	}
 	if (Data.EvaluatedData.Attribute == GetManaAttribute())
 	{
 		SetMana(FMath::Clamp(GetMana(), 0, GetMaxMana()));
-		Debug::Print(FString::Printf(TEXT("Mana：%f"), GetMana()));
+		Debug::PrintLog(FString::Printf(TEXT("%s的Mana：%f"), *ActorName, GetMana()));
 	}
 	if (Data.EvaluatedData.Attribute == GetIncomingDamageAttribute())
 	{
 		const float LocalIncomingDamage = GetIncomingDamage();
-		Debug::Print(FString::Printf(TEXT("LocalIncomingDamage：%f"), LocalIncomingDamage));
+
+		Debug::Print(FString::Printf(TEXT("攻击伤害：%f"), LocalIncomingDamage), FColor::Green);
 		SetIncomingDamage(0.f);
 		if (LocalIncomingDamage > 0.f)
 		{
 			const float NewHealth = GetHealth() - LocalIncomingDamage;
 			SetHealth(FMath::Clamp(NewHealth, 0, GetMaxHealth()));
-			Debug::Print(FString::Printf(TEXT("Health：%f"), GetHealth()));
+
+			Debug::Print(FString::Printf(TEXT("%s当前生命值Health：%f"), *ActorName, GetHealth()), FColor::Red);
 
 			const bool bIsDead = NewHealth <= 0.f;//生命值小于等于0就是死亡
 			if (bIsDead)
@@ -131,9 +136,8 @@ void UYCNAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbac
 			const bool bIsBlockedHit = UYCNAbilitySystemLibrary::IsBlockedHit(EffectProperties.EffectContextHandle);
 			const bool bIsCriticalHit = UYCNAbilitySystemLibrary::IsCriticalHit(EffectProperties.EffectContextHandle);
 
-			
-			Debug::Print(FString::Printf(TEXT("%s"), bIsBlockedHit ? TEXT("bIsBlockedHit = true") : TEXT("bIsBlockedHit = false")));
-			Debug::Print(FString::Printf(TEXT("%s"), bIsCriticalHit ? TEXT("bIsCriticalHit = true") : TEXT("bIsCriticalHit = false")));
+			Debug::Print(FString::Printf(TEXT("%s"), bIsBlockedHit ? TEXT("敌人抵挡住了") : TEXT("敌人没抵挡住")));
+			Debug::Print(FString::Printf(TEXT("%s"), bIsCriticalHit ? TEXT("暴击了") : TEXT("没暴击")));
 
 			ShowFloatingText(EffectProperties, LocalIncomingDamage, bIsBlockedHit, bIsCriticalHit);
 		}
@@ -144,8 +148,9 @@ void UYCNAttributeSet::ShowFloatingText(const FEffectProperties& InProps, float 
 {
 	if (InProps.GetSourceCharacter() != InProps.GetTargetCharacter())
 	{
-		AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(UGameplayStatics::GetPlayerController(InProps.GetSourceCharacter(), 0));
+		AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(InProps.GetSourceCharacter()->Controller);
 		if (!IsValid(YCNPC))return;
+
 		YCNPC->ShowDamageNumber(InDamageValue, InProps.GetTargetCharacter(), bBlockedHit, bCriticalHit);
 	}
 }

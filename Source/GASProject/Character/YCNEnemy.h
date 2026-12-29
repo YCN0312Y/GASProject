@@ -10,6 +10,8 @@
 #include "YCNEnemy.generated.h"
 
 class UWidgetComponent;
+class UBehaviorTree;
+class AYCNAIController;
 
 UCLASS()
 class GASPROJECT_API AYCNEnemy : public AYCNCharacterBase, public IYCNEnemyInterface
@@ -21,6 +23,8 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+
+	virtual void PossessedBy(AController* NewController) override;
 
 	virtual void InitAbilityActorInfo()override;
 
@@ -51,6 +55,12 @@ protected:
 	//生命条
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	TObjectPtr<UWidgetComponent> HealthBar;
+	//行为树
+	UPROPERTY(EditDefaultsOnly, Category = "YCN|AI")
+	TObjectPtr<UBehaviorTree>BehaviorTree;
+	//AI控制器
+	UPROPERTY()
+	TObjectPtr<AYCNAIController>YCNAIController;
 
 	//角色职业
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")

@@ -78,16 +78,6 @@ void AYCNCharacter::InitAbilityActorInfo()
 	{
 		InitializeDefaultAttributes();
 	}
-	//本地控制的玩家负责初始化UI
-	if (AYCNPlayerController* YCNPC = Cast<AYCNPlayerController>(GetController()))
-	{
-		if (!YCNPC->IsLocalController()) return;
-
-		if (AYCNHUD* YCNHUD = Cast<AYCNHUD>(YCNPC->GetHUD()))
-		{
-			YCNHUD->InitPlayerUI(YCNPC, YCNPS, AbilitySystemComponent, AttributeSet);
-		}
-	}
 }
 
 int32 AYCNCharacter::GetActorLevel()

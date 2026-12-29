@@ -15,7 +15,8 @@
 				"CoreUObject",
 				"DeveloperSettings",
 				"EnhancedInput",
-				"UMG"
+				"UMG",
+				"AIModule"
 			]
 		}
 	],

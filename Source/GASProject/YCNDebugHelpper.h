@@ -5,24 +5,18 @@
 
 DECLARE_LOG_CATEGORY_EXTERN(LogYCNGAS, Display, All);
 
+
 namespace Debug
 {
-    inline void Print(const FString& InMessage)
+    inline void Print(const FString& InMessage, FColor MessageColor = FColor::Black, int32 Key = -1)
     {
         if (GEngine)
         {
-            GEngine->AddOnScreenDebugMessage(
-                -1,
-                5.0f,
-                FColor::MakeRandomColor(),
-                InMessage
-            );
+            GEngine->AddOnScreenDebugMessage(Key, 5.0f, MessageColor, InMessage);
         }
     }
 
-    inline void PrintLog(
-        const FString& InMessage,
-        ELogVerbosity::Type Verbosity = ELogVerbosity::Warning)
+    inline void PrintLog(const FString& InMessage, ELogVerbosity::Type Verbosity = ELogVerbosity::Warning)
     {
         switch (Verbosity)
         {

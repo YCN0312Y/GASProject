@@ -16,6 +16,12 @@ struct YCNDamageStatics
 	DECLARE_ATTRIBUTE_CAPTUREDEF(CriticalHitChance);//暴击率
 	DECLARE_ATTRIBUTE_CAPTUREDEF(CriticalHitDamage);//暴击伤害
 	DECLARE_ATTRIBUTE_CAPTUREDEF(CriticalHitResistance);//暴击抗性
+	DECLARE_ATTRIBUTE_CAPTUREDEF(FireResistance);//火属性抗性
+	DECLARE_ATTRIBUTE_CAPTUREDEF(LightningResistance);//雷属性抗性
+	DECLARE_ATTRIBUTE_CAPTUREDEF(SpellResistance);//法术抗性
+	DECLARE_ATTRIBUTE_CAPTUREDEF(PhysicalResistance);//物理抗性
+
+	TMap<FGameplayTag, FGameplayEffectAttributeCaptureDefinition>TagsToCaptureDefs;
 
 	YCNDamageStatics()
 	{
@@ -23,12 +29,28 @@ struct YCNDamageStatics
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, Armor, Target, false);//防御力
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, BlockChance, Target, false);//格挡率
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, CriticalHitResistance, Target, false);//暴击抗性
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, FireResistance, Target, false);//火焰抗性
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, LightningResistance, Target, false);//雷属性抗性
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, SpellResistance, Target, false);//法术抗性
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, PhysicalResistance, Target, false);//物理抗性
 
 		/* 源 */
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, ArmorPenetration, Source, false);//物理穿透
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, CriticalHitChance, Source, false);//暴击率
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UYCNAttributeSet, CriticalHitDamage, Source, false);//暴击伤害
 
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Attributes_Secondary_Armor, ArmorDef);
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Attributes_Secondary_BlockChance, BlockChanceDef);
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Attributes_Secondary_CriticalHitResistance, CriticalHitResistanceDef);
+
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Resistance_Fire, FireResistanceDef);
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Resistance_Lightning, LightningResistanceDef);
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Resistance_Spell, SpellResistanceDef);
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Resistance_Physical, PhysicalResistanceDef);
+
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Attributes_Secondary_ArmorPenetration, ArmorPenetrationDef);
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Attributes_Secondary_CriticalHitChance, CriticalHitChanceDef);
+		TagsToCaptureDefs.Add(YCNGameplayTags::YCN_Attributes_Secondary_CriticalHitDamage, CriticalHitDamageDef);
 	}
 };
 
@@ -47,6 +69,12 @@ UYCNExecCale_Damage::UYCNExecCale_Damage()
 	RelevantAttributesToCapture.Add(DamageStatics().CriticalHitChanceDef);
 	RelevantAttributesToCapture.Add(DamageStatics().CriticalHitDamageDef);
 	RelevantAttributesToCapture.Add(DamageStatics().CriticalHitResistanceDef);
+
+	/* 抗性 */
+	RelevantAttributesToCapture.Add(DamageStatics().FireResistanceDef);
+	RelevantAttributesToCapture.Add(DamageStatics().LightningResistanceDef);
+	RelevantAttributesToCapture.Add(DamageStatics().SpellResistanceDef);
+	RelevantAttributesToCapture.Add(DamageStatics().PhysicalResistanceDef);
 }
 
 void UYCNExecCale_Damage::Execute_Implementation(const FGameplayEffectCustomExecutionParameters& ExecutionParams,
@@ -77,7 +105,35 @@ void UYCNExecCale_Damage::Execute_Implementation(const FGameplayEffectCustomExec
 	float DamageValue = 0.f;
 	for (const TTuple<FGameplayTag, FGameplayTag>& DRTypeTag : YCNGameplayTags::GetDamageAndResistanceTypes())
 	{
-		const float DamageTypeValue = Spec.GetSetByCallerMagnitude(DRTypeTag.Key);
+		const FGameplayTag DamageTypeTag = DRTypeTag.Key;
+		const FGameplayTag ResistanceTypeTag = DRTypeTag.Value;
+
+		if (!DamageStatics().TagsToCaptureDefs.Contains(ResistanceTypeTag))
+		{
+			Debug::PrintLog(FString::Printf(TEXT("TagsToCaptureDefs中没有 [%s] 改标签"), *ResistanceTypeTag.ToString()), ELogVerbosity::Error);
+			return;
+		}
+		FGameplayEffectAttributeCaptureDefinition CaptureDef = DamageStatics().TagsToCaptureDefs[ResistanceTypeTag];
+
+		//根据对应的属性伤害获取伤害值
+		float DamageTypeValue = Spec.GetSetByCallerMagnitude(DamageTypeTag);
+		if (DamageTypeValue > 0)
+		{
+			Debug::Print(FString::Printf(TEXT("第一次%s：%f"), *DamageTypeTag.ToString(), DamageTypeValue), FColor::Green);
+		}
+		//抗性值
+		float ResistanceValue = 0.f;
+		ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(CaptureDef, EvaluateParameters, ResistanceValue);
+		ResistanceValue = FMath::Clamp(ResistanceValue, 0.f, 100.f);
+
+		DamageTypeValue *= (100.f - ResistanceValue) / 100.f;
+
+		if (DamageTypeValue > 0 && ResistanceValue > 0)
+		{
+			Debug::Print(FString::Printf(TEXT("%s：%f"), *ResistanceTypeTag.ToString(), ResistanceValue), FColor::Green);
+			Debug::Print(FString::Printf(TEXT("%s：%f"), *DamageTypeTag.ToString(), DamageTypeValue), FColor::Green);
+		}
+
 		DamageValue += DamageTypeValue;
 	}
 
@@ -116,10 +172,8 @@ void UYCNExecCale_Damage::Execute_Implementation(const FGameplayEffectCustomExec
 
 	//源暴击率
 	float SourceCriticalHitChance = GetPropertyValues(DamageStatics().CriticalHitChanceDef, EvaluateParameters, ExecutionParams);
-
 	//源暴击伤害
 	float SourceCriticalHitDamage = GetPropertyValues(DamageStatics().CriticalHitDamageDef, EvaluateParameters, ExecutionParams);
-
 	//源暴击抗性
 	float SourceCriticalHitResistance = GetPropertyValues(DamageStatics().CriticalHitResistanceDef, EvaluateParameters, ExecutionParams);
 

@@ -57,6 +57,10 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "YCN|Effects")
 	float ActorLevel = 1.f;
+
+	//是否对目标施加效果
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Effects")
+	bool bApplyEffectToEnemy = false;
 protected:
 	//应用效果到目标
 	UFUNCTION(BlueprintCallable, Category = "YCN|Effects")

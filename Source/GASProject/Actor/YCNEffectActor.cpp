@@ -24,6 +24,8 @@ void AYCNEffectActor::BeginPlay()
 
 void AYCNEffectActor::ApplyEffectToTarget(AActor* TargetActor, TSubclassOf<UGameplayEffect> InGameplayEffectClass)
 {
+	if (TargetActor->ActorHasTag(FName("Enemy")) && !bApplyEffectToEnemy)return;//是敌人且不让用GA就返回
+
 	UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(TargetActor);
 	if (!IsValid(TargetASC) || !InGameplayEffectClass)return;
 
@@ -38,6 +40,11 @@ void AYCNEffectActor::ApplyEffectToTarget(AActor* TargetActor, TSubclassOf<UGame
 		if (bIsInfinite && EffectRemovalPolicy == EEffectRemovalPolicy::RemoveOnEndOverlap)
 		{
 			ActiveEffectHandles.Add(ActiveEffectHandle, TargetASC);
+		}
+		else if (!bIsInfinite)
+		{
+			//效果应用时销毁
+			Destroy();
 		}
 	}
 
@@ -68,6 +75,8 @@ void AYCNEffectActor::RemoveEffectsFromTarget(AActor* TargetActor, int32 InLevel
 
 void AYCNEffectActor::OnOverlap(AActor* TargetActor)
 {
+	if (TargetActor->ActorHasTag(FName("Enemy")) && !bApplyEffectToEnemy)return;//是敌人且不让用GA就返回
+
 	if (EffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnOverlap)
 	{
 		ApplyEffectToTarget(TargetActor, GameplayEffectClass);
@@ -76,6 +85,8 @@ void AYCNEffectActor::OnOverlap(AActor* TargetActor)
 
 void AYCNEffectActor::OnEndOverlap(AActor* TargetActor, int32 InLevel)
 {
+	if (TargetActor->ActorHasTag(FName("Enemy")) && !bApplyEffectToEnemy)return;//是敌人且不让用GA就返回
+
 	if (EffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnEndOverlap)
 	{
 		ApplyEffectToTarget(TargetActor, GameplayEffectClass);
