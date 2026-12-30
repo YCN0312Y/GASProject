@@ -32,5 +32,5 @@ float UMMC_MaxHealth::CalculateBaseMagnitude_Implementation(const FGameplayEffec
 	IYCNCombatInterface* CombatInterface = Cast<IYCNCombatInterface>(Spec.GetContext().GetSourceObject());
 	const int32 PlayerLevel = CombatInterface->GetActorLevel();
 
-	return 700 + 2.5 * Vigor + 10.f * PlayerLevel;
+	return 80 + 2.5 * Vigor + 10.f * PlayerLevel;
 }

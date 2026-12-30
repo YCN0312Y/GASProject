@@ -51,7 +51,6 @@ public:
 	//获取等级
 	virtual int32 GetActorLevel()override;
 
-
 private:
 	//敌人等级
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "YCN", meta = (AllowPrivateAccess = "true"))
@@ -76,7 +75,7 @@ protected:
 	UPROPERTY(BlueprintReadOnly, Category = "YCN")
 	bool bHitReacting = false;
 	//基础行走速度
-	UPROPERTY(BlueprintReadOnly, Category = "YCN")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")
 	float BaseWalkSpeed = 200.f;
 	//生命周期
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")

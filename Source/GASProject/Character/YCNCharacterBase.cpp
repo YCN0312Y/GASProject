@@ -116,16 +116,20 @@ void AYCNCharacterBase::AddCharacterAbilities()
 
 void AYCNCharacterBase::Dissolve()
 {
-	if (IsValid(MI_CharacterDissolve) && IsValid(MI_WeaponDissolve))
+	if (IsValid(MI_CharacterDissolve))
 	{
 		UMaterialInstanceDynamic* DynamicCharacter = UMaterialInstanceDynamic::Create(MI_CharacterDissolve, this);
 		if (!IsValid(DynamicCharacter))return;
 		GetMesh()->SetMaterial(0, DynamicCharacter);
 
+		StartDissolveMeshTimeline(DynamicCharacter);
+	}
+	if (IsValid(MI_WeaponDissolve))
+	{
 		UMaterialInstanceDynamic* DynamicWeapon = UMaterialInstanceDynamic::Create(MI_WeaponDissolve, this);
 		if (!IsValid(DynamicWeapon))return;
 		Weapon->SetMaterial(0, DynamicWeapon);
 
-		StartDissolveTimeline(DynamicCharacter, DynamicWeapon);
+		StartDissolveWeaponTimeline(DynamicWeapon);
 	}
 }

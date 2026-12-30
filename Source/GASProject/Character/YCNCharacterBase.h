@@ -120,7 +120,9 @@ protected:
 
 	//开始溶解
 	UFUNCTION(BlueprintImplementableEvent)
-	void StartDissolveTimeline(UMaterialInstanceDynamic* MeshMI, UMaterialInstanceDynamic* WeaponMI);
+	void StartDissolveMeshTimeline(UMaterialInstanceDynamic* MeshMI);
+	UFUNCTION(BlueprintImplementableEvent)
+	void StartDissolveWeaponTimeline(UMaterialInstanceDynamic* WeaponMI);
 
 public:
 	UAttributeSet* GetAttributeSet() const { return AttributeSet; }

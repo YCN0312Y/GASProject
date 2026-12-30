@@ -125,3 +125,13 @@ void UYCNAbilitySystemLibrary::GetLivePlayerWithinRadius(const UObject* WorldCon
 		}
 	}
 }
+
+bool UYCNAbilitySystemLibrary::IsNoFriend(AActor* FirstActor, AActor* SecondActor)
+{
+	if (!IsValid(FirstActor) || !IsValid(SecondActor) || FirstActor == SecondActor) return false;
+	
+	const bool bBothArePlayers = FirstActor->ActorHasTag(FName("Player")) && SecondActor->ActorHasTag(FName("Player"));
+	const bool bBothAreEnemies = FirstActor->ActorHasTag(FName("Enemy")) && SecondActor->ActorHasTag(FName("Enemy"));
+
+	return !bBothArePlayers || !bBothAreEnemies;
+}

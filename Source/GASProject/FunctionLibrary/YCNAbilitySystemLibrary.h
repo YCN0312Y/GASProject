@@ -51,4 +51,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "YCN Ability System Library", meta = (WorldContext = "WorldContextObject"))
 	static void GetLivePlayerWithinRadius(const UObject* WorldContextObject, TArray<AActor*>& OutOverlappingActors, 
 		UPARAM(ref) TArray<AActor*>& ActorToIgnore, float Radius, const FVector& SphereOrigin);
+
+	//检查是否为敌人
+	UFUNCTION(BlueprintPure, Category = "YCN Ability System Library")
+	static bool IsNoFriend(AActor* FirstActor, AActor* SecondActor);
 };
