@@ -6,6 +6,8 @@
 #include "AbilitySystem/Abilities/YCNGameplayAbility.h"
 #include "YCNGA_Damage.generated.h"
 
+struct FTaggedMontage;
+
 /**
  * 
  */
@@ -21,6 +23,10 @@ protected:
 	//伤害类型
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|GameplayAbility")
 	TMap<FGameplayTag, FScalableFloat>DamageTypes;
+
+protected:
+	UFUNCTION(BlueprintPure, Category = "YCN | Damage Ability")
+	FTaggedMontage RandomTagToMontage(const TArray<FTaggedMontage>& TaggedMontage)const;
 
 public:
 	//施加伤害

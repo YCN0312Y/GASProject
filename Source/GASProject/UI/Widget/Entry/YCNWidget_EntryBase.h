@@ -23,7 +23,7 @@ protected:
 	virtual void NativeDestruct() override;
 
 	//子类重写此函数刷新各自额外的控件（如数值）
-	virtual void HandleOnListDataUpdated(UYCNListData_Base* InData) {};
+	virtual void HandleOnListDataUpdated(UYCNListData_Base* InData);
 
 	void UnbindOnListDataUpdated();
 

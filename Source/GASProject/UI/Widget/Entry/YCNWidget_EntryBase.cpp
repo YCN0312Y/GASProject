@@ -13,8 +13,10 @@ void UYCNWidget_EntryBase::NativeOnListItemObjectSet(UObject* ListItemObject)
 	if (UYCNListData_Base* ListData = Cast<UYCNListData_Base>(ListItemObject))
 	{
 		CachedListData = ListData;
+
+		//绑定数据更新代理
 		ListData->OnListDataUpdated.AddUObject(this, &ThisClass::HandleOnListDataUpdated);
-		SetEntryDisplayText(ListData->GetDataDisplayText());//设置条目信息
+		//初始化条目数据
 		HandleOnListDataUpdated(ListData);
 	}
 }
@@ -31,6 +33,14 @@ void UYCNWidget_EntryBase::NativeDestruct()
 	UnbindOnListDataUpdated();
 
 	Super::NativeDestruct();
+}
+
+void UYCNWidget_EntryBase::HandleOnListDataUpdated(UYCNListData_Base* InData)
+{
+	if (!IsValid(InData)) return;
+
+	//更新条目显示名称
+	SetEntryDisplayText(InData->GetDataDisplayText());
 }
 
 void UYCNWidget_EntryBase::UnbindOnListDataUpdated()

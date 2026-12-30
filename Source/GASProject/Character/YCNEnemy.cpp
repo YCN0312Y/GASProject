@@ -110,7 +110,11 @@ void AYCNEnemy::InitializeDefaultAttributes() const
 void AYCNEnemy::Death()
 {
 	SetLifeSpan(LifeSpan);
-
+	if (IsValid(YCNAIController))
+	{
+		YCNAIController->GetBlackboardComponent()->SetValueAsBool(FName("Death"), true);
+	}
+	
 	Super::Death();
 }
 

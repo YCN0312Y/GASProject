@@ -63,8 +63,6 @@ private:
 	float ShortPressThreshpld = 0.5f;
 	//自动跑
 	bool bAutoRunning = false;
-	//是否选中了目标
-	bool bTargeting = false;
 
 	UPROPERTY(EditDefaultsOnly, Category = "YCN")
 	float AutoRunAcceptanceRedius = 50.f;

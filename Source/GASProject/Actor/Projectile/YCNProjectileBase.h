@@ -28,7 +28,7 @@ protected:
 
 	virtual void Destroyed() override;
 
-private:
+protected:
 	/* 组件 */
 	//碰撞
 	UPROPERTY(VisibleAnywhere)

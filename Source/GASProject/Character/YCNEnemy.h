@@ -72,7 +72,7 @@ protected:
 	ECharacterClass CharacterClass = ECharacterClass::Warrior;
 
 	//是否受击了
-	UPROPERTY(BlueprintReadOnly, Category = "YCN")
+	UPROPERTY(BlueprintReadOnly, Category = "YCN|Animation")
 	bool bHitReacting = false;
 	//基础行走速度
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN")

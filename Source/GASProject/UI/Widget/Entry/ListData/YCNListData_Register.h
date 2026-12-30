@@ -45,8 +45,8 @@ private:
 	void CreateTextData(const FName& InDataID, const FText& InDisplayText);
 
 	//创建数值条目
-	void CreateValueData(const FName& InDataID, const FGameplayTag& InAttributeTag, const FText& InDisplayText);
+	void CreateValueData(const FName& InDataID, const FGameplayTag& InAttributeTag, const FText& InDisplayText = FText::GetEmpty());
 
 	//创建可加点数值条目
-	void CreateModValueData(const FName& InDataID, const FGameplayTag& InAttributeTag, const FText& InDisplayText);
+	void CreateModValueData(const FName& InDataID, const FGameplayTag& InAttributeTag, const FText& InDisplayText = FText::GetEmpty());
 };

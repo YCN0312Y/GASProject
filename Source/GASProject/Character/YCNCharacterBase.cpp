@@ -9,6 +9,7 @@
 #include "Animation/AnimMontage.h"
 #include "Materials/MaterialInstance.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "NiagaraSystem.h"
 
 AYCNCharacterBase::AYCNCharacterBase()
 {
@@ -75,6 +76,11 @@ AActor* AYCNCharacterBase::GetAvatar_Implementation()
 TArray<FTaggedMontage> AYCNCharacterBase::GetAttackMontages_Implementation()
 {
 	return AttackMontages;
+}
+
+UNiagaraSystem* AYCNCharacterBase::GetImpactEffect_Implementation() const
+{
+	return ImpactEffect.Get();
 }
 
 void AYCNCharacterBase::Multicast_Death_Implementation()

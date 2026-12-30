@@ -22,12 +22,12 @@ float UMMC_MaxMana::CalculateBaseMagnitude_Implementation(const FGameplayEffectS
 	EvaluateParameters.SourceTags = SourceTag;
 	EvaluateParameters.TargetTags = TargetTag;
 
-	float Vigor = 0.f;
-	GetCapturedAttributeMagnitude(IntelligenceDef, Spec, EvaluateParameters, Vigor);
-	Vigor = FMath::Max<float>(Vigor, 0.f);
+	float Intelligence = 0.f;
+	GetCapturedAttributeMagnitude(IntelligenceDef, Spec, EvaluateParameters, Intelligence);
+	Intelligence = FMath::Max<float>(Intelligence, 0.f);
 
 	IYCNCombatInterface* CombatInterface = Cast<IYCNCombatInterface>(Spec.GetContext().GetSourceObject());
 	const int32 PlayerLevel = CombatInterface->GetActorLevel();
 
-	return 50.f + 2.5 * Vigor + 15.f * PlayerLevel;
+	return 50.f + 2.5 * Intelligence + 15.f * PlayerLevel;
 }

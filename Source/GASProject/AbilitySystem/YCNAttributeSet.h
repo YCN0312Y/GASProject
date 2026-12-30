@@ -77,7 +77,7 @@ public:
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Intelligence, Category = "YCN|Primary Attributes")
 	FGameplayAttributeData Intelligence;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Intelligence);
-	//韧性
+	//抗性
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Resilience, Category = "YCN|Primary Attributes")
 	FGameplayAttributeData Resilience;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Resilience);
@@ -91,7 +91,7 @@ public:
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Armor, Category = "YCN|Secondary Attributes")
 	FGameplayAttributeData Armor;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, Armor);
-	//物理穿透
+	//穿透
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_ArmorPenetration, Category = "YCN|Secondary Attributes")
 	FGameplayAttributeData ArmorPenetration;
 	ATTRIBUTE_ACCESSORS(UYCNAttributeSet, ArmorPenetration);
@@ -185,7 +185,7 @@ private:
 	//防御力
 	UFUNCTION()
 	void OnRep_Armor(const FGameplayAttributeData& OldValue);
-	//物理穿透
+	//穿透
 	UFUNCTION()
 	void OnRep_ArmorPenetration(const FGameplayAttributeData& OldValue);
 	//格挡率

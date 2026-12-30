@@ -16,6 +16,7 @@ class UGameplayAbility;
 class UAnimMontage;
 class UMaterialInstance;
 class UMaterialInstanceDynamic;
+class UNiagaraSystem;
 
 UCLASS(Abstract, PrioritizeCategories = (YCN))
 class GASPROJECT_API AYCNCharacterBase : public ACharacter, public IAbilitySystemInterface, public IYCNCombatInterface
@@ -40,9 +41,11 @@ public:
 	virtual AActor* GetAvatar_Implementation() override;
 	//获取攻击蒙太奇
 	TArray<FTaggedMontage>GetAttackMontages_Implementation() override;
+	//获取击中特效
+	UNiagaraSystem* GetImpactEffect_Implementation()const override;
 protected:
 	//武器
-	UPROPERTY(VisibleDefaultsOnly)
+	UPROPERTY(VisibleDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<USkeletalMeshComponent>Weapon;
 
 	//发射法力插槽名称
@@ -64,19 +67,19 @@ protected:
 	TObjectPtr<UAttributeSet>AttributeSet;
 
 	//默认主要属性集
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|AttributeSet")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|GAS|AttributeSet")
 	TSubclassOf<UGameplayEffect>DefaultPrimaryAttributes;
 
 	//默认次要属性集
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|AttributeSet")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|GAS|AttributeSet")
 	TSubclassOf<UGameplayEffect>DefaultSecondaryAttributes;
 
 	//默认核心属性集
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|AttributeSet")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|GAS|AttributeSet")
 	TSubclassOf<UGameplayEffect>DefaultCoreAttributes;
 
 	//开始时拥有的能力
-	UPROPERTY(EditDefaultsOnly, Category = "YCN|GAS")
+	UPROPERTY(EditDefaultsOnly, Category = "YCN|GAS|Abilities")
 	TArray<TSubclassOf<UGameplayAbility>>StartupAbilities;
 
 	//受击动画蒙太奇
@@ -95,7 +98,9 @@ protected:
 	//死亡
 	bool bDeath = false;
 
-
+	//击中特效
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Effect")
+	TObjectPtr<UNiagaraSystem>ImpactEffect;
 
 protected:
 	/* RPC */

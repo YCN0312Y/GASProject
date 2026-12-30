@@ -128,10 +128,16 @@ void UYCNAbilitySystemLibrary::GetLivePlayerWithinRadius(const UObject* WorldCon
 
 bool UYCNAbilitySystemLibrary::IsNoFriend(AActor* FirstActor, AActor* SecondActor)
 {
+	//无效对象或自己
 	if (!IsValid(FirstActor) || !IsValid(SecondActor) || FirstActor == SecondActor) return false;
-	
-	const bool bBothArePlayers = FirstActor->ActorHasTag(FName("Player")) && SecondActor->ActorHasTag(FName("Player"));
-	const bool bBothAreEnemies = FirstActor->ActorHasTag(FName("Enemy")) && SecondActor->ActorHasTag(FName("Enemy"));
 
-	return !bBothArePlayers || !bBothAreEnemies;
+	//双方都是玩家
+	const bool bBothArePlayers = FirstActor->ActorHasTag(FName("Player")) && SecondActor->ActorHasTag(FName("Player"));
+	//双方都是敌人
+	const bool bBothAreEnemies = FirstActor->ActorHasTag(FName("Enemy")) && SecondActor->ActorHasTag(FName("Enemy"));
+	//判断是否为友方
+	const bool bIsFriend = bBothArePlayers || bBothAreEnemies;
+
+	//返回是否为非友方
+	return !bIsFriend;
 }

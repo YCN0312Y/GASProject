@@ -8,6 +8,8 @@
 #include "YCNCombatInterface.generated.h"
 
 class UAnimMontage;
+class UNiagaraSystem;
+class USoundBase;
 
 USTRUCT(BlueprintType)
 struct FTaggedMontage
@@ -19,6 +21,9 @@ struct FTaggedMontage
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	FGameplayTag MontageTag;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TObjectPtr<USoundBase>ImpactSound = nullptr;
 };
 
 UINTERFACE(MinimalAPI, BlueprintType)
@@ -55,4 +60,8 @@ public:
 	//获取攻击蒙太奇列表
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "YCNC|CombatInterface")
 	TArray<FTaggedMontage>GetAttackMontages();
+
+	//获取击中特效
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "YCNC|CombatInterface")
+	UNiagaraSystem* GetImpactEffect()const;
 };

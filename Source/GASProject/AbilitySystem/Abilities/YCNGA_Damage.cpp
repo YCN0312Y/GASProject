@@ -3,6 +3,18 @@
 #include "AbilitySystem/Abilities/YCNGA_Damage.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
+#include "Interface/YCNCombatInterface.h"
+
+FTaggedMontage UYCNGA_Damage::RandomTagToMontage(const TArray<FTaggedMontage>& TaggedMontage)const
+{
+	if (TaggedMontage.Num() > 0)
+	{
+		const int32 MontageIndex = FMath::RandRange(0, TaggedMontage.Num() - 1);
+
+		return TaggedMontage[MontageIndex];
+	}
+	return FTaggedMontage();
+}
 
 void UYCNGA_Damage::CauseDamage(AActor* TargetActor)
 {
