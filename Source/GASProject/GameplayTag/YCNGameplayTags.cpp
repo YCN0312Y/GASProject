@@ -66,9 +66,17 @@ namespace YCNGameplayTags
 		return DamageAndResistanceTypes;
 	}
 
+	//插槽
+	UE_DEFINE_GAMEPLAY_TAG(YCN_CombatSocket_Weapon, "YCN.CombatSocket.Weapon");//武器
+	UE_DEFINE_GAMEPLAY_TAG(YCN_CombatSocket_RightHand, "YCN.CombatSocket.RightHand");//右手
+	UE_DEFINE_GAMEPLAY_TAG(YCN_CombatSocket_LeftHand, "YCN.CombatSocket.LeftHand");//左手
+
 	//动画
 	UE_DEFINE_GAMEPLAY_TAG(YCN_HitReact, "YCN.HitReact");//受击
-	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_Weapon, "YCN.Montage.Attack.Weapon");//武器
-	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_RightHand, "YCN.Montage.Attack.RightHand");//右手
-	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_LeftHand, "YCN.Montage.Attack.LeftHand");//左手
+
+	//蒙太奇
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_1, "YCN.Montage.Attack.1");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_2, "YCN.Montage.Attack.2");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_3, "YCN.Montage.Attack.3");
+	UE_DEFINE_GAMEPLAY_TAG(YCN_Montage_Attack_4, "YCN.Montage.Attack.4");
 }

@@ -19,8 +19,11 @@ struct FTaggedMontage
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<UAnimMontage>Montage = nullptr;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (Categories = "YCN.Montage.Attack"))
 	FGameplayTag MontageTag;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (Categories = "YCN.CombatSocket"))
+	FGameplayTag SocketTag;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TObjectPtr<USoundBase>ImpactSound = nullptr;
@@ -64,4 +67,8 @@ public:
 	//获取击中特效
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "YCNC|CombatInterface")
 	UNiagaraSystem* GetImpactEffect()const;
+
+	//根据标签获取蒙太奇结构体
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "YCNC|CombatInterface")
+	FTaggedMontage GetTaggedMontageByTag(const FGameplayTag& MontageTag);
 };

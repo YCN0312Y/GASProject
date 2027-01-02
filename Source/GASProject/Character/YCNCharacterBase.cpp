@@ -10,6 +10,8 @@
 #include "Materials/MaterialInstance.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "NiagaraSystem.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundBase.h"
 
 AYCNCharacterBase::AYCNCharacterBase()
 {
@@ -38,15 +40,15 @@ UAbilitySystemComponent* AYCNCharacterBase::GetAbilitySystemComponent() const
 
 FVector AYCNCharacterBase::GetCombatSocketLocation_Implementation(const FGameplayTag& MontageTag)
 {
-	if (MontageTag.MatchesTagExact(YCNGameplayTags::YCN_Montage_Attack_Weapon) && IsValid(Weapon))
+	if (MontageTag.MatchesTagExact(YCNGameplayTags::YCN_CombatSocket_Weapon) && IsValid(Weapon))
 	{
 		return Weapon->GetSocketLocation(WeaponTipSocketName);
 	}
-	if (MontageTag.MatchesTagExact(YCNGameplayTags::YCN_Montage_Attack_LeftHand))
+	if (MontageTag.MatchesTagExact(YCNGameplayTags::YCN_CombatSocket_LeftHand))
 	{
 		return GetMesh()->GetSocketLocation(LeftHandTipSocketName);
 	}
-	if (MontageTag.MatchesTagExact(YCNGameplayTags::YCN_Montage_Attack_RightHand))
+	if (MontageTag.MatchesTagExact(YCNGameplayTags::YCN_CombatSocket_RightHand))
 	{
 		return GetMesh()->GetSocketLocation(RightHandTipSocketName);
 	}
@@ -83,8 +85,25 @@ UNiagaraSystem* AYCNCharacterBase::GetImpactEffect_Implementation() const
 	return ImpactEffect.Get();
 }
 
+FTaggedMontage AYCNCharacterBase::GetTaggedMontageByTag_Implementation(const FGameplayTag& MontageTag)
+{
+	for (FTaggedMontage TaggedMontage : AttackMontages)
+	{
+		if (TaggedMontage.MontageTag.MatchesTagExact(MontageTag))
+		{
+			return TaggedMontage;
+		}
+	}
+	return FTaggedMontage();
+}
+
 void AYCNCharacterBase::Multicast_Death_Implementation()
 {
+	if (IsValid(DeathSound))
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, DeathSound, GetActorLocation(), GetActorRotation());
+	}
+
 	GetMesh()->SetSimulatePhysics(true);
 	GetMesh()->SetEnableGravity(true);
 	GetMesh()->SetCollisionEnabled(ECollisionEnabled::PhysicsOnly);

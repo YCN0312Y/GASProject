@@ -59,10 +59,17 @@ namespace YCNGameplayTags
 	//所有伤害和抗性类型
 	const TMap<FGameplayTag, FGameplayTag>& GetDamageAndResistanceTypes();
 
+	//插槽
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_CombatSocket_Weapon);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_CombatSocket_RightHand);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_CombatSocket_LeftHand);
+
 	//动画
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_HitReact);
-	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_Weapon);
-	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_RightHand);
-	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_LeftHand);
 
+	//蒙太奇
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_1);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_2);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_3);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(YCN_Montage_Attack_4);
 }

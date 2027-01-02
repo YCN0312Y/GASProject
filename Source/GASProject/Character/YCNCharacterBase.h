@@ -17,6 +17,7 @@ class UAnimMontage;
 class UMaterialInstance;
 class UMaterialInstanceDynamic;
 class UNiagaraSystem;
+class USoundBase;
 
 UCLASS(Abstract, PrioritizeCategories = (YCN))
 class GASPROJECT_API AYCNCharacterBase : public ACharacter, public IAbilitySystemInterface, public IYCNCombatInterface
@@ -43,6 +44,8 @@ public:
 	TArray<FTaggedMontage>GetAttackMontages_Implementation() override;
 	//获取击中特效
 	UNiagaraSystem* GetImpactEffect_Implementation()const override;
+
+	FTaggedMontage GetTaggedMontageByTag_Implementation(const FGameplayTag& MontageTag)override;
 protected:
 	//武器
 	UPROPERTY(VisibleDefaultsOnly, BlueprintReadOnly)
@@ -101,6 +104,9 @@ protected:
 	//击中特效
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Effect")
 	TObjectPtr<UNiagaraSystem>ImpactEffect;
+	//击中声效
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "YCN|Effect")
+	TObjectPtr<USoundBase>DeathSound;
 
 protected:
 	/* RPC */
